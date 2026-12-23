@@ -3,7 +3,7 @@ package com.bilike.common.utils;
 
 
 import com.bilike.model.dto.UserDTO;
-import com.bilike.model.entity.LoginUser;
+import com.bilike.model.security.LoginUser;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 

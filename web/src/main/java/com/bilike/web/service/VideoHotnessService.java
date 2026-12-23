@@ -16,14 +16,35 @@ import java.util.List;
 @Service
 public class VideoHotnessService {
 
+    /**
+     * 热度衰减半衰期（秒）
+     */
     private static final double HALF_LIFE = 86400;
+    /**
+     * 点赞
+     */
     private static final double LIKE_WEIGHT = 0.4;
+    /**
+     * 浏览行为权重
+     */
     private static final double VIEW_WEIGHT = 0.3;
+    /**
+     * 分享
+     */
     private static final double SHARE_WEIGHT = 0.2;
+    /**
+     * 收藏
+     */
     private static final double COLLECT_WEIGHT = 0.1;
 
+    /**
+     * 视频服务
+     */
     @Autowired
     private VideoService videoService;
+    /**
+     * 注入的 Redis 模板
+     */
     @Autowired
     private RedisTemplate<String, Object> redisTemplate;
 

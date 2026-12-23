@@ -20,6 +20,9 @@ import java.util.Set;
 @RequestMapping("/api/v1/discovery/recommendations")
 public class RecommendationController {
 
+    /**
+     * 视频Recommendation服务
+     */
     @Autowired
     private VideoRecommendationService videoRecommendationService;
 

@@ -13,6 +13,9 @@ import java.time.LocalDateTime;
 @TableName("media_file")
 public class MediaFiles implements Serializable {
 
+    /**
+     * 序列化版本标识
+     */
     private static final long serialVersionUID = 1L;
 
     /**

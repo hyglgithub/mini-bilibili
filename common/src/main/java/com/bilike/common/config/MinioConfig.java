@@ -12,10 +12,19 @@ import org.springframework.context.annotation.Configuration;
 public class MinioConfig {
 
 
+    /**
+     * 对象存储服务地址
+     */
     @Value("${minio.endpoint}")
     private String endpoint;
+    /**
+     * 对象存储访问密钥
+     */
     @Value("${minio.accessKey}")
     private String accessKey;
+    /**
+     * 对象存储私有密钥
+     */
     @Value("${minio.secretKey}")
     private String secretKey;
 

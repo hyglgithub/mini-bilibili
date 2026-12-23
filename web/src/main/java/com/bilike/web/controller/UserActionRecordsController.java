@@ -29,12 +29,21 @@ import java.util.concurrent.ExecutionException;
 @RequestMapping("/api/v1/user-action-records")
 public class UserActionRecordsController {
 
+    /**
+     * 缓存
+     */
     @Autowired
     private LoadingCache<Long, ActionRecord> guavaCache;
 
+    /**
+     * 注入的用户行为Records服务
+     */
     @Autowired
     private UserActionRecordsService userActionRecordsService;
 
+    /**
+     * 注入的用户行为Records数据访问
+     */
     @Autowired
     private UserActionRecordsMapper userActionRecordsMapper;
 

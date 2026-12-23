@@ -14,8 +14,14 @@ import java.util.Objects;
 @Component
 public class CleanOssTask {
 
+    /**
+     * 注入的 MinIO 存储工具
+     */
     @Resource
     MinioStorageUtil minioStorageUtil;
+    /**
+     * 注入的stringRedis模板
+     */
     @Resource
     StringRedisTemplate stringRedisTemplate;
 

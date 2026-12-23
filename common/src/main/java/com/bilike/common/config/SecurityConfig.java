@@ -29,10 +29,19 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 @EnableMethodSecurity(securedEnabled = true)
 public class SecurityConfig {
 
+    /**
+     * 访问
+     */
     @Autowired
     private AccessDeniedHandler accessDeniedHandler;
+    /**
+     * 注入的authenticationEntryPoint
+     */
     @Autowired
     private AuthenticationEntryPoint authenticationEntryPoint;
+    /**
+     * 注入的JWTAuthentication令牌过滤器
+     */
     @Autowired
     private JwtAuthenticationTokenFilter jwtAuthenticationTokenFilter;
 

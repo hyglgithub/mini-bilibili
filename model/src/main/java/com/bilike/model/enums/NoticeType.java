@@ -10,6 +10,9 @@ public enum NoticeType {
     LIKE((byte) 2),
     CHAT((byte) 3);
 
+    /**
+     * 缓存值
+     */
     private final byte value;
 
     NoticeType(byte value) {

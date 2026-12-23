@@ -18,9 +18,20 @@ import java.util.Map;
 @Data
 public class ActionRecord {
 
+    /**
+     * 主键 ID
+     */
     private Long id; // 例如 用户 ID 或 视频 ID
+    /**
+     * 行为
+     */
     private Map<Byte, RoaringBitmap> actionBitmaps; // 操作类型 -> RoaringBitmap
 
+    /**
+     * 根据实体 ID 构造空的用户行为记录。
+     *
+     * @param id 主键 ID
+     */
     public ActionRecord(Long id) {
         this.id = id;
         this.actionBitmaps = new HashMap<>();

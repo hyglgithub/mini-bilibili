@@ -24,8 +24,14 @@ import java.util.Set;
 @Service
 public class VideoCollectionsServiceImpl extends ServiceImpl<VideoCollectionsMapper, VideoCollections> implements VideoCollectionsService {
 
+    /**
+     * 注入的 Redis 缓存工具
+     */
     @Autowired
     private StringRedisTemplate stringRedisTemplate;
+    /**
+     * 注入的收藏数数据访问
+     */
     @Autowired
     private VideoCollectionsMapper collectionsMapper;
 

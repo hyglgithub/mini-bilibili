@@ -28,6 +28,9 @@ import java.util.List;
 @RequestMapping("/api/v1/videos")
 public class VideoController {
 
+    /**
+     * 视频服务
+     */
     @Autowired
     private VideoService videoService;
 

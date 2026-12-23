@@ -13,6 +13,9 @@ import java.util.Set;
 @Service
 public class RedisSystemTagsService {
 
+    /**
+     * 注入的 Redis 模板
+     */
     @Autowired
     private RedisTemplate<String, String> redisTemplate;
 

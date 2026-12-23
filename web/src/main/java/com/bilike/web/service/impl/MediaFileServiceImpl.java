@@ -8,6 +8,8 @@ import com.bilike.common.exception.BiLikeException;
 import com.bilike.model.dto.*;
 import com.bilike.model.entity.MediaFiles;
 import com.bilike.model.entity.MediaProcess;
+import com.bilike.model.vo.PageResultVO;
+import com.bilike.model.vo.UploadFileResultVO;
 import com.bilike.web.mapper.MediaFilesMapper;
 import com.bilike.web.mapper.MediaProcessMapper;
 import com.bilike.web.service.MediaFileService;
@@ -44,18 +46,33 @@ import java.util.stream.Stream;
 @Service
 public class MediaFileServiceImpl extends ServiceImpl<MediaFilesMapper, MediaFiles> implements MediaFileService{
 
+    /**
+     * 媒资Files数据访问接口
+     */
     @Autowired
     MediaFilesMapper mediaFilesMapper;
 
+    /**
+     * 注入的媒资处理数据访问
+     */
     @Autowired
     MediaProcessMapper mediaProcessMapper;
 
+    /**
+     * 注入的 MinIO 客户端
+     */
     @Autowired
     MinioClient minioClient;
 
+    /**
+     * 注入的bucketfiles
+     */
     @Value("${minio.bucket.mediafiles}")
     private String bucket_files;
 
+    /**
+     * 配置属性：video_files
+     */
     @Value("${minio.bucket.videofiles}")
     private String video_files;
 
@@ -70,7 +87,7 @@ public class MediaFileServiceImpl extends ServiceImpl<MediaFilesMapper, MediaFil
      * @return 文件对象
      */
     @Override
-    public UploadFileResultDto uploadFile(Long userId, UploadFileParamsDto uploadFileParamsDto, byte[] bytes, String folder, String objectName) {
+    public UploadFileResultVO uploadFile(Long userId, UploadFileParamsDTO uploadFileParamsDto, byte[] bytes, String folder, String objectName) {
         String fileMD5 = DigestUtils.md5DigestAsHex(bytes);
         if (StrUtil.isEmpty(folder)) {
             // 如果目录不存在，则自动生成一个目录
@@ -93,7 +110,7 @@ public class MediaFileServiceImpl extends ServiceImpl<MediaFilesMapper, MediaFil
             // 将文件信息添加到文件表(代理对象调用，避免事务失效)
             MediaFiles mediaFiles = proxy.addMediaFilesToDB(userId, uploadFileParamsDto, objectName, fileMD5, bucket_files);
             // 构建返回值
-            UploadFileResultDto uploadFileResultDto = new UploadFileResultDto();
+            UploadFileResultVO uploadFileResultDto = new UploadFileResultVO();
             BeanUtils.copyProperties(mediaFiles, uploadFileResultDto);
             return uploadFileResultDto;
         } catch (Exception e) {
@@ -113,7 +130,7 @@ public class MediaFileServiceImpl extends ServiceImpl<MediaFilesMapper, MediaFil
      * @return 媒资对象
      */
     @Transactional
-    public MediaFiles addMediaFilesToDB(Long userId, UploadFileParamsDto uploadFileParamsDto, String objectName, String fileMD5, String bucket) {
+    public MediaFiles addMediaFilesToDB(Long userId, UploadFileParamsDTO uploadFileParamsDto, String objectName, String fileMD5, String bucket) {
         // 根据文件名获取Content-Type
         String contentType = getContentType(objectName);
         // 保存到数据库
@@ -265,7 +282,7 @@ public class MediaFileServiceImpl extends ServiceImpl<MediaFilesMapper, MediaFil
      * @return 分片是否合并成功
      */
     @Override
-    public Boolean mergeChunks(Long userId, String fileMd5, int chunkTotal, UploadFileParamsDto uploadFileParamsDto) {
+    public Boolean mergeChunks(Long userId, String fileMd5, int chunkTotal, UploadFileParamsDTO uploadFileParamsDto) {
         // 分块文件所在目录
         String chunkFileFolderPath = getChunkFileFolderPath(fileMd5);
         // 找到所有的分块文件
@@ -517,7 +534,7 @@ public class MediaFileServiceImpl extends ServiceImpl<MediaFilesMapper, MediaFil
      * @return 媒资分页查询结果
      */
     @Override
-    public PageResult<MediaFiles> queryMediaFiles(Long userId, PageParams pageParams, QueryMediaParamsDto queryMediaParamsDto) {
+    public PageResultVO<MediaFiles> queryMediaFiles(Long userId, PageParamsDTO pageParams, QueryMediaParamsDTO queryMediaParamsDto) {
         // 构建查询条件对象
         LambdaQueryWrapper<MediaFiles> queryWrapper = new LambdaQueryWrapper<>();
         queryWrapper.like(!StrUtil.isEmpty(queryMediaParamsDto.getFileName()), MediaFiles::getFilename, queryMediaParamsDto.getFileName());
@@ -532,7 +549,7 @@ public class MediaFileServiceImpl extends ServiceImpl<MediaFilesMapper, MediaFil
         // 获取数据总数
         long total = pageResult.getTotal();
         // 构建结果集
-        PageResult<MediaFiles> mediaListResult = new PageResult<>(list, total, pageParams.getPageNo(), pageParams.getPageSize());
+        PageResultVO<MediaFiles> mediaListResult = new PageResultVO<>(list, total, pageParams.getPageNo(), pageParams.getPageSize());
         return mediaListResult;
     }
 

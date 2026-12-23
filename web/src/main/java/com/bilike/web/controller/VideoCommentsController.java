@@ -23,6 +23,9 @@ import java.util.List;
 @RequestMapping("/api/v1/comments")
 public class VideoCommentsController {
 
+    /**
+     * comments服务
+     */
     @Autowired
     private VideoCommentsService commentsService;
 

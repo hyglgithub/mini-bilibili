@@ -18,6 +18,9 @@ import lombok.experimental.Accessors;
 @Schema(name = "UserRole", description = "")
 public class UserRole {
 
+    /**
+     * 用户 ID
+     */
     @Schema(description = "用户id")
       @TableId(value = "user_id", type = IdType.AUTO)
     private Long userId;

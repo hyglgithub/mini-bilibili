@@ -12,9 +12,15 @@ import java.util.Map;
 @Service
 public class UserBehaviorService {
 
+    /**
+     * Redis用户Model服务
+     */
     @Autowired
     private RedisUserModelService redisUserModelService;
 
+    /**
+     * 注入的最大概率
+     */
     private double maxProbability = 1.0; // 最大概率
 
     // 增加或减少标签概率

@@ -1,7 +1,7 @@
 package com.bilike.common.config;
 
 import com.bilike.model.dto.UserDTO;
-import com.bilike.model.entity.LoginUser;
+import com.bilike.model.security.LoginUser;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -66,7 +66,7 @@ public class LocalSecurityConfig {
     }
 
     /**
-     * /** 注入测试用户到 SecurityContext，避免 UserDTOHolder 取空。
+     * TestUserFilter 组件。
      */
     static class TestUserFilter extends OncePerRequestFilter {
         /**

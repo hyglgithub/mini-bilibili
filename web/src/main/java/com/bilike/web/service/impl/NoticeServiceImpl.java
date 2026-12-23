@@ -17,8 +17,14 @@ import org.springframework.stereotype.Service;
 @Service
 public class NoticeServiceImpl implements NoticeService {
 
+    /**
+     * 注入的 Redis 缓存工具
+     */
     @Resource
     RedisCache redisCache;
+    /**
+     * 注入的redisson
+     */
     @Resource
     Redisson redisson;
 

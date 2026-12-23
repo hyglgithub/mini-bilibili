@@ -24,24 +24,46 @@ import java.util.List;
 @ConditionalOnProperty(name = "bili.task.enabled", havingValue = "true")
 public class MediaTask {
 
-    /** 每个分片任务一次最多取多少条。 */
+    /**
+     * 每个分片任务一次最多取多少条。
+     */
     private static final int SCHEDULED_COUNT = 3;
-    /** 处理失败。 */
+    /**
+     * 处理失败。
+     */
     private static final String STATUS_FAILED = "3";
-    /** 处理成功。 */
+    /**
+     * 处理成功。
+     */
     private static final String STATUS_SUCCESS = "2";
-    /** 审核通过。 */
+    /**
+     * 审核通过。
+     */
     private static final String AUDIT_PASS = "002004";
-    /** 审核不通过。 */
+    /**
+     * 审核不通过。
+     */
     private static final String AUDIT_REJECT = "002001";
 
+    /**
+     * 媒资文件处理服务
+     */
     @Autowired
     private MediaFileProcessService mediaFileProcessService;
+    /**
+     * 注入的媒资文件服务
+     */
     @Autowired
     private MediaFileService mediaFileService;
+    /**
+     * 注入的moderation工具
+     */
     @Autowired
     private ModerationUtil moderationUtil;
 
+    /**
+     * 注入的ffmpegPath
+     */
     @Value("${videoprocess.ffmpegpath:}")
     private String ffmpegPath;
 

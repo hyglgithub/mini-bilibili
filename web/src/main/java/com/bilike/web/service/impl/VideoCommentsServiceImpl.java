@@ -28,8 +28,14 @@ import java.util.List;
 @Service
 public class VideoCommentsServiceImpl extends ServiceImpl<VideoCommentsMapper, VideoComments> implements VideoCommentsService {
 
+    /**
+     * 用户服务
+     */
     @Autowired
     private UserService userService;
+    /**
+     * 注入的stringRedis模板
+     */
     @Autowired
     private StringRedisTemplate stringRedisTemplate;
 

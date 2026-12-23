@@ -15,6 +15,9 @@ import java.util.Map;
 @RequiredArgsConstructor
 public class AdminStatsServiceImpl implements AdminStatsService {
 
+    /**
+     * 管理端统计数据访问接口
+     */
     private final AdminStatsMapper adminStatsMapper;
 
     /**

@@ -19,6 +19,9 @@ import java.time.LocalDateTime;
 @TableName("video_tag")
 public class VideoTags implements Serializable {
 
+    /**
+     * 序列化版本标识
+     */
     private static final long serialVersionUID = 1L;
 
     /**

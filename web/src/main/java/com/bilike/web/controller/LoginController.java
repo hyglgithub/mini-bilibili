@@ -18,6 +18,9 @@ import org.springframework.web.bind.annotation.*;
 @Tag(name = "用户登录")
 public class LoginController {
 
+    /**
+     * 用户服务
+     */
     @Autowired
     private UserService userService;
 
@@ -128,7 +131,7 @@ public class LoginController {
     /**
      * 签到。
      *
-     * @return JWT 令牌字符串
+     * @return 令牌字符串
      */
     @Operation(summary = "签到")
     @PostMapping("/sign")

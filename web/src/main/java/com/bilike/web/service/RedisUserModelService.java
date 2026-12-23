@@ -14,6 +14,9 @@ import java.util.Map;
 @Service
 public class RedisUserModelService {
 
+    /**
+     * 注入的 Redis 模板
+     */
     @Autowired
     private RedisTemplate<String, Object> redisTemplate;
 

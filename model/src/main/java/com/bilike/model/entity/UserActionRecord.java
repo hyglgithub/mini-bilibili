@@ -18,13 +18,28 @@ import lombok.experimental.Accessors;
 @Schema(name="UserActionRecords对象", description="")
 public class UserActionRecord implements Serializable {
 
+    /**
+     * 序列化版本标识
+     */
     private static final long serialVersionUID = 1L;
 
+    /**
+     * 主键 ID
+     */
     private Long id;
 
+    /**
+     * 用户 ID
+     */
     private Long userId;
 
+    /**
+     * 行为
+     */
     private Byte actionType;
 
+    /**
+     * 行为
+     */
     private byte[] actionData;
 }

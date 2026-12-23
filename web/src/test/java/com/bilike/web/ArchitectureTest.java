@@ -50,7 +50,7 @@ class ArchitectureTest {
      * 枚举项目内所有 Java 主源码文件。
      *
      * @param root 根目录
-     * @return Java 源码文件列表
+     * @return 源码文件列表
      */
     private static List<Path> javaSources(Path root) throws IOException {
         try (Stream<Path> walk = Files.walk(root)) {
@@ -296,6 +296,21 @@ class ArchitectureTest {
     /**
      * 验证写操作方法已声明事务。
      */
+    /**
+     * 验证 PostgreSQL 字符串计数列自增必须显式转换类型。
+     */
+    @Test
+    void postgresVarcharCountersUseExplicitCast() throws IOException {
+        Path root = repoRoot();
+        String service = read(root.resolve("web/src/main/java/com/bilike/web/service/impl/VideoServiceImpl.java"));
+        for (String column : new String[]{"likes", "coins", "shares"}) {
+            assertFalse(service.contains("setSql(\"" + column + " = " + column + " +"),
+                    "varchar counter must use CAST(... AS INTEGER): " + column);
+            assertFalse(service.contains("setSql(\"" + column + " = " + column + " -"),
+                    "varchar counter must use CAST(... AS INTEGER): " + column);
+        }
+    }
+
     @Test
     void writeServiceMethodsAreTransactional() throws IOException {
         Path root = repoRoot();

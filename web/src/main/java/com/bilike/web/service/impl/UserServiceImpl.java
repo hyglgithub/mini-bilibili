@@ -9,7 +9,7 @@ import com.bilike.common.utils.*;
 import com.bilike.model.dto.EditUserInfoDTO;
 import com.bilike.model.dto.PhoneLoginDTO;
 import com.bilike.model.dto.ResetPwdByPhoneDTO;
-import com.bilike.model.entity.LoginUser;
+import com.bilike.model.security.LoginUser;
 import com.bilike.model.entity.User;
 import com.bilike.web.mapper.MenuMapper;
 import com.bilike.web.mapper.UserMapper;
@@ -40,23 +40,44 @@ import java.util.concurrent.TimeUnit;
 @Service
 public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements UserService {
 
+    /**
+     * 认证
+     */
     @Autowired
     private AuthenticationManager authenticationManager;
 
+    /**
+     * 注入的 Redis 缓存工具
+     */
     @Autowired
     private RedisCache redisCache;
 
+    /**
+     * 注入的密码Encoder
+     */
     @Autowired
     private PasswordEncoder passwordEncoder;
 
+    /**
+     * 注入的菜单数据访问
+     */
     @Autowired
     private MenuMapper menuMapper;
 
+    /**
+     * 注入的邮件验证码工具
+     */
     @Autowired
     private MailCodeUtil mailCodeUtil;
 
+    /**
+     * 注入的stringRedis模板
+     */
     @Autowired
     private StringRedisTemplate stringRedisTemplate;
+    /**
+     * 注入的 JWT 工具类
+     */
     @Resource
     JwtUtil jwtUtil;
 
@@ -378,7 +399,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
     /**
      * 生成 JWT 签名令牌。
      *
-     * @return JWT 令牌字符串
+     * @return 令牌字符串
      */
     @Override
     public Result sign() {

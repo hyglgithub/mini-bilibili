@@ -1,7 +1,7 @@
 package com.bilike.web.service;
 
 import com.bilike.common.utils.Result;
-import com.bilike.model.dto.GetOssStsParam;
+import com.bilike.model.dto.GetOssStsParamDTO;
 import org.springframework.stereotype.Service;
 
 /**
@@ -17,7 +17,7 @@ public interface OssStsService {
      * @param getOssStsParam OSS 临时凭证请求参数
      * @return 图片上传临时凭证响应
      */
-    Result getOssStsImage(Long userId, GetOssStsParam getOssStsParam);
+    Result getOssStsImage(Long userId, GetOssStsParamDTO getOssStsParam);
 
     /**
      * 获取视频上传所需的 OSS 临时凭证。

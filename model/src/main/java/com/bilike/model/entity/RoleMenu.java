@@ -18,6 +18,9 @@ import lombok.experimental.Accessors;
 @Schema(name = "RoleMenu", description = "")
 public class RoleMenu {
 
+    /**
+     * 角色ID
+     */
     @Schema(description = "角色ID")
       @TableId(value = "role_id", type = IdType.AUTO)
     private Long roleId;

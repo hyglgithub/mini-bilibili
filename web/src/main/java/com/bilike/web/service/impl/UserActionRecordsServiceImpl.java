@@ -23,6 +23,9 @@ import java.util.Map;
 @Service
 public class UserActionRecordsServiceImpl extends ServiceImpl<UserActionRecordsMapper, UserActionRecord> implements UserActionRecordsService {
 
+    /**
+     * 用户行为Records数据访问接口
+     */
     @Autowired
     private UserActionRecordsMapper userActionRecordsMapper;
 

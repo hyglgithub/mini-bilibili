@@ -15,6 +15,9 @@ import java.util.concurrent.*;
 @Configuration
 public class GuavaCacheConfig {
 
+    /**
+     * 用户行为Records服务
+     */
     @Autowired
     private UserActionRecordsService userActionRecordsService;
 

@@ -3,7 +3,7 @@ package com.bilike.web.service.impl;
 import com.bilike.common.utils.MinioStorageUtil;
 import com.bilike.common.utils.Result;
 import com.bilike.model.constant.WebRedisConstants;
-import com.bilike.model.dto.GetOssStsParam;
+import com.bilike.model.dto.GetOssStsParamDTO;
 import com.bilike.web.service.OssStsService;
 import jakarta.annotation.Resource;
 import org.springframework.data.redis.core.StringRedisTemplate;
@@ -20,8 +20,14 @@ import java.util.Map;
 @Service
 public class OssStsServiceImpl implements OssStsService {
 
+    /**
+     * 注入的 MinIO 存储工具
+     */
     @Resource
     MinioStorageUtil minioStorageUtil;
+    /**
+     * 注入的stringRedis模板
+     */
     @Resource
     StringRedisTemplate stringRedisTemplate;
 
@@ -33,7 +39,7 @@ public class OssStsServiceImpl implements OssStsService {
      * @return 图片上传临时凭证响应
      */
     @Override
-    public Result getOssStsImage(Long userId, GetOssStsParam getOssStsParam) {
+    public Result getOssStsImage(Long userId, GetOssStsParamDTO getOssStsParam) {
         // 判断字段是否为type: avatar-头像 background-背景图 dynamicImage-动态图片 chatImage-聊天图片 commentImage-评论图片其中之一
         List<String> validTypes = Arrays.asList("avatar", "background", "dynamicImage", "chatImage", "commentImage");
         if (validTypes.contains(getOssStsParam.getType())) {

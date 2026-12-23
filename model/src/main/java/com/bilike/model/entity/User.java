@@ -22,6 +22,9 @@ import java.util.Date;
 @NoArgsConstructor
 @TableName("auth_user")
 public class User implements Serializable {
+    /**
+     * 序列化版本标识
+     */
     private static final long serialVersionUID = -40356785423868312L;
     
     /**

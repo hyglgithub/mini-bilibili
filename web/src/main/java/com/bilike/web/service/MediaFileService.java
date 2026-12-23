@@ -3,6 +3,8 @@ package com.bilike.web.service;
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.bilike.model.dto.*;
 import com.bilike.model.entity.MediaFiles;
+import com.bilike.model.vo.PageResultVO;
+import com.bilike.model.vo.UploadFileResultVO;
 
 import java.io.File;
 import java.io.IOException;
@@ -21,7 +23,7 @@ public interface MediaFileService extends IService<MediaFiles> {
      * @param queryMediaParamsDto 查询条件
      * @return 媒资分页查询结果
      */
-    PageResult<MediaFiles> queryMediaFiles(Long userId, PageParams pageParams, QueryMediaParamsDto queryMediaParamsDto);
+    PageResultVO<MediaFiles> queryMediaFiles(Long userId, PageParamsDTO pageParams, QueryMediaParamsDTO queryMediaParamsDto);
 
 
     /**
@@ -34,7 +36,7 @@ public interface MediaFileService extends IService<MediaFiles> {
      * @param objectName 对象名称
      * @return 文件对象
      */
-    UploadFileResultDto uploadFile(Long userId, UploadFileParamsDto uploadFileParamsDto, byte[] bytes, String folder, String objectName);
+    UploadFileResultVO uploadFile(Long userId, UploadFileParamsDTO uploadFileParamsDto, byte[] bytes, String folder, String objectName);
 
     /**
      * 将媒资文件信息写入数据库。
@@ -46,7 +48,7 @@ public interface MediaFileService extends IService<MediaFiles> {
      * @param bucket 桶
      * @return 媒资对象
      */
-    MediaFiles addMediaFilesToDB(Long userId, UploadFileParamsDto uploadFileParamsDto, String objectName, String fileMD5, String bucket);
+    MediaFiles addMediaFilesToDB(Long userId, UploadFileParamsDTO uploadFileParamsDto, String objectName, String fileMD5, String bucket);
 
     /**
      * 检查对象存储中文件是否存在或上传参数是否合法。
@@ -84,7 +86,7 @@ public interface MediaFileService extends IService<MediaFiles> {
      * @param uploadFileParamsDto 文件信息
      * @return 分片是否合并成功
      */
-    Boolean mergeChunks(Long userId, String fileMd5, int chunkTotal, UploadFileParamsDto uploadFileParamsDto) throws IOException;
+    Boolean mergeChunks(Long userId, String fileMd5, int chunkTotal, UploadFileParamsDTO uploadFileParamsDto) throws IOException;
 
     /**
      * 根据文件 ID 查询媒资信息。

@@ -20,6 +20,9 @@ import java.time.LocalDateTime;
 @TableName("video_section")
 public class VideoSection implements Serializable {
 
+    /**
+     * 序列化版本标识
+     */
     private static final long serialVersionUID = 1L;
 
     /**

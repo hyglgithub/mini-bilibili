@@ -12,6 +12,9 @@ import org.springframework.stereotype.Component;
 @ConditionalOnProperty(name = "bili.task.enabled", havingValue = "true")
 public class HotVideoScheduler {
 
+    /**
+     * 视频Hotness服务
+     */
     @Autowired
     private VideoHotnessService videoHotnessService;
 

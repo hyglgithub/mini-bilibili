@@ -22,10 +22,19 @@ import java.util.List;
 @Slf4j
 @Service
 public class MediaFileProcessServiceImpl implements MediaFileProcessService {
+    /**
+     * 媒资处理数据访问接口
+     */
     @Autowired
     private MediaProcessMapper mediaProcessMapper;
+    /**
+     * 注入的媒资处理History数据访问
+     */
     @Autowired
     private MediaProcessHistoryMapper mediaProcessHistoryMapper;
+    /**
+     * 注入的媒资Files数据访问
+     */
     @Autowired
     private MediaFilesMapper mediaFilesMapper;
 

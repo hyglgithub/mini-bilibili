@@ -4,7 +4,7 @@ package com.bilike.common.filter;
 import com.bilike.common.utils.JwtUtil;
 import com.bilike.common.utils.RedisCache;
 import com.bilike.model.constant.RedisConstants;
-import com.bilike.model.entity.LoginUser;
+import com.bilike.model.security.LoginUser;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -28,8 +28,14 @@ import java.util.concurrent.TimeUnit;
 @Profile("!local") // local 全放行，不注册 JWT 过滤器
 public class JwtAuthenticationTokenFilter extends OncePerRequestFilter {
 
+    /**
+     * 注入的 Redis 缓存工具
+     */
     @Autowired
     private RedisCache redisCache;
+    /**
+     * 注入的 JWT 工具类
+     */
     @Autowired
     private JwtUtil jwtUtil;
 

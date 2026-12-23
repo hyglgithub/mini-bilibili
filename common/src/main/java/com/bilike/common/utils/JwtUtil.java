@@ -18,9 +18,15 @@ import java.util.HashMap;
 @Component
 public class JwtUtil {
 
+    /**
+     * JWT 令牌有效期
+     */
     @Value("${jwt.ttl}")
     public Long jwtTtl;
 
+    /**
+     * JWT 签名密钥
+     */
     @Value("${jwt.key}")
     public String jwtKey;
 
@@ -28,7 +34,7 @@ public class JwtUtil {
      * 生成 JWT 令牌。
      *
      * @param subject 用户主体
-     * @return 令牌字符串
+     * @return 字符串结果
      */
     public String createJWT(String subject) {
         return getJwtBuilder(subject, null).compact();
@@ -39,7 +45,7 @@ public class JwtUtil {
      *
      * @param subject 用户主体
      * @param ttlMillis 有效期（毫秒）
-     * @return 令牌字符串
+     * @return 字符串结果
      */
     public String createJWT(String subject, Long ttlMillis) {
         return getJwtBuilder(subject, ttlMillis).compact();
@@ -50,7 +56,7 @@ public class JwtUtil {
      *
      * @param subject 用户主体
      * @param ttlMillis 有效期（毫秒）
-     * @return JwtBuilder 对象
+     * @return 对象
      */
     private JwtBuilder getJwtBuilder(String subject, Long ttlMillis) {
         long nowMillis = System.currentTimeMillis();
@@ -69,7 +75,7 @@ public class JwtUtil {
      * 解析并校验 JWT 令牌。
      *
      * @param jwt JWT
-     * @return 载荷
+     * @return Claims对象
      */
     public Claims parseJWT(String jwt) throws Exception {
         return Jwts.parser()
@@ -100,6 +106,11 @@ public class JwtUtil {
         return signTime == null ? null : ((Number) signTime).longValue();
     }
 
+    /**
+     * 键。
+     *
+     * @return SecretKey对象
+     */
     private SecretKey signingKey() {
         return Keys.hmacShaKeyFor(jwtKey.getBytes(StandardCharsets.UTF_8));
     }

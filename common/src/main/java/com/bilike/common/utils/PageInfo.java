@@ -15,7 +15,13 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 public class PageInfo<T> {
+    /**
+     * 分页记录列表
+     */
     private List<T> records;
+    /**
+     * 总记录数
+     */
     private Long total;
 
     /**

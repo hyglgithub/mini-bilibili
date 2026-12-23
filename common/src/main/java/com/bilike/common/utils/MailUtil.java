@@ -14,13 +14,21 @@ import org.springframework.stereotype.Component;
 @Slf4j
 @Component
 public class MailUtil {
+    /**
+     * 注入的邮件发送器
+     */
     @Resource
     private JavaMailSender javaMailSender;
 
+    /**
+     * 发件人邮箱地址
+     */
     @Value("${spring.mail.username:}")
     private String MAIL_FROM;
 
-    /** 本地模式：不发送 SMTP，仅打印日志（开发环境无邮件服务器） */
+    /**
+     * 本地模式：不发送 SMTP，仅打印日志（开发环境无邮件服务器）
+     */
     @Value("${bili.mail.local-code:true}")
     private boolean localCode;
 

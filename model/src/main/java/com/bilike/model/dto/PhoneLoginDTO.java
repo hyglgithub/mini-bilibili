@@ -10,6 +10,12 @@ import java.io.Serializable;
 @Data
 public class PhoneLoginDTO implements Serializable {
 
+    /**
+     * 手机
+     */
     private String phoneNumber;
+    /**
+     * 响应错误码
+     */
     private String code;
 }

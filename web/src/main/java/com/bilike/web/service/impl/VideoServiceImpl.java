@@ -15,7 +15,7 @@ import com.bilike.model.entity.*;
 import com.bilike.model.dto.AddVideoDTO;
 import com.bilike.model.dto.EditVideoDTO;
 import com.bilike.model.dto.VideoPageQueryDTO;
-import com.bilike.model.vo.MyOperation;
+import com.bilike.model.vo.MyOperationVO;
 import com.bilike.model.vo.VideoPageVO;
 import com.bilike.model.vo.VideoVO;
 import com.bilike.web.mapper.*;
@@ -42,22 +42,49 @@ import java.util.Map;
 public class VideoServiceImpl extends ServiceImpl<VideoMapper, Video> implements VideoService{
 
 
+    /**
+     * 注入的 Redis 缓存工具
+     */
     @Autowired
     private StringRedisTemplate stringRedisTemplate;
+    /**
+     * 注入的视频数据访问
+     */
     @Autowired
     private VideoMapper videoMapper;
+    /**
+     * 注入的用户数据访问
+     */
     @Autowired
     private UserMapper userMapper;
+    /**
+     * 注入的视频分区数据访问
+     */
     @Autowired
     private VideoSectionMapper videoSectionMapper;
+    /**
+     * 注入的视频状态数据访问
+     */
     @Autowired
     private VideoStatusMapper videoStatusMapper;
+    /**
+     * 注入的视频类型数据访问
+     */
     @Autowired
     private VideoTypeMapper videoTypeMapper;
+    /**
+     * 注入的视频标签数据访问
+     */
     @Autowired
     private VideoTagsMapper videoTagsMapper;
+    /**
+     * 注入的视频标签Map数据访问
+     */
     @Autowired
     private VideoTagMapMapper videoTagMapMapper;
+    /**
+     * 注入的视频收藏数数据访问
+     */
     @Autowired
     private VideoCollectionsMapper videoCollectionsMapper;
 
@@ -273,14 +300,14 @@ public class VideoServiceImpl extends ServiceImpl<VideoMapper, Video> implements
         Double score = stringRedisTemplate.opsForZSet().score(key, userId.toString());
         if(score == null){
             // 2.2 还未点赞，添加点赞
-            boolean isSuccess = update().setSql("likes = likes + 1").eq("id", videoId).update();
+            boolean isSuccess = update().setSql("likes = CAST(likes AS INTEGER) + 1").eq("id", videoId).update();
             if(isSuccess){
                 // 添加到redis
                 stringRedisTemplate.opsForZSet().add(key, userId.toString(), System.currentTimeMillis());
             }
         }else {
             // 2.1 已经点赞，取消点赞
-            boolean isSuccess = update().setSql("likes = likes - 1").eq("id", videoId).update();
+            boolean isSuccess = update().setSql("likes = CAST(likes AS INTEGER) - 1").eq("id", videoId).update();
             if(isSuccess){
                 // 添加到redis
                 stringRedisTemplate.opsForZSet().remove(key, userId.toString());
@@ -307,7 +334,7 @@ public class VideoServiceImpl extends ServiceImpl<VideoMapper, Video> implements
         String key = RedisConstants.VIDEO_COIN_KEY + videoId;
         Double score = stringRedisTemplate.opsForZSet().score(key, userId.toString());
         if(score == null){
-            boolean videoBool = update().setSql("coins = coins + " + count).eq("id", videoId).update();
+            boolean videoBool = update().setSql("coins = CAST(coins AS INTEGER) + " + count).eq("id", videoId).update();
             if(videoBool){
                 // 添加到redis
                 stringRedisTemplate.opsForZSet().add(key, userId.toString(), System.currentTimeMillis());
@@ -401,7 +428,7 @@ public class VideoServiceImpl extends ServiceImpl<VideoMapper, Video> implements
         Double score = stringRedisTemplate.opsForZSet().score(key, userId.toString());
         if(score == null){
             // 2.2 还未分享，添加分享数
-            boolean isSuccess = update().setSql("shares = shares + 1").eq("id", videoId).update();
+            boolean isSuccess = update().setSql("shares = CAST(shares AS INTEGER) + 1").eq("id", videoId).update();
             if(isSuccess){
                 // 添加到redis
                 stringRedisTemplate.opsForZSet().add(key, userId.toString(), System.currentTimeMillis());
@@ -487,7 +514,7 @@ public class VideoServiceImpl extends ServiceImpl<VideoMapper, Video> implements
             }
         }
         // 3.3 返回数据
-        MyOperation operation = new MyOperation(likeScore != null, coinScore != null, collectScore != null);
+        MyOperationVO operation = new MyOperationVO(likeScore != null, coinScore != null, collectScore != null);
         return Result.ok(operation);
     }
 

@@ -7,10 +7,26 @@ import lombok.Getter;
  */
 @Getter
 public final class Result {
+    /**
+     * 响应错误码
+     */
     private final long code;
+    /**
+     * 响应提示信息
+     */
     private final String msg;
+    /**
+     * 响应数据
+     */
     private final Object data;
 
+    /**
+     * 根据错误码、提示信息与数据构造统一响应。
+     *
+     * @param code 响应错误码
+     * @param msg 响应提示信息
+     * @param data 响应数据
+     */
     private Result(long code, String msg, Object data) {
         this.code = code;
         this.msg = msg;

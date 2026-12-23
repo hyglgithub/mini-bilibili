@@ -3,6 +3,7 @@ package com.bilike.model.entity;
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
+import com.bilike.model.validation.ValidGroup;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
@@ -14,23 +15,17 @@ import lombok.experimental.Accessors;
 import java.time.LocalDateTime;
 
 /**
- * <p>
- * 视频收藏夹表
- * </p>
- *
- * @author 欢迎光临
- * @since 2024-08-15
+ * 视频收藏夹实体，对应 video_collection 表。
  */
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
 @TableName("video_collection")
-
-/**
- * 视频收藏夹实体，对应 video_collections 表。
- */
 @Schema(description = "视频收藏夹实体类")
 public class VideoCollections {
+    /**
+     * 序列化版本标识
+     */
     private static final long serialVersionUID = 1L;
 
     /**

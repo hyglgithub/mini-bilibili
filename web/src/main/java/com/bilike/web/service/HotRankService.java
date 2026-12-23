@@ -15,6 +15,9 @@ import java.util.Set;
 @Service
 public class HotRankService {
 
+    /**
+     * 注入的 Redis 模板
+     */
     @Autowired
     private RedisTemplate<String, Object> redisTemplate;
 

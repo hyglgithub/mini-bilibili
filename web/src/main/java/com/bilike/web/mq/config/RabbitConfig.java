@@ -17,7 +17,9 @@ import org.springframework.beans.factory.annotation.Qualifier;
 @EnableRabbit  // 启用 RabbitMQ 注解支持
 public class RabbitConfig {
 
-    // 定义队列名称常量
+    /**
+     * 定义队列名称常量
+     */
     public static final String DYNAMIC_QUEUE = "DynamicQueue";
 
     // 创建队列 Bean

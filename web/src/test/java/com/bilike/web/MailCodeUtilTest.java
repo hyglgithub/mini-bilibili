@@ -19,8 +19,17 @@ import static org.junit.jupiter.api.Assertions.*;
  */
 class MailCodeUtilTest {
 
+    /**
+     * 验证码
+     */
     private MailCodeUtil mailCodeUtil;
+    /**
+     * 验证码
+     */
     private AtomicReference<String> storedCode;
+    /**
+     * 已发送邮件正文
+     */
     private AtomicReference<String> sentText;
 
     /**

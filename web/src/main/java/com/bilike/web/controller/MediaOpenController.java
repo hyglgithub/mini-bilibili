@@ -25,9 +25,15 @@ import org.springframework.web.bind.annotation.RestController;
 @Tag(name = "媒资文件预览接口")
 public class MediaOpenController {
 
+    /**
+     * 媒资文件服务
+     */
     @Autowired
     private MediaFileService mediaFileService;
 
+    /**
+     * 注入的媒资工具
+     */
     @Autowired
     private MediaUtil mediaUtil;
 

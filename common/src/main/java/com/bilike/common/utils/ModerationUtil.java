@@ -34,7 +34,7 @@ public class ModerationUtil {
      * 执行视频初审。
      *
      * @param videoUrl 视频
-     * @return null 表示无需审核
+     * @return 表示无需审核
      */
     public String videoModerateFirst(String videoUrl) {
         log.info("本地放行模式：跳过视频审核提交, url={}", videoUrl);

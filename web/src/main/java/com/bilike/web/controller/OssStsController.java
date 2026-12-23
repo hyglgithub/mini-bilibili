@@ -2,7 +2,7 @@ package com.bilike.web.controller;
 
 import com.bilike.common.utils.Result;
 import com.bilike.common.utils.UserDTOHolder;
-import com.bilike.model.dto.GetOssStsParam;
+import com.bilike.model.dto.GetOssStsParamDTO;
 import com.bilike.web.service.OssStsService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -24,6 +24,9 @@ import org.springframework.web.bind.annotation.RestController;
 @Validated
 public class OssStsController {
 
+    /**
+     * OSSSts服务
+     */
     @Resource
     OssStsService ossStsService;
 
@@ -36,7 +39,7 @@ public class OssStsController {
     @GetMapping("/image")
     @Operation(summary = "获取图片上传预签名地址 " +
             "type: avatar-头像 background-背景图 dynamicImage-动态图片 chatImage-聊天图片 commentImage-评论图片其中之一")
-    public Result getOssStsImage(@ParameterObject @Validated GetOssStsParam getOssStsParam) {
+    public Result getOssStsImage(@ParameterObject @Validated GetOssStsParamDTO getOssStsParam) {
         Long userId = UserDTOHolder.getUserDTO().getId();
         return ossStsService.getOssStsImage(userId, getOssStsParam);
     }

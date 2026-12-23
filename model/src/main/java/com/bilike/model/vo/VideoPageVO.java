@@ -11,6 +11,9 @@ import java.time.LocalDateTime;
 @Data
 public class VideoPageVO implements Serializable {
 
+    /**
+     * 主键 ID
+     */
     private Integer id;
 
     /**

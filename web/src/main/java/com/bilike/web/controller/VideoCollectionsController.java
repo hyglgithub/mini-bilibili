@@ -2,7 +2,7 @@ package com.bilike.web.controller;
 
 
 import com.bilike.common.utils.Result;
-import com.bilike.model.entity.ValidGroup;
+import com.bilike.model.validation.ValidGroup;
 import com.bilike.model.entity.VideoCollections;
 import com.bilike.model.vo.CollectionVO;
 import com.bilike.web.service.VideoCollectionsService;
@@ -22,6 +22,9 @@ import org.springframework.web.bind.annotation.*;
 @Tag(name = "视频收藏模块")
 public class VideoCollectionsController {
 
+    /**
+     * 收藏数服务
+     */
     @Autowired
     private VideoCollectionsService collectionsService;
 

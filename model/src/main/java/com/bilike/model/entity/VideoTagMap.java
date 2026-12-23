@@ -16,6 +16,9 @@ import lombok.experimental.Accessors;
 @TableName("video_tag_map")
 public class VideoTagMap {
 
+    /**
+     * 序列化版本标识
+     */
     private static final long serialVersionUID = 1L;
 
     /**

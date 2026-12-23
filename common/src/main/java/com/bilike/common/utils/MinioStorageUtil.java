@@ -18,17 +18,32 @@ import java.util.Map;
 @Component
 public class MinioStorageUtil {
 
+    /**
+     * 临时访问链接有效期（秒）
+     */
     private static final int EXPIRY_SECONDS = 900;
 
+    /**
+     * 注入的 MinIO 客户端
+     */
     @Resource
     private MinioClient minioClient;
 
+    /**
+     * 对象存储服务地址
+     */
     @Value("${minio.endpoint}")
     private String endpoint;
 
+    /**
+     * 媒资文件存储桶
+     */
     @Value("${minio.bucket.mediafiles}")
     private String mediaBucket;
 
+    /**
+     * 视频文件存储桶
+     */
     @Value("${minio.bucket.videofiles}")
     private String videoBucket;
 

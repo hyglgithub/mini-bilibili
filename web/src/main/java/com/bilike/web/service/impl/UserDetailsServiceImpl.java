@@ -1,7 +1,7 @@
 package com.bilike.web.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.bilike.model.entity.LoginUser;
+import com.bilike.model.security.LoginUser;
 import com.bilike.model.entity.User;
 import com.bilike.web.mapper.MenuMapper;
 import com.bilike.web.mapper.UserMapper;
@@ -20,8 +20,14 @@ import java.util.Objects;
 @Service
 public class UserDetailsServiceImpl implements UserDetailsService {
 
+    /**
+     * 用户数据访问接口
+     */
     @Autowired
     private UserMapper userMapper;
+    /**
+     * 注入的菜单数据访问
+     */
     @Autowired
     private MenuMapper menuMapper;
 

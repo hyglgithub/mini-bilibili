@@ -5,6 +5,8 @@ import com.bilike.common.exception.BiLikeException;
 import com.bilike.common.utils.UserDTOHolder;
 import com.bilike.model.dto.*;
 import com.bilike.model.entity.MediaFiles;
+import com.bilike.model.vo.PageResultVO;
+import com.bilike.model.vo.UploadFileResultVO;
 import com.bilike.web.service.MediaFileService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -28,6 +30,9 @@ import java.io.IOException;
 public class MediaFilesController {
 
 
+    /**
+     * 媒资文件服务
+     */
     @Autowired
     private MediaFileService mediaFileService;
 
@@ -42,7 +47,7 @@ public class MediaFilesController {
      */
     @Operation(summary = "媒资列表查询接口")
     @PostMapping("/files")
-    public PageResult<MediaFiles> list(Long userId, PageParams pageParams, @Valid @RequestBody QueryMediaParamsDto queryMediaParamsDto) {
+    public PageResultVO<MediaFiles> list(Long userId, PageParamsDTO pageParams, @Valid @RequestBody QueryMediaParamsDTO queryMediaParamsDto) {
         return mediaFileService.queryMediaFiles(userId, pageParams, queryMediaParamsDto);
 
     }
@@ -58,10 +63,10 @@ public class MediaFilesController {
      */
     @Operation(summary ="上传文件")
     @PostMapping(value = "/coursefile", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    public UploadFileResultDto upload(@RequestPart("filedata") MultipartFile upload,
+    public UploadFileResultVO upload(@RequestPart("filedata") MultipartFile upload,
                                       @RequestParam(value = "folder", required = false) String folder,
                                       @RequestParam(value = "objectName", required = false) String objectName) {
-        UploadFileParamsDto uploadFileParamsDto = new UploadFileParamsDto();
+        UploadFileParamsDTO uploadFileParamsDto = new UploadFileParamsDTO();
         uploadFileParamsDto.setFileSize(upload.getSize());
         String contentType = upload.getContentType();
         if (contentType.contains("image")) {
@@ -74,7 +79,7 @@ public class MediaFilesController {
         uploadFileParamsDto.setContentType(contentType);
         Long userId = UserDTOHolder.getUserDTO().getId();
         try {
-            UploadFileResultDto uploadFileResultDto = mediaFileService.uploadFile(userId, uploadFileParamsDto, upload.getBytes(), folder, objectName);
+            UploadFileResultVO uploadFileResultDto = mediaFileService.uploadFile(userId, uploadFileParamsDto, upload.getBytes(), folder, objectName);
 
             // 提交检测任务到异步线程
             processModerationAsync(uploadFileResultDto);
@@ -92,7 +97,7 @@ public class MediaFilesController {
      * @param uploadFileResultDto 文件
      */
     @Async
-    void processModerationAsync(UploadFileResultDto uploadFileResultDto) {
+    void processModerationAsync(UploadFileResultVO uploadFileResultDto) {
         // 本地放行：不再提交审核任务，直接将审核状态置为通过(002004)
         boolean update = mediaFileService.update(new LambdaUpdateWrapper<MediaFiles>()
                 .eq(MediaFiles::getId, uploadFileResultDto.getId())

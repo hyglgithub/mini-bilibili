@@ -13,9 +13,15 @@ import java.util.Map;
 @Service
 public class TagProbabilityService {
 
+    /**
+     * RedisSystem标签服务
+     */
     @Autowired
     private RedisSystemTagsService redisSystemTagsService;
 
+    /**
+     * 注入的Redis用户Model服务
+     */
     @Autowired
     private RedisUserModelService redisUserModelService;
 

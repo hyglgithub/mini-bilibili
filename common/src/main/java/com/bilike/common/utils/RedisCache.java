@@ -17,6 +17,9 @@ import java.util.concurrent.TimeUnit;
 @Component
 public class RedisCache
 {
+    /**
+     * 注入的 Redis 模板
+     */
     @Autowired
     public RedisTemplate redisTemplate;
  
@@ -132,7 +135,7 @@ public class RedisCache
      *
      * @param key 缓存键值
      * @param dataSet 缓存的数据
-     * @return BoundSetOperations<String, T>对象
+     * @return T>对象
      */
     public <T> BoundSetOperations<String, T> setCacheSet(final String key, final Set<T> dataSet)
     {

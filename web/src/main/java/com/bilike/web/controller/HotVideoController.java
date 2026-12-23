@@ -18,9 +18,15 @@ import java.util.List;
 @RequestMapping("/api/v1/discovery/hot-videos")
 public class HotVideoController {
 
+    /**
+     * 热门视频Push服务
+     */
     @Autowired
     private HotVideoPushService hotVideoPushService;
 
+    /**
+     * 注入的热门榜单服务
+     */
     @Autowired
     private HotRankService hotRankService;
 

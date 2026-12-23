@@ -16,6 +16,9 @@ import java.util.stream.Collectors;
 @Service
 public class HotVideoPushService {
 
+    /**
+     * 注入的 Redis 模板
+     */
     @Autowired
     private RedisTemplate<String, Object> redisTemplate;
 

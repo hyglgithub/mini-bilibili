@@ -9,6 +9,9 @@ public enum LikeType {
     LIKE_COMMENT((byte) 1),
     LIKE_VIDEO((byte) 2);
 
+    /**
+     * 缓存值
+     */
     private final byte value;
 
     LikeType(byte value) {

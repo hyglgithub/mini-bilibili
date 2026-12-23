@@ -3,7 +3,7 @@ package com.bilike.web;
 import com.bilike.common.filter.JwtAuthenticationTokenFilter;
 import com.bilike.common.utils.Result;
 import com.bilike.model.dto.UserDTO;
-import com.bilike.model.entity.LoginUser;
+import com.bilike.model.security.LoginUser;
 import com.bilike.web.controller.OssStsController;
 import com.bilike.web.controller.VideoController;
 import com.bilike.web.service.OssStsService;
@@ -36,6 +36,9 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
  */
 class ApiRouteTest {
 
+    /**
+     * 注入的 MockMvc 测试客户端
+     */
     private MockMvc mvc;
     private final AtomicInteger operationCalls = new AtomicInteger();
     private final AtomicInteger imageCalls = new AtomicInteger();

@@ -2,7 +2,7 @@ package com.bilike.web.controller;
 
 import com.bilike.common.utils.Result;
 import com.bilike.common.utils.UserDTOHolder;
-import com.bilike.model.dto.UploadFileParamsDto;
+import com.bilike.model.dto.UploadFileParamsDTO;
 import com.bilike.web.service.MediaFileService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -22,6 +22,9 @@ import java.io.IOException;
 @RequestMapping("/api/v1/uploads")
 public class MediaUploadController {
 
+    /**
+     * 媒资文件服务
+     */
     @Autowired
     private MediaFileService mediaFileService;
 
@@ -79,7 +82,7 @@ public class MediaUploadController {
     @PostMapping("/merge")
     public Result mergeChunks(@RequestParam("fileMd5") String fileMd5, @RequestParam("fileName") String fileName, @RequestParam("chunkTotal") int chunkTotal) throws IOException {
         Long userId = UserDTOHolder.getUserDTO().getId();
-        UploadFileParamsDto uploadFileParamsDto = new UploadFileParamsDto();
+        UploadFileParamsDTO uploadFileParamsDto = new UploadFileParamsDTO();
 
         uploadFileParamsDto.setFileType("001002");
         uploadFileParamsDto.setTags("课程视频");

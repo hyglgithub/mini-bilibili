@@ -17,10 +17,19 @@ import java.util.concurrent.TimeUnit;
 @Component
 public class MailCodeUtil {
 
+    /**
+     * 邮件
+     */
     @Resource
     MailUtil mailUtil;
+    /**
+     * 注入的redisson客户端
+     */
     @Resource
     RedissonClient redissonClient;
+    /**
+     * 注入的 Redis 缓存工具
+     */
     @Resource
     RedisCache redisCache;
 

@@ -23,6 +23,9 @@ import java.util.Map;
 @RequiredArgsConstructor
 public class AdminStatsController {
 
+    /**
+     * 管理端统计服务
+     */
     private final AdminStatsService adminStatsService;
 
     /**

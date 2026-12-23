@@ -1,0 +1,160 @@
+/**
+ * BiLike API client — single /api/v1 contract.
+ * All requests go through Next rewrites to the Spring Boot backend.
+ */
+
+export const TOKEN_KEY = 'bilike_token';
+export const USER_KEY = 'bilike_user';
+
+export interface Result<T> {
+  code: number;
+  msg: string;
+  data: T;
+}
+
+export interface PageData<T> {
+  records: T[];
+  total: number;
+  page?: number;
+  pageSize?: number;
+}
+
+export interface VideoPageVO {
+  id: number;
+  coverImage: string;
+  title: string;
+  duration: number;
+  viewCount: number;
+  userNickName: string;
+  createTime: string;
+}
+
+export interface VideoVO {
+  id: number;
+  coverImage: string;
+  title: string;
+  type: string;
+  section: string;
+  description: string;
+  duration: number;
+  viewCount: number;
+  status: string;
+  videoPath: string;
+  tags: string[];
+  userId: number;
+  likes: string;
+  coins: string;
+  collections: string;
+  shares: string;
+  createTime: string;
+  updateTime: string;
+}
+
+export interface VideoCommentVO {
+  id: number;
+  videoId: number;
+  userId: number;
+  parentId: number;
+  content: string;
+  likes: number;
+  createTime: string;
+  children: VideoCommentVO[];
+}
+
+export interface OperationVO {
+  isLike: boolean;
+  isCoin: boolean;
+  isCollect: boolean;
+}
+
+export interface LoginData {
+  token: string;
+  [key: string]: unknown;
+}
+
+export function getToken(): string {
+  if (typeof window === 'undefined') return '';
+  return localStorage.getItem(TOKEN_KEY) || '';
+}
+
+export function setSession(token: string, username: string): void {
+  localStorage.setItem(TOKEN_KEY, token);
+  localStorage.setItem(USER_KEY, username);
+}
+
+export function clearSession(): void {
+  localStorage.removeItem(TOKEN_KEY);
+  localStorage.removeItem(USER_KEY);
+}
+
+export function getUsername(): string {
+  if (typeof window === 'undefined') return '';
+  return localStorage.getItem(USER_KEY) || '';
+}
+
+export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
+  const headers = new Headers(init.headers || {});
+  const token = getToken();
+  if (token) headers.set('Authorization', `Bearer ${token}`);
+  if (init.body && !headers.has('Content-Type')) {
+    headers.set('Content-Type', 'application/json');
+  }
+  const response = await fetch(`/api/v1${path}`, { ...init, headers });
+  const text = await response.text();
+  let payload: Result<T> | T;
+  try {
+    payload = JSON.parse(text) as Result<T>;
+  } catch {
+    throw new Error(`服务响应异常 (${response.status}): ${text.slice(0, 120)}`);
+  }
+  if (payload && typeof payload === 'object' && 'code' in payload) {
+    const result = payload as Result<T>;
+    if (result.code !== 200) throw new Error(result.msg || `请求失败 (${result.code})`);
+    return result.data;
+  }
+  return payload as T;
+}
+
+export const bilike = {
+  login: (username: string, password: string) =>
+    api<LoginData>(`/auth/login?username=${encodeURIComponent(username)}&password=${encodeURIComponent(password)}`, { method: 'POST' }),
+
+  pageVideos: (params: { pageNo?: number; pageSize?: number; title?: string; order?: number; sectionId?: number } = {}) => {
+    const q = new URLSearchParams();
+    Object.entries(params).forEach(([k, v]) => { if (v !== undefined && v !== '') q.set(k, String(v)); });
+    return api<PageData<VideoPageVO>>(`/videos/page?${q.toString()}`);
+  },
+
+  getVideo: (id: number | string) => api<VideoVO>(`/videos/${id}`),
+  getVideosBatch: (ids: string) => api<VideoVO[]>(`/videos/batch/${ids}`),
+  recommendations: (userId: number | string) => api<string[]>(`/discovery/recommendations/${userId}`),
+  hotPush: () => api<string[]>(`/discovery/hot-videos/push`),
+  hotRank: () => api<string[]>(`/discovery/hot-videos/rank`),
+
+  comments: (videoId: number | string, pageNum = 1, pageSize = 20, order = 1) =>
+    api<PageData<VideoCommentVO>>(`/comments/page?videoId=${videoId}&pageNum=${pageNum}&pageSize=${pageSize}&order=${order}`),
+
+  addComment: (videoId: number, content: string, userId: number) =>
+    api<unknown>('/comments', { method: 'POST', body: JSON.stringify({ videoId, content, userId }) }),
+  deleteComment: (ids: string) => api<unknown>(`/comments/${ids}`, { method: 'DELETE' }),
+
+  like: (videoId: number) => api<unknown>(`/videos/like/${videoId}`, { method: 'PUT' }),
+  coin: (videoId: number, count = 2) => api<unknown>(`/videos/coin/${videoId}?count=${count}`, { method: 'PUT' }),
+  collect: (videoId: number, collectionIds: number[] = [1]) =>
+    api<unknown>(`/videos/collection/${videoId}?collectionIds=${collectionIds.join(',')}`, { method: 'POST' }),
+  operation: (videoId: number) => api<OperationVO>(`/videos/operation/${videoId}`),
+  share: (videoId: number) => api<unknown>(`/videos/share/${videoId}`),
+
+  sections: () => api<{ id: number; name: string }[]>('/video-sections/list'),
+  types: () => api<{ id: number; name: string }[]>('/video-types/list'),
+  tags: () => api<{ id: number; name: string }[]>('/video-tags/list'),
+  collections: () => api<{ id: number; name: string }[]>('/collections/list'),
+  products: () => api<unknown[]>('/products/list'),
+
+  addVideo: (body: Record<string, unknown>) =>
+    api<unknown>('/videos/add', { method: 'POST', body: JSON.stringify(body) }),
+
+  emailCode: (email: string) => api<unknown>(`/auth/email-code?email=${encodeURIComponent(email)}`),
+  verifyEmailCode: (email: string, code: string) =>
+    api<unknown>(`/auth/verify-email-code?email=${encodeURIComponent(email)}&code=${encodeURIComponent(code)}`, { method: 'POST' }),
+};

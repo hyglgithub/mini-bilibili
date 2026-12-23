@@ -8,6 +8,9 @@ import org.springframework.stereotype.Component;
 @Component
 public class MediaUtil {
 
+    /**
+     * 对象存储服务地址
+     */
     private String endpoint = "http://159.75.174.133:9000";
 
     /**

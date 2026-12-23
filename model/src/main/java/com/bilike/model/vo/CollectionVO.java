@@ -11,8 +11,14 @@ import java.util.Set;
 @Data
 public class CollectionVO {
 
+    /**
+     * 视频
+     */
     private VideoCollections videoCollections;
 
+    /**
+     * 视频
+     */
     private Set<String> videoList;
 
 }

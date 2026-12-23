@@ -14,8 +14,14 @@ import java.time.LocalDateTime;
 @TableName("media_process_task_history")
 public class MediaProcessHistory implements Serializable {
 
+    /**
+     * 序列化版本标识
+     */
     private static final long serialVersionUID = 1L;
 
+    /**
+     * 主键 ID
+     */
     private Long id;
 
     /**
@@ -33,6 +39,9 @@ public class MediaProcessHistory implements Serializable {
      */
     private String bucket;
 
+    /**
+     * 文件路径
+     */
     private String filePath;
 
     /**

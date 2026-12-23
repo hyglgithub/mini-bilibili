@@ -11,10 +11,30 @@ import java.util.List;
  */
 public class Mp4VideoUtil extends VideoUtil {
 
-    String ffmpeg_path;// ffmpeg的安装位置
+    /**
+     * FFmpeg 可执行文件路径
+     */
+    String ffmpeg_path;
+    /**
+     * 源视频文件路径
+     */
     String video_path;
+    /**
+     * 输出 MP4 文件名
+     */
     String mp4_name;
+    /**
+     * 输出目录路径
+     */
     String mp4folder_path;
+    /**
+     * 根据 FFmpeg 路径与视频文件信息构造转码工具。
+     *
+     * @param ffmpeg_path FFmpeg 可执行文件路径
+     * @param video_path 源视频文件路径
+     * @param mp4_name 输出 MP4 文件名
+     * @param mp4folder_path 输出目录路径
+     */
     public Mp4VideoUtil(String ffmpeg_path, String video_path, String mp4_name, String mp4folder_path){
         super(ffmpeg_path);
         this.ffmpeg_path = ffmpeg_path;
@@ -93,10 +113,10 @@ public class Mp4VideoUtil extends VideoUtil {
      */
     public static void main(String[] args) throws IOException {
 
-//        //将标准输入流和错误输入流合并，通过标准输入流程读取信息
+// 将标准输入流和错误输入流合并，通过标准输入流程读取信息
 
         // ffmpeg的路径
-        String ffmpeg_path = "D:\\develop\\ffmpeg-6.0-essentials_build\\bin\\ffmpeg.exe";// ffmpeg的安装位置
+        String ffmpeg_path = "D:\\develop\\ffmpeg-6.0-essentials_build\\bin\\ffmpeg.exe";
         // 源avi视频的路径
         String video_path = "E:\\Download\\FileSamples\\AVI\\sample_1280x720.avi";
         // 转换后mp4文件的名称

@@ -10,9 +10,16 @@ import java.util.List;
  */
 public class VideoUtil {
 
-    // ffmpeg的安装位置
+    /**
+     * ffmpeg的安装位置
+     */
     String ffmpeg_path = "D:/develop/ffmpeg-6.0-essentials_build/bin/ffmpeg.exe";
 
+    /**
+     * 根据 FFmpeg 可执行文件路径构造媒体信息读取工具。
+     *
+     * @param ffmpeg_path FFmpeg 可执行文件路径
+     */
     public VideoUtil(String ffmpeg_path) {
         this.ffmpeg_path = ffmpeg_path;
     }
@@ -147,7 +154,7 @@ public class VideoUtil {
      * @param args 命令行参数
      */
     public static void main(String[] args) throws IOException {
-        String ffmpeg_path = "D:/develop/ffmpeg-6.0-essentials_build/bin/ffmpeg.exe";// ffmpeg的安装位置
+        String ffmpeg_path = "D:/develop/ffmpeg-6.0-essentials_build/bin/ffmpeg.exe";
         VideoUtil videoUtil = new VideoUtil(ffmpeg_path);
         String video_time = videoUtil.get_video_time("E:/Download/FileSamples/AVI/1.avi");
         System.out.println(video_time);

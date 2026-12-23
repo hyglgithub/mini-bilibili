@@ -93,7 +93,7 @@ public interface UserService extends IService<User> {
     /**
      * 生成 JWT 签名令牌。
      *
-     * @return JWT 令牌字符串
+     * @return 令牌字符串
      */
     Result sign();
 

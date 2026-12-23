@@ -8,16 +8,16 @@
         <version>3.2.3</version>
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
-    <groupId>com.bili</groupId>
-    <artifactId>mini-bilibili</artifactId>
+    <groupId>com.bilike</groupId>
+    <artifactId>bilike</artifactId>
     <version>1.0-SNAPSHOT</version>
     <packaging>pom</packaging>
     <modules>
-        <module>Common</module>
-        <module>Web</module>
-        <module>Admin</module>
-        <module>PoJo</module>
-        <module>Task</module>
+        <module>common</module>
+        <module>web</module>
+        <module>admin</module>
+        <module>model</module>
+        <module>task</module>
     </modules>
 
     <properties>
@@ -50,24 +50,10 @@
             <artifactId>spring-boot-starter-web</artifactId>
         </dependency>
 
-        <!-- Spring Boot的测试启动器，用于测试 -->
+        <!-- Spring Boot 测试启动器（含 JUnit 5、Mockito、spring-test） -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-test</artifactId>
-            <scope>test</scope>
-        </dependency>
-
-        <!--单元测试-->
-        <dependency>
-            <groupId>org.junit.jupiter</groupId>
-            <artifactId>junit-jupiter</artifactId>
-            <version>5.7.0</version>
-            <scope>test</scope>
-        </dependency>
-
-        <dependency>
-            <groupId>junit</groupId>
-            <artifactId>junit</artifactId>
             <scope>test</scope>
         </dependency>
 
@@ -84,25 +70,11 @@
             <version>3.5.5</version>
         </dependency>
 
-        <!-- MyBatis Plus代码生成器 -->
+        <!-- PostgreSQL 驱动（Supabase） -->
         <dependency>
-            <groupId>com.baomidou</groupId>
-            <artifactId>mybatis-plus-generator</artifactId>
-            <version>3.5.3</version>
-        </dependency>
-
-        <!-- Velocity引擎，用于生成代码或其他模板 -->
-        <dependency>
-            <groupId>org.apache.velocity</groupId>
-            <artifactId>velocity-engine-core</artifactId>
-            <version>2.0</version>
-        </dependency>
-
-        <!-- MySQL连接器 -->
-        <dependency>
-            <groupId>mysql</groupId>
-            <artifactId>mysql-connector-java</artifactId>
-            <version>8.0.15</version>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <version>42.7.4</version>
         </dependency>
 
         <!-- Lombok，用于简化JavaBean的编写 -->
@@ -138,25 +110,11 @@
             <version>5.8.23</version>
         </dependency>
 
-        <!-- 阿里云OSS SDK -->
-        <dependency>
-            <groupId>com.aliyun.oss</groupId>
-            <artifactId>aliyun-sdk-oss</artifactId>
-            <version>3.15.1</version>
-        </dependency>
-
         <!-- Redisson客户端，提供全面的Redis客户端功能 -->
         <dependency>
             <groupId>org.redisson</groupId>
             <artifactId>redisson-spring-boot-starter</artifactId>
             <version>3.32.0</version>
-        </dependency>
-
-        <!-- Java JWT库，用于生成和验证JSON Web Token -->
-        <dependency>
-            <groupId>com.auth0</groupId>
-            <artifactId>java-jwt</artifactId>
-            <version>3.19.1</version>
         </dependency>
 
         <!-- Spring Boot的验证启动器 -->
@@ -201,24 +159,23 @@
             <artifactId>jjwt</artifactId>
             <version>0.9.0</version>
         </dependency>
+        <!-- jjwt 0.9.0 依赖 JAXB，Java 17 已移除 javax.xml.bind，需显式补回 -->
+        <dependency>
+            <groupId>javax.xml.bind</groupId>
+            <artifactId>jaxb-api</artifactId>
+            <version>2.3.1</version>
+        </dependency>
+        <dependency>
+            <groupId>org.glassfish.jaxb</groupId>
+            <artifactId>jaxb-runtime</artifactId>
+            <version>2.3.1</version>
+        </dependency>
 
-        <!--minio依赖-->
+        <!--minio依赖（本地对象存储，含传递的 okhttp 客户端）-->
         <dependency>
             <groupId>io.minio</groupId>
             <artifactId>minio</artifactId>
             <version>7.1.0</version>
-        </dependency>
-        <!--okhttp-->
-        <dependency>
-            <groupId>com.squareup.okhttp3</groupId>
-            <artifactId>okhttp</artifactId>
-            <version>4.8.1</version>
-        </dependency>
-        <!--文本审核增强版PLUS服务SDK-->
-        <dependency>
-            <groupId>com.aliyun</groupId>
-            <artifactId>green20220302</artifactId>
-            <version>2.2.8</version>
         </dependency>
 
         <!--RoaringBitmap-->

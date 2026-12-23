@@ -1,0 +1,72 @@
+package com.bilike.common.filter;
+
+
+import com.bilike.common.utils.JwtUtil;
+import com.bilike.common.utils.RedisCache;
+import com.bilike.model.constant.RedisConstants;
+import com.bilike.model.entity.LoginUser;
+import jakarta.servlet.FilterChain;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.context.annotation.Profile;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.stereotype.Component;
+import org.springframework.util.StringUtils;
+import org.springframework.web.filter.OncePerRequestFilter;
+
+import java.io.IOException;
+import java.util.Objects;
+import java.util.concurrent.TimeUnit;
+
+@Component
+@Profile("!local") // local 全放行，不注册 JWT 过滤器
+public class JwtAuthenticationTokenFilter extends OncePerRequestFilter {
+
+    @Autowired
+    private RedisCache redisCache;
+    @Autowired
+    private JwtUtil jwtUtil;
+
+    @Override
+    protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
+        // 仅接受 Authorization: Bearer <JWT>
+        String authorization = request.getHeader("Authorization");
+        String token = (StringUtils.hasText(authorization) && authorization.startsWith("Bearer "))
+                ? authorization.substring(7).trim()
+                : null;
+        // token 为空直接放行，由 Security 链决定匿名访问或 401
+        if (!StringUtils.hasText(token)) {
+            //不携带token放行
+            filterChain.doFilter(request,response);
+            return;
+        }
+
+        //解析token
+        String userId;
+        Integer signTime;
+        try {
+            userId = (String) jwtUtil.getSubject(token);
+        } catch (Exception e) {
+            throw new RuntimeException("token非法");
+        }
+        //从redis中获取用户信息
+        String redisKey = "login:"+ userId;
+        LoginUser loginUser = redisCache.getCacheObject(redisKey);
+        //刷新token有效期
+        redisCache.expire(redisKey, RedisConstants.LOGIN_USER_TTL, TimeUnit.MINUTES);
+        if(Objects.isNull(loginUser)){
+            throw new RuntimeException("用户未登录");
+        }
+
+        //存入SecurityContextHolder
+        //获取权限信息封装到Authentication中
+        UsernamePasswordAuthenticationToken authenticationToken =
+                new UsernamePasswordAuthenticationToken(loginUser,null, loginUser.getAuthorities());
+        SecurityContextHolder.getContext().setAuthentication(authenticationToken);
+        //放行
+        filterChain.doFilter(request,response);
+    }
+}

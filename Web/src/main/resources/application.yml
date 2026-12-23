@@ -104,10 +104,7 @@ spring:
     driver-class-name: ${bili.datasource.driver-class-name} # JDBC驱动类名
     username: ${bili.datasource.username} # 数据库用户名
     password: ${bili.datasource.password} # 数据库密码
-    url: jdbc:mysql://${bili.datasource.host}:${bili.datasource.port}/${bili.datasource.database}?serverTimezone=UTC&characterEncoding=UTF-8&useUnicode=true&useSSL=false # 数据库连接URL
-
-  elasticsearch: # Elasticsearch配置
-    uris: ${bili.elasticsearch.uris} # Elasticsearch节点URI
+    url: jdbc:postgresql://${bili.datasource.host}:${bili.datasource.port}/${bili.datasource.database}?sslmode=require
 
   rabbitmq: # RabbitMQ配置
     host: ${bili.rabbitmq.host} # RabbitMQ服务器主机名
@@ -124,8 +121,8 @@ spring:
   mail: # 邮件服务配置
     default-encoding: UTF-8 # 默认编码
     host: ${bili.mail.host} # SMTP服务器主机名
-    username: ${bili.mail.username} # SMTP服务器用户名
-    password: ${bili.mail.password} # SMTP服务器密码
+    username: ${bili.mail.username:} # SMTP服务器用户名
+    password: ${bili.mail.password:} # SMTP服务器密码
     properties: # 邮件发送属性
       mail:
         smtp:
@@ -144,7 +141,7 @@ spring:
 
   web: # Web配置
     resources: # 资源处理配置
-      static-locations: classpath:/META-INF/resources/,classpath:/resources/,classpath:/,classpath:/public/,classpath:/itstyle/ # 静态资源位置
+      static-locations: classpath:/META-INF/resources/,classpath:/resources/,classpath:/static/,classpath:/,classpath:/public/,classpath:/itstyle/ # 静态资源位置
 
 # 配置SpringDoc，用于开放API文档
 springdoc:
@@ -155,7 +152,7 @@ springdoc:
   group-configs:
     - group: 'default'
       paths-to-match: '/**'
-      packages-to-scan: com.bili
+      packages-to-scan: com.bilike
   # 配置Swagger UI的相关设置
   swagger-ui:
     # 设置操作排序方式为字母顺序
@@ -165,24 +162,7 @@ springdoc:
     # 设置标签排序方式为字母顺序
     tags-sorter: alpha
 
-# 配置阿里云对象存储（OSS）的访问信息
-oss:
-  # OSS Endpoint，用于指定访问的区域节点
-  endpoint: ${bili.oss.endpoint}
-  # AccessKey ID，用于身份验证的密钥ID
-  accessKeyId: ${bili.oss.accessKeyId}
-  # AccessKey Secret，用于身份验证的密钥Secret
-  accessKeySecret: ${bili.oss.accessKeySecret}
-  # 角色ARN，用于指定扮演的角色
-  roleArn: ${bili.oss.roleArn}
-  # 角色会话名称，用于标识角色会话的名称
-  roleSessionName: ${bili.oss.roleSessionName}
-  # OSS Endpoint，用于直接访问OSS的节点
-  endpointForOss: ${bili.oss.endpointForOss}
-  # 存储桶名称，用于指定要操作的OSS存储桶
-  bucketName: ${bili.oss.bucketName}
-
-# 配置minio
+# 配置minio（本地对象存储，替代原阿里云 OSS）
 minio:
   endpoint: ${bili.minio.endpoint}
   accessKey: ${bili.minio.accessKey}
@@ -191,26 +171,15 @@ minio:
     mediafiles: ${bili.minio.bucket.mediafiles}
     videofiles: ${bili.minio.bucket.videofiles}
 
-# 配置ffmpeg
+# 本地化开关（开发环境无 SMTP / ffmpeg，默认本地模式）
+bili:
+  mail:
+    local-code: true # true=验证码走日志+固定666666，不发SMTP
+  ffmpeg:
+    path: "" # 空=跳过转码，直接发布原文件
+  task:
+    enabled: false # false=关闭定时任务
+
+# ffmpeg 路径（空值表示跳过转码）
 videoprocess:
-  ffmpegpath: D:\develop\ffmpeg-6.0-essentials_build\bin\ffmpeg.exe
-
-
-# 文本审核服务配置
-moderation:
-  # 阿里云访问密钥ID
-  access-key-id: ${bili.moderation.access-key-id}
-  # 阿里云访问密钥密码
-  access-key-secret: ${bili.moderation.access-key-secret}
-  # 区域ID，表示文本审核服务所在的地域
-  region-id: cn-shenzhen
-  # 服务接入点
-  endpoint: green-cip.cn-shenzhen.aliyuncs.com
-  # 读取超时时间，单位为毫秒
-  read-timeout: 6000
-  # 连接超时时间，单位为毫秒
-  connect-timeout: 3000
-  # 运行时读取超时时间，单位为毫秒
-  runtime-read-timeout: 10000
-  # 运行时连接超时时间，单位为毫秒
-  runtime-connect-timeout: 10000
+  ffmpegpath: ""

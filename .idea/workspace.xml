@@ -120,7 +120,7 @@
     <option name="showMembers" value="true" />
   </component>
   <component name="PropertiesComponent">
-    <property name="DatabaseDriversLRU" value="mongo&#10;mysql" />
+    <property name="DatabaseDriversLRU" value="mongo&#10;postgresql" />
     <property name="RequestMappingsPanelOrder0" value="0" />
     <property name="RequestMappingsPanelOrder1" value="1" />
     <property name="RequestMappingsPanelWidth0" value="75" />
@@ -145,7 +145,7 @@
       <recent name="E:\idea_workspace\learn_project\bililike\Web\src\main\resources" />
       <recent name="E:\idea_workspace\learn_project\bililike\Common\src\main\java\com\bili\common\utils" />
       <recent name="E:\idea_workspace\learn_project\bililike\Web\src\main\java\com\bili\web\task" />
-      <recent name="E:\idea_workspace\learn_project\bililike\Web\src\main\resources\com.bili.web.mapper" />
+      <recent name="E:\idea_workspace\learn_project\bililike\Web\src\main\resources\com.bilike.web.mapper" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
       <recent name="E:\idea_workspace\learn_project\bililike\Web\src\main\java\com\bili\web\controller" />
@@ -155,15 +155,15 @@
       <recent name="E:\idea_workspace\learn_project\bililike\Web\src\main\java\com\bili\web\mapper" />
     </key>
     <key name="MoveClassesOrPackagesDialog.RECENTS_KEY">
-      <recent name="com.bili.web" />
+      <recent name="com.bilike.web" />
       <recent name="" />
     </key>
     <key name="CopyClassDialog.RECENTS_KEY">
-      <recent name="com.bili.common.utils" />
-      <recent name="com.bili.common.config" />
-      <recent name="com.bili.common" />
-      <recent name="com.bili.web.config" />
-      <recent name="com.bili.common.filter.user" />
+      <recent name="com.bilike.common.utils" />
+      <recent name="com.bilike.common.config" />
+      <recent name="com.bilike.common" />
+      <recent name="com.bilike.web.config" />
+      <recent name="com.bilike.common.filter.user" />
     </key>
   </component>
   <component name="RunManager" selected="Spring Boot.WebApplication">
@@ -184,12 +184,12 @@
       <module name="Web" />
       <extension name="coverage">
         <pattern>
-          <option name="PATTERN" value="com.bili.web.*" />
+          <option name="PATTERN" value="com.bilike.web.*" />
           <option name="ENABLED" value="true" />
         </pattern>
       </extension>
-      <option name="PACKAGE_NAME" value="com.bili.web" />
-      <option name="MAIN_CLASS_NAME" value="com.bili.web.FFmpegTest" />
+      <option name="PACKAGE_NAME" value="com.bilike.web" />
+      <option name="MAIN_CLASS_NAME" value="com.bilike.web.FFmpegTest" />
       <option name="METHOD_NAME" value="testSystemClass" />
       <option name="TEST_OBJECT" value="method" />
       <method v="2">
@@ -200,12 +200,12 @@
       <module name="Web" />
       <extension name="coverage">
         <pattern>
-          <option name="PATTERN" value="com.bili.web.*" />
+          <option name="PATTERN" value="com.bilike.web.*" />
           <option name="ENABLED" value="true" />
         </pattern>
       </extension>
-      <option name="PACKAGE_NAME" value="com.bili.web" />
-      <option name="MAIN_CLASS_NAME" value="com.bili.web.RoaringBitmapTest" />
+      <option name="PACKAGE_NAME" value="com.bilike.web" />
+      <option name="MAIN_CLASS_NAME" value="com.bilike.web.RoaringBitmapTest" />
       <option name="METHOD_NAME" value="testGetUniqueUsers" />
       <option name="TEST_OBJECT" value="method" />
       <method v="2">
@@ -216,12 +216,12 @@
       <module name="Web" />
       <extension name="coverage">
         <pattern>
-          <option name="PATTERN" value="com.bili.web.*" />
+          <option name="PATTERN" value="com.bilike.web.*" />
           <option name="ENABLED" value="true" />
         </pattern>
       </extension>
-      <option name="PACKAGE_NAME" value="com.bili.web" />
-      <option name="MAIN_CLASS_NAME" value="com.bili.web.RoaringBitmapTest" />
+      <option name="PACKAGE_NAME" value="com.bilike.web" />
+      <option name="MAIN_CLASS_NAME" value="com.bilike.web.RoaringBitmapTest" />
       <option name="METHOD_NAME" value="testGetUniqueUsers2" />
       <option name="TEST_OBJECT" value="method" />
       <method v="2">
@@ -232,12 +232,12 @@
       <module name="Web" />
       <extension name="coverage">
         <pattern>
-          <option name="PATTERN" value="com.bili.web.*" />
+          <option name="PATTERN" value="com.bilike.web.*" />
           <option name="ENABLED" value="true" />
         </pattern>
       </extension>
-      <option name="PACKAGE_NAME" value="com.bili.web" />
-      <option name="MAIN_CLASS_NAME" value="com.bili.web.RoaringBitmapTest" />
+      <option name="PACKAGE_NAME" value="com.bilike.web" />
+      <option name="MAIN_CLASS_NAME" value="com.bilike.web.RoaringBitmapTest" />
       <option name="METHOD_NAME" value="testGetUniqueUsers4" />
       <option name="TEST_OBJECT" value="method" />
       <method v="2">
@@ -248,11 +248,11 @@
       <module name="Web" />
       <extension name="coverage">
         <pattern>
-          <option name="PATTERN" value="com.bili.web.*" />
+          <option name="PATTERN" value="com.bilike.web.*" />
           <option name="ENABLED" value="true" />
         </pattern>
       </extension>
-      <option name="SPRING_BOOT_MAIN_CLASS" value="com.bili.web.WebApplication" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.bilikeke.web.BiLikeWebApplication" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>

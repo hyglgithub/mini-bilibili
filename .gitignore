@@ -37,5 +37,20 @@ build/
 ### Mac OS ###
 .DS_Store
 
+# 日志文件
+logs/
 
-application-*.yml
+# 含明文连接凭据的开发配置，不提交
+web/src/main/resources/application-dev.yml
+web/src/main/resources/application-local.yml
+docs/连接信息.md
+
+### 任务过程文件 ###
+workspace/
+
+# 本地启动脚本（含 SSH 凭据，不提交）
+start.sh
+
+# Agent 工作数据（含远程服务器凭据，不提交）
+.workbuddy/
+*.log

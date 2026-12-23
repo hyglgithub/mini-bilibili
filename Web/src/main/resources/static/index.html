@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BiliLike 最小验证页</title>
+<style>
+  body { font-family: -apple-system, "Microsoft YaHei", sans-serif; margin: 0; background: #f6f7f8; color: #222; }
+  header { background: #fb7299; color: #fff; padding: 12px 20px; display: flex; align-items: center; gap: 16px; }
+  header h1 { font-size: 18px; margin: 0; }
+  .wrap { max-width: 960px; margin: 20px auto; padding: 0 16px; }
+  .card { background: #fff; border-radius: 8px; padding: 16px; margin-bottom: 16px; box-shadow: 0 1px 4px rgba(0,0,0,.06); }
+  input, button { padding: 8px 10px; font-size: 14px; border: 1px solid #d0d0d0; border-radius: 4px; }
+  button { background: #fb7299; color: #fff; border: none; cursor: pointer; }
+  button:disabled { background: #ccc; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+  .video { cursor: pointer; border: 1px solid #eee; border-radius: 6px; overflow: hidden; }
+  .video img { width: 100%; height: 120px; object-fit: cover; background: #eee; display: block; }
+  .video .meta { padding: 8px; }
+  .video .title { font-size: 14px; font-weight: 600; line-height: 1.4; }
+  .video .sub { font-size: 12px; color: #888; margin-top: 4px; }
+  .comment { border-bottom: 1px solid #f0f0f0; padding: 8px 0; font-size: 14px; }
+  .comment .sub { color: #888; font-size: 12px; }
+  .msg { color: #c7254e; font-size: 13px; min-height: 18px; }
+  .hidden { display: none; }
+  h2 { font-size: 16px; margin: 0 0 12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>BiliLike</h1>
+  <span>最小可验证前端</span>
+  <span id="userInfo" style="margin-left:auto;font-size:13px;"></span>
+</header>
+<div class="wrap">
+  <div class="card" id="loginCard">
+    <h2>登录</h2>
+    <input id="username" placeholder="用户名" value="admin">
+    <input id="password" type="password" placeholder="密码" value="123456">
+    <button id="loginBtn">登录</button>
+    <div class="msg" id="loginMsg"></div>
+  </div>
+
+  <div class="card">
+    <h2>视频列表</h2>
+    <button id="loadBtn">加载视频</button>
+    <div class="msg" id="listMsg"></div>
+    <div class="grid" id="videoList"></div>
+  </div>
+
+  <div class="card hidden" id="detailCard">
+    <h2>视频详情 <button id="closeDetail" style="float:right;">关闭</button></h2>
+    <div id="detailBody"></div>
+    <h2 style="margin-top:16px;">评论</h2>
+    <div id="commentList"></div>
+  </div>
+</div>
+
+<script>
+const API = '';
+const token = () => localStorage.getItem('bili_token') || '';
+
+function showMsg(id, text) { document.getElementById(id).textContent = text || ''; }
+
+async function api(url, options = {}) {
+  options.headers = options.headers || {};
+  if (token()) {
+    options.headers['Authorization'] = 'Bearer ' + token();
+  }
+  const resp = await fetch(API + url, options);
+  const json = await resp.json();
+  if (json.code !== 200) throw new Error(json.msg || ('请求失败 code=' + json.code));
+  return json.data;
+}
+
+document.getElementById('loginBtn').onclick = async () => {
+  showMsg('loginMsg', '');
+  const u = document.getElementById('username').value.trim();
+  const p = document.getElementById('password').value;
+  try {
+    const data = await api('/api/v1/auth/login?username=' + encodeURIComponent(u) + '&password=' + encodeURIComponent(p), { method: 'POST' });
+    localStorage.setItem('bili_token', data.token);
+    document.getElementById('userInfo').textContent = '已登录 ✓';
+    document.getElementById('loginCard').classList.add('hidden');
+    loadVideos();
+  } catch (e) { showMsg('loginMsg', e.message); }
+};
+
+async function loadVideos() {
+  showMsg('listMsg', '');
+  try {
+    const data = await api('/api/v1/videos/page?pageNo=1&pageSize=12');
+    const records = (data && data.records) || [];
+    const box = document.getElementById('videoList');
+    box.innerHTML = '';
+    if (!records.length) { showMsg('listMsg', '暂无视频数据'); return; }
+    records.forEach(v => {
+      const el = document.createElement('div');
+      el.className = 'video';
+      el.innerHTML = '<img src="' + (v.coverImage || '') + '" alt="">' +
+        '<div class="meta"><div class="title">' + (v.title || '未命名') + '</div>' +
+        '<div class="sub">' + (v.userNickName || '') + ' · ' + (v.viewCount || 0) + '播放</div></div>';
+      el.onclick = () => showDetail(v.id);
+      box.appendChild(el);
+    });
+    showMsg('listMsg', '共 ' + (data.total || records.length) + ' 条');
+  } catch (e) { showMsg('listMsg', e.message + '（请先登录）'); }
+}
+document.getElementById('loadBtn').onclick = loadVideos;
+
+async function showDetail(id) {
+  const card = document.getElementById('detailCard');
+  card.classList.remove('hidden');
+  document.getElementById('detailBody').innerHTML = '加载中…';
+  document.getElementById('commentList').innerHTML = '';
+  try {
+    const v = await api('/api/v1/videos/' + id);
+    document.getElementById('detailBody').innerHTML =
+      '<h3>' + (v.title || '') + '</h3>' +
+      '<div>UP主：' + (v.userNickName || v.userId || '') + ' · 播放：' + (v.viewCount || 0) + '</div>' +
+      '<p>' + (v.description || '暂无简介') + '</p>' +
+      (v.videoPath ? '<video controls width="100%" src="' + v.videoPath + '"></video>' : '');
+    const cdata = await api('/api/v1/comments/page?videoId=' + id + '&pageNum=1&pageSize=20&order=1');
+    const list = (cdata && cdata.records) || [];
+    const cbox = document.getElementById('commentList');
+    if (!list.length) { cbox.innerHTML = '<div class="comment">暂无评论</div>'; return; }
+    list.forEach(c => {
+      const el = document.createElement('div');
+      el.className = 'comment';
+      el.innerHTML = '<div>' + (c.content || c.userName || '') + '</div><div class="sub">' + (c.createTime || '') + '</div>';
+      cbox.appendChild(el);
+    });
+  } catch (e) { document.getElementById('detailBody').innerHTML = '加载失败：' + e.message; }
+}
+document.getElementById('closeDetail').onclick = () => document.getElementById('detailCard').classList.add('hidden');
+
+// 已登录则跳过登录框
+if (token()) { document.getElementById('userInfo').textContent = '已登录 ✓'; document.getElementById('loginCard').classList.add('hidden'); loadVideos(); }
+</script>
+</body>
+</html>

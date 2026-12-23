@@ -50,8 +50,8 @@ DOC_PASS="${DOC_PASS:-123456}"
 doc_code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 15 -u "$DOC_USER:$DOC_PASS" "$BASE/doc.html" || true)
 if [ "$doc_code" = "200" ]; then pass "文档页 doc.html"; else failmsg "文档页" "HTTP $doc_code"; fi
 
-web_code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 15 "$BASE/" || true)
-if [ "$web_code" = "200" ]; then pass "前端首页"; else failmsg "前端首页" "HTTP $web_code"; fi
+web_body=$(curl -sS --max-time 15 "$BASE/" || true)
+if echo "$web_body" | grep -q "<!DOCTYPE html>"; then pass "前端首页（匿名 HTML）"; else failmsg "前端首页" "${web_body:0:120}"; fi
 
 if [ "$fail" -gt 0 ]; then echo "失败 $fail 项"; exit 1; fi
 echo "全部通过"

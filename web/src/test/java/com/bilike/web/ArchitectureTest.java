@@ -223,6 +223,11 @@ class ArchitectureTest {
         assertFalse(result.contains("public String getMsg()"), "msg alias getter is forbidden");
         assertFalse(result.contains("Result.success"), "duplicate success factory is forbidden");
         assertTrue(result.contains("private final String msg"), "single msg field is required");
+
+        String security = read(root.resolve("common/src/main/java/com/bilike/common/config/SecurityConfig.java"));
+        assertTrue(security.contains(".requestMatchers(\"/\", \"/index.html\", \"/api/v1/hello\""),
+                "static frontend and hello endpoint must be anonymously accessible");
+        assertTrue(security.contains("\"/doc.html\""), "api docs must be anonymously accessible");
     }
 
     /**

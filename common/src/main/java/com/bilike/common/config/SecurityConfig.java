@@ -72,8 +72,8 @@ public class SecurityConfig {
                 .authorizeHttpRequests((authorize) -> authorize
                         // 认证接口允许匿名访问
                         .requestMatchers("/api/v1/auth/**").permitAll()
-                        // 允许访问Swagger的相关URL
-                        .requestMatchers("/swagger-ui/**", "/v3/api-docs/**", "/swagger-resources/**", "/webjars/**", "/doc.html").permitAll()
+                        // 静态首页、健康检查与 API 文档允许匿名访问
+                        .requestMatchers("/", "/index.html", "/api/v1/hello", "/swagger-ui/**", "/v3/api-docs/**", "/swagger-resources/**", "/webjars/**", "/doc.html").permitAll()
                         // 登出接口要验证
                         .requestMatchers("/api/v1/auth/logout").authenticated()
                         // 其他所有请求都需要认证

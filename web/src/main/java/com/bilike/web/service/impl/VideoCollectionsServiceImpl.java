@@ -7,6 +7,7 @@ import com.bilike.common.exception.BiLikeException;
 import com.bilike.model.constant.RedisConstants;
 import com.bilike.common.utils.Result;
 import com.bilike.common.utils.UserDTOHolder;
+import com.bilike.model.constant.RedisConstants;
 import com.bilike.model.entity.VideoCollections;
 import com.bilike.model.vo.CollectionVO;
 import com.bilike.web.mapper.VideoCollectionsMapper;
@@ -15,6 +16,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Set;
 
@@ -122,5 +124,43 @@ public class VideoCollectionsServiceImpl extends ServiceImpl<VideoCollectionsMap
             return Result.failed();
         }
         return Result.ok();
+    }
+
+    @Override
+    @Transactional
+    public Integer ensureDefaultCollection(Long userId) {
+        List<Integer> ids = collectionsMapper.getAllCollectionId(userId);
+        if (!ids.isEmpty()) {
+            return ids.get(0);
+        }
+        LocalDateTime now = LocalDateTime.now();
+        VideoCollections folder = new VideoCollections()
+                .setUserId(userId)
+                .setName("默认收藏夹")
+                .setCreatedTime(now)
+                .setUpdatedTime(now);
+        save(folder);
+        return folder.getId().intValue();
+    }
+
+    @Override
+    public Result getCollectedVideoIds() {
+        Long userId = UserDTOHolder.getUserDTO().getId();
+        Set<Integer> videoIds = new java.util.HashSet<>();
+        for (Integer collectionId : collectionsMapper.getAllCollectionId(userId)) {
+            Set<String> members = stringRedisTemplate.opsForZSet()
+                    .range(RedisConstants.USER_COLLECTION_KEY + userId + ":" + collectionId, 0, -1);
+            if (members == null) {
+                continue;
+            }
+            for (String member : members) {
+                try {
+                    videoIds.add(Integer.valueOf(member));
+                } catch (NumberFormatException ignored) {
+                    // 忽略非数字视频 ID
+                }
+            }
+        }
+        return Result.ok(videoIds.stream().sorted().toList());
     }
 }

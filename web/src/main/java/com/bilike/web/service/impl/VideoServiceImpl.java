@@ -19,6 +19,7 @@ import com.bilike.model.vo.MyOperationVO;
 import com.bilike.model.vo.VideoPageVO;
 import com.bilike.model.vo.VideoVO;
 import com.bilike.web.mapper.*;
+import com.bilike.web.service.VideoCollectionsService;
 import com.bilike.web.service.VideoService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;
@@ -31,8 +32,11 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * 视频业务服务实现。
@@ -87,6 +91,11 @@ public class VideoServiceImpl extends ServiceImpl<VideoMapper, Video> implements
      */
     @Autowired
     private VideoCollectionsMapper videoCollectionsMapper;
+    /**
+     * 注入的收藏夹服务
+     */
+    @Autowired
+    private VideoCollectionsService videoCollectionsService;
 
 
     /**
@@ -97,26 +106,11 @@ public class VideoServiceImpl extends ServiceImpl<VideoMapper, Video> implements
      */
     @Override
     public VideoVO getVideoById(Integer id) {
-        // 根据ID查询视频信息
-        Video video = getById(id);
-        // 非空校验
-        if(video == null){
+        List<VideoVO> vos = toVideoVOs(Collections.singletonList(id));
+        if (vos.isEmpty()) {
             throw new BiLikeException("视频不存在");
         }
-        // 查询视频关联信息
-        String sectionName = videoSectionMapper.getSectionName(video.getSectionId());
-        String statusName = videoStatusMapper.getStatusName(video.getStatusId());
-        String typeName = videoTypeMapper.getTypeName(video.getType());
-        List<String> tags = videoMapper.getVideoTags(id);
-        // 创建一个VideoVO对象，并将视频信息复制到其中
-        VideoVO videoVO = new VideoVO();
-        BeanUtils.copyProperties(video, videoVO);
-        videoVO.setSection(sectionName);
-        videoVO.setStatus(statusName);
-        videoVO.setType(typeName);
-        videoVO.setTags(tags);
-        // 返回结果
-        return videoVO;
+        return vos.get(0);
     }
 
     /**
@@ -189,14 +183,21 @@ public class VideoServiceImpl extends ServiceImpl<VideoMapper, Video> implements
             return new PageInfo<>(Collections.emptyList(),page.getTotal());
         }
         // 4.有数据，转换
+        Set<Integer> userIds = new HashSet<>();
+        for (Video video : records) {
+            if (video.getUserId() != null) {
+                userIds.add(video.getUserId());
+            }
+        }
+        Map<Integer, String> nickNames = new HashMap<>();
+        for (User user : userIds.isEmpty() ? List.<User>of() : userMapper.selectBatchIds(userIds)) {
+            nickNames.put(user.getId().intValue(), user.getNickName());
+        }
         List<VideoPageVO> list = new ArrayList<>();
         for (Video video : records) {
-            Integer userId = video.getUserId();
-            User user = userMapper.selectById(userId);
-            // 转换
             VideoPageVO videoPageVO = new VideoPageVO();
             BeanUtils.copyProperties(video, videoPageVO);
-            videoPageVO.setUserNickName(user.getNickName());
+            videoPageVO.setUserNickName(nickNames.get(video.getUserId()));
             list.add(videoPageVO);
         }
         return new PageInfo(list, page.getTotal());
@@ -354,17 +355,20 @@ public class VideoServiceImpl extends ServiceImpl<VideoMapper, Video> implements
      * @return 统一响应结果
      */
     @Override
+    @Transactional
     public Result collectionVideo(Long videoId, List<Integer> collectionIds) {
         // 1. 获取用户信息
         Long userId = UserDTOHolder.getUserDTO().getId();
+        Integer defaultCollectionId = videoCollectionsService.ensureDefaultCollection(userId);
+        List<Integer> targetIds = collectionIds == null ? List.of(defaultCollectionId) : collectionIds;
         // 2. 获取该用户所有收藏夹的id
         List<Integer> allCollectionIds = videoCollectionsMapper.getAllCollectionId(userId);
 
         // 3. 遍历获取所有收藏夹的id
         for (Integer collectionId : allCollectionIds) {
             String key = RedisConstants.USER_COLLECTION_KEY + userId + ":" + collectionId;
-            // 4. 检查视频是否在collectionIds中
-            if (collectionIds.contains(collectionId)) {
+            // 4. 检查视频是否在targetIds中
+            if (targetIds.contains(collectionId)) {
                 // 遍历collectionIds，如果视频在其中不做任何操作，不在其中新增
                 Double score = stringRedisTemplate.opsForZSet().score(key, videoId.toString());
                 if (score == null) {
@@ -476,12 +480,64 @@ public class VideoServiceImpl extends ServiceImpl<VideoMapper, Video> implements
      */
     @Override
     public Result getVideoByIds(List<Integer> ids) {
-        ArrayList<VideoVO> videoVOS = new ArrayList<>();
-        for (Integer id : ids) {
-            VideoVO videoVO = getVideoById(id);
-            videoVOS.add(videoVO);
+        return Result.ok(toVideoVOs(ids));
+    }
+
+    private List<VideoVO> toVideoVOs(List<Integer> ids) {
+        if (ids == null || ids.isEmpty()) {
+            return Collections.emptyList();
         }
-        return Result.ok(videoVOS);
+        List<Video> videos = videoMapper.selectBatchIds(ids);
+        if (videos.isEmpty()) {
+            return Collections.emptyList();
+        }
+        Set<Integer> authorIds = new HashSet<>();
+        for (Video video : videos) {
+            if (video.getUserId() != null) {
+                authorIds.add(video.getUserId());
+            }
+        }
+        Map<Integer, String> authors = new HashMap<>();
+        for (User user : authorIds.isEmpty() ? List.<User>of() : userMapper.selectBatchIds(authorIds)) {
+            authors.put(user.getId().intValue(), user.getNickName());
+        }
+        Map<Integer, String> sections = new HashMap<>();
+        for (VideoSection s : videoSectionMapper.selectList(null)) {
+            sections.put(s.getId(), s.getName());
+        }
+        Map<Integer, String> statuses = new HashMap<>();
+        for (VideoStatus s : videoStatusMapper.selectList(null)) {
+            statuses.put(s.getId(), s.getName());
+        }
+        Map<Integer, String> types = new HashMap<>();
+        for (VideoType t : videoTypeMapper.selectList(null)) {
+            types.put(t.getId(), t.getName());
+        }
+        Map<Integer, String> tagNames = new HashMap<>();
+        for (VideoTags t : videoTagsMapper.selectList(null)) {
+            tagNames.put(t.getId(), t.getName());
+        }
+        Map<Integer, List<String>> tagsByVideo = new HashMap<>();
+        List<VideoTagMap> tagMaps = videoTagMapMapper.selectList(
+                new LambdaQueryWrapper<VideoTagMap>().in(VideoTagMap::getVideoId, ids));
+        for (VideoTagMap m : tagMaps) {
+            String name = tagNames.get(m.getTagId());
+            if (name != null) {
+                tagsByVideo.computeIfAbsent(m.getVideoId(), k -> new ArrayList<>()).add(name);
+            }
+        }
+        List<VideoVO> result = new ArrayList<>(videos.size());
+        for (Video video : videos) {
+            VideoVO vo = new VideoVO();
+            BeanUtils.copyProperties(video, vo);
+            vo.setSection(sections.get(video.getSectionId()));
+            vo.setStatus(statuses.get(video.getStatusId()));
+            vo.setType(types.get(video.getType()));
+            vo.setTags(tagsByVideo.getOrDefault(video.getId(), Collections.emptyList()));
+            vo.setUserNickName(authors.get(video.getUserId()));
+            result.add(vo);
+        }
+        return result;
     }
 
 

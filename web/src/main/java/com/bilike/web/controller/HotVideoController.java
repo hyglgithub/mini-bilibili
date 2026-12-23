@@ -15,7 +15,7 @@ import java.util.List;
  */
 @RestController
 @Validated
-@RequestMapping("/api/v1/discovery/hot-videos")
+@RequestMapping("/api/discovery/hot-videos")
 public class HotVideoController {
 
     /**

@@ -17,7 +17,7 @@ fi
 echo "== 2/4 冒烟验证 =="
 bash scripts/smoke.sh
 
-echo "== 3/4 唯一 /api/v1 路由与认证契约验证 =="
+echo "== 3/4 唯一 /api 路由与认证契约验证 =="
 python scripts/verify_routes.py
 
 echo "== 4/4 核心接口验证 =="

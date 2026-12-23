@@ -15,7 +15,7 @@ import java.util.Collections;
  */
 @RestController
 @Validated
-@RequestMapping("/api/v1/video-statuses")
+@RequestMapping("/api/video-statuses")
 @Tag(name = "视频状态接口")
 public class VideoStatusController {
 

@@ -15,7 +15,7 @@ import java.util.Collections;
  */
 @RestController
 @Validated
-@RequestMapping("/api/v1/video-sections")
+@RequestMapping("/api/video-sections")
 @Tag(name = "视频分区接口")
 public class VideoSectionController {
 

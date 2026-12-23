@@ -15,7 +15,7 @@ import java.util.Collections;
  */
 @RestController
 @Validated
-@RequestMapping("/api/v1/video-tags")
+@RequestMapping("/api/video-tags")
 @Tag(name = "视频标签接口")
 public class VideoTagsController {
 

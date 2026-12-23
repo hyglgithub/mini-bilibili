@@ -21,7 +21,7 @@ import org.springframework.web.bind.annotation.RestController;
 @Slf4j
 @RestController
 @Validated
-@RequestMapping("/api/v1/media/open")
+@RequestMapping("/api/media/open")
 @Tag(name = "媒资文件预览接口")
 public class MediaOpenController {
 

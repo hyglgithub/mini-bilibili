@@ -19,7 +19,7 @@ import java.io.IOException;
 @Tag(name = "大文件上传接口")
 @RestController
 @Validated
-@RequestMapping("/api/v1/uploads")
+@RequestMapping("/api/uploads")
 public class MediaUploadController {
 
     /**

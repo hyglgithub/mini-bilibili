@@ -94,10 +94,10 @@ class ArchitectureTest {
     }
 
     /**
-     * 验证所有路由均为唯一 /api/v1 规范路径。
+     * 验证所有路由均为唯一 /api 规范路径。
      */
     @Test
-    void everyRouteIsSingleCanonicalApiV1Path() throws IOException {
+    void everyRouteIsSingleCanonicalApiPath() throws IOException {
         Path root = repoRoot();
         Set<String> routes = new HashSet<>();
         int controllers = 0;
@@ -133,14 +133,14 @@ class ArchitectureTest {
                     assertEquals(1, literals.size(), "class route requires a path: " + rel);
                     assertNull(classPath, "duplicate class-level route: " + rel);
                     classPath = path;
-                    assertTrue(path.startsWith("/api/v1/"), "class route must start with /api/v1/: " + rel);
+                    assertTrue(path.startsWith("/api/"), "class route must start with /api/: " + rel);
                     if (isAdmin) {
-                        assertTrue(path.equals("/api/v1/admin") || path.startsWith("/api/v1/admin/"),
-                                "admin route must start with /api/v1/admin: " + rel);
+                        assertTrue(path.equals("/api/admin") || path.startsWith("/api/admin/"),
+                                "admin route must start with /api/admin: " + rel);
                     }
                 } else {
-                    assertNotNull(classPath, "method mapping without class-level /api/v1 route: " + rel);
-                    assertFalse(path.startsWith("/api/v1"), "method route must be relative to class route: " + rel);
+                    assertNotNull(classPath, "method mapping without class-level /api route: " + rel);
+                    assertFalse(path.startsWith("/api"), "method route must be relative to class route: " + rel);
                     for (String seg : path.split("/")) {
                         if (!seg.isEmpty()) {
                             assertTrue(PATH_SEGMENT.matcher(seg).matches(),
@@ -154,9 +154,15 @@ class ArchitectureTest {
                     assertTrue(routes.add(verb + " " + full), "duplicate route: " + verb + " " + full);
                 }
             }
-            assertNotNull(classPath, "controller missing class-level /api/v1 route: " + rel);
+            assertNotNull(classPath, "controller missing class-level /api route: " + rel);
         }
         assertTrue(controllers >= 15, "unexpected controller count: " + controllers);
+        for (Path file : javaSources(root)) {
+            String rel = root.relativize(file).toString().replace('\\', '/');
+            if (rel.contains("/src/main/java/")) {
+                assertFalse(read(file).contains("/api/v1"), "versioned API prefix is forbidden: " + rel);
+            }
+        }
     }
 
     /**
@@ -225,7 +231,7 @@ class ArchitectureTest {
         assertTrue(result.contains("private final String msg"), "single msg field is required");
 
         String security = read(root.resolve("common/src/main/java/com/bilike/common/config/SecurityConfig.java"));
-        assertTrue(security.contains(".requestMatchers(\"/\", \"/index.html\", \"/api/v1/hello\""),
+        assertTrue(security.contains(".requestMatchers(\"/\", \"/index.html\", \"/api/hello\""),
                 "static frontend and hello endpoint must be anonymously accessible");
         assertTrue(security.contains("\"/doc.html\""), "api docs must be anonymously accessible");
     }

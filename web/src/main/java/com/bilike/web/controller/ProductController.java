@@ -15,7 +15,7 @@ import java.util.Collections;
  */
 @RestController
 @Validated
-@RequestMapping("/api/v1/products")
+@RequestMapping("/api/products")
 @Tag(name = "商品行为接口")
 public class ProductController {
 

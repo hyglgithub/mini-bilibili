@@ -73,6 +73,11 @@ public class VideoVO implements Serializable {
     private Integer userId;
 
     /**
+     * UP主昵称
+     */
+    private String userNickName;
+
+    /**
      * 点赞数
      */
     private String likes;

@@ -4,9 +4,10 @@ import { getLanAllowedDevOrigins } from "./lib/config/lan-access";
 const bilikeBackend = process.env.BILIKE_BACKEND || "http://127.0.0.1:8081";
 
 const lanAllowedDevOrigins = getLanAllowedDevOrigins();
+const allowedDevOrigins = [...new Set(['localhost', '127.0.0.1', ...lanAllowedDevOrigins])];
 
 const nextConfig: NextConfig = {
-  ...(lanAllowedDevOrigins.length > 0 ? { allowedDevOrigins: lanAllowedDevOrigins } : {}),
+  allowedDevOrigins,
 
   // Performance optimizations
   reactStrictMode: true,
@@ -24,7 +25,7 @@ const nextConfig: NextConfig = {
   },
   async rewrites() {
     return [
-      { source: "/api/v1/:path*", destination: `${bilikeBackend}/api/v1/:path*` },
+      { source: "/api/:path*", destination: `${bilikeBackend}/api/:path*` },
     ];
   },
 

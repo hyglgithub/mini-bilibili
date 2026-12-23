@@ -19,6 +19,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.Collections;
 import java.util.List;
 
@@ -152,12 +153,14 @@ public class VideoCommentsServiceImpl extends ServiceImpl<VideoCommentsMapper, V
     @Override
     public Result addComment(VideoComments comments) {
         Long userId = UserDTOHolder.getUserDTO().getId();
+        LocalDateTime now = LocalDateTime.now();
         comments.setUserId(userId.intValue());
-        boolean isSuccess = save(comments);
-        if(isSuccess){
-            return Result.ok();
-        }
-        return Result.failed();
+        comments.setParentId(0);
+        comments.setLikes(0);
+        comments.setDelFlag(0);
+        comments.setCreateTime(now);
+        comments.setUpdateTime(now);
+        return save(comments) ? Result.ok() : Result.failed();
     }
 
     /**
@@ -169,11 +172,16 @@ public class VideoCommentsServiceImpl extends ServiceImpl<VideoCommentsMapper, V
     @Override
     @Transactional
     public Result deleteComment(List<Integer> commentIds) {
+        Long userId = UserDTOHolder.getUserDTO().getId();
         List<VideoComments> videoComments = listByIds(commentIds);
+        if (videoComments.size() != commentIds.size()
+                || videoComments.stream().anyMatch(c -> !userId.equals(c.getUserId().longValue()))) {
+            return Result.failed("只能删除自己的评论");
+        }
         for (VideoComments videoComment : videoComments) {
             // 删除该评论
             update().setSql("del_flag = 1").eq("id", videoComment.getId()).update();
-            if(videoComment.getParentId() == 0){
+            if (videoComment.getParentId() == 0) {
                 // 如果是父评论，删除旗下的子评论
                 update().setSql("del_flag = 1").eq("parent_id", videoComment.getId()).update();
             }

@@ -79,3 +79,8 @@ INSERT INTO video_comment (id, video_id, user_id, parent_id, reply_user_id, repl
     (22, 9, 1, 0, 0, 0, '顶', 1, '', NOW(), 0)
 ON CONFLICT (id) DO NOTHING;
 SELECT setval(pg_get_serial_sequence('video_comment','id'), 22, true);
+
+INSERT INTO video_collection (id, user_id, name, is_public, created_time, updated_time)
+VALUES (1, 1, '默认收藏夹', false, NOW(), NOW())
+ON CONFLICT (id) DO NOTHING;
+SELECT setval(pg_get_serial_sequence('video_collection','id'), 1, true);

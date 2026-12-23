@@ -14,7 +14,7 @@ import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
  * SSE 实时消息推送接口控制器。
  */
 @RestController
-@RequestMapping("/api/v1/sse")
+@RequestMapping("/api/sse")
 @Tag(name = "Sse", description = "服务器推送接口")
 @Validated
 public class SseController {

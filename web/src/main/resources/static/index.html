@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BiliLike 最小验证页</title>
+<title>BiLike · 视频平台</title>
 <style>
   body { font-family: -apple-system, "Microsoft YaHei", sans-serif; margin: 0; background: #f6f7f8; color: #222; }
   header { background: #fb7299; color: #fff; padding: 12px 20px; display: flex; align-items: center; gap: 16px; }
@@ -15,7 +15,8 @@
   button:disabled { background: #ccc; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
   .video { cursor: pointer; border: 1px solid #eee; border-radius: 6px; overflow: hidden; }
-  .video img { width: 100%; height: 120px; object-fit: cover; background: #eee; display: block; }
+  .video img, .video .cover-ph { width: 100%; height: 120px; object-fit: cover; background: #eee; display: block; }
+  .video .cover-ph { background: linear-gradient(135deg,#6366f1,#a855f7); }
   .video .meta { padding: 8px; }
   .video .title { font-size: 14px; font-weight: 600; line-height: 1.4; }
   .video .sub { font-size: 12px; color: #888; margin-top: 4px; }
@@ -28,8 +29,8 @@
 </head>
 <body>
 <header>
-  <h1>BiliLike</h1>
-  <span>最小可验证前端</span>
+  <h1>BiLike</h1>
+  <span>视频平台</span>
   <span id="userInfo" style="margin-left:auto;font-size:13px;"></span>
 </header>
 <div class="wrap">
@@ -61,6 +62,7 @@ const API = '';
 const token = () => localStorage.getItem('bili_token') || '';
 
 function showMsg(id, text) { document.getElementById(id).textContent = text || ''; }
+function esc(s) { return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 
 async function api(url, options = {}) {
   options.headers = options.headers || {};
@@ -78,7 +80,7 @@ document.getElementById('loginBtn').onclick = async () => {
   const u = document.getElementById('username').value.trim();
   const p = document.getElementById('password').value;
   try {
-    const data = await api('/api/v1/auth/login?username=' + encodeURIComponent(u) + '&password=' + encodeURIComponent(p), { method: 'POST' });
+    const data = await api('/api/auth/login?username=' + encodeURIComponent(u) + '&password=' + encodeURIComponent(p), { method: 'POST' });
     localStorage.setItem('bili_token', data.token);
     document.getElementById('userInfo').textContent = '已登录 ✓';
     document.getElementById('loginCard').classList.add('hidden');
@@ -89,7 +91,7 @@ document.getElementById('loginBtn').onclick = async () => {
 async function loadVideos() {
   showMsg('listMsg', '');
   try {
-    const data = await api('/api/v1/videos/page?pageNo=1&pageSize=12');
+    const data = await api('/api/videos/page?pageNo=1&pageSize=12');
     const records = (data && data.records) || [];
     const box = document.getElementById('videoList');
     box.innerHTML = '';
@@ -97,9 +99,11 @@ async function loadVideos() {
     records.forEach(v => {
       const el = document.createElement('div');
       el.className = 'video';
-      el.innerHTML = '<img src="' + (v.coverImage || '') + '" alt="">' +
-        '<div class="meta"><div class="title">' + (v.title || '未命名') + '</div>' +
-        '<div class="sub">' + (v.userNickName || '') + ' · ' + (v.viewCount || 0) + '播放</div></div>';
+      el.innerHTML = (v.coverImage
+          ? '<img src="' + esc(v.coverImage) + '" alt="">'
+          : '<div class="cover-ph"></div>') +
+        '<div class="meta"><div class="title">' + esc(v.title || '未命名') + '</div>' +
+        '<div class="sub">' + esc(v.userNickName || '') + ' · ' + (v.viewCount || 0) + '播放</div></div>';
       el.onclick = () => showDetail(v.id);
       box.appendChild(el);
     });
@@ -114,20 +118,20 @@ async function showDetail(id) {
   document.getElementById('detailBody').innerHTML = '加载中…';
   document.getElementById('commentList').innerHTML = '';
   try {
-    const v = await api('/api/v1/videos/' + id);
+    const v = await api('/api/videos/' + id);
     document.getElementById('detailBody').innerHTML =
-      '<h3>' + (v.title || '') + '</h3>' +
-      '<div>UP主：' + (v.userNickName || v.userId || '') + ' · 播放：' + (v.viewCount || 0) + '</div>' +
-      '<p>' + (v.description || '暂无简介') + '</p>' +
-      (v.videoPath ? '<video controls width="100%" src="' + v.videoPath + '"></video>' : '');
-    const cdata = await api('/api/v1/comments/page?videoId=' + id + '&pageNum=1&pageSize=20&order=1');
+      '<h3>' + esc(v.title || '') + '</h3>' +
+      '<div>UP主：' + esc(v.userNickName || v.userId || '') + ' · 播放：' + (v.viewCount || 0) + '</div>' +
+      '<p>' + esc(v.description || '暂无简介') + '</p>' +
+      (v.videoPath ? '<video controls width="100%" src="' + esc(v.videoPath) + '"></video>' : '');
+    const cdata = await api('/api/comments/page?videoId=' + id + '&pageNum=1&pageSize=20&order=1');
     const list = (cdata && cdata.records) || [];
     const cbox = document.getElementById('commentList');
     if (!list.length) { cbox.innerHTML = '<div class="comment">暂无评论</div>'; return; }
     list.forEach(c => {
       const el = document.createElement('div');
       el.className = 'comment';
-      el.innerHTML = '<div>' + (c.content || c.userName || '') + '</div><div class="sub">' + (c.createTime || '') + '</div>';
+      el.innerHTML = '<div>' + esc(c.content || c.userName || '') + '</div><div class="sub">' + esc(c.createTime || '') + '</div>';
       cbox.appendChild(el);
     });
   } catch (e) { document.getElementById('detailBody').innerHTML = '加载失败：' + e.message; }

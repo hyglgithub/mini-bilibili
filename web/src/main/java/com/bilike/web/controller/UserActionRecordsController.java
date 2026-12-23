@@ -26,7 +26,7 @@ import java.util.concurrent.ExecutionException;
  */
 @RestController
 @Validated
-@RequestMapping("/api/v1/user-action-records")
+@RequestMapping("/api/user-action-records")
 public class UserActionRecordsController {
 
     /**

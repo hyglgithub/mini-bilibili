@@ -1,4 +1,4 @@
-"""强制唯一 /api/v1 路由契约：规范路径可用、历史路径不可用、响应与认证头唯一。"""
+"""强制唯一 /api 路由契约：规范路径可用、历史路径与版本前缀不可用、响应与认证头唯一。"""
 import json
 import os
 import urllib.error
@@ -26,29 +26,29 @@ def as_json(raw):
         return None
 
 
-status, raw = req("POST", "/api/v1/auth/login?username=admin&password=123456")
+status, raw = req("POST", "/api/auth/login?username=admin&password=123456")
 login = as_json(raw)
 assert status == 200 and set(login or {}) == {"code", "msg", "data"} and login["code"] == 200, (status, raw)
 token = login["data"]["token"]
 print("[PASS] 规范登录与唯一响应字段 {code,msg,data}")
 
 CANONICAL = [
-    ("GET", "/api/v1/videos/page?pageNo=1&pageSize=10"),
-    ("GET", "/api/v1/videos/1"),
-    ("GET", "/api/v1/videos/batch/1,2"),
-    ("GET", "/api/v1/videos/operation/1"),
-    ("GET", "/api/v1/comments/page?videoId=1"),
-    ("GET", "/api/v1/collections/list"),
-    ("GET", "/api/v1/video-sections/list"),
-    ("GET", "/api/v1/video-statuses/list"),
-    ("GET", "/api/v1/video-tags/list"),
-    ("GET", "/api/v1/video-types/list"),
-    ("GET", "/api/v1/discovery/hot-videos/push"),
-    ("GET", "/api/v1/discovery/hot-videos/rank"),
-    ("GET", "/api/v1/discovery/recommendations/1"),
-    ("GET", "/api/v1/user-action-records/1"),
-    ("GET", "/api/v1/products/list"),
-    ("GET", "/api/v1/hello"),
+    ("GET", "/api/videos/page?pageNo=1&pageSize=10"),
+    ("GET", "/api/videos/1"),
+    ("GET", "/api/videos/batch/1,2"),
+    ("GET", "/api/videos/operation/1"),
+    ("GET", "/api/comments/page?videoId=1"),
+    ("GET", "/api/collections/list"),
+    ("GET", "/api/video-sections/list"),
+    ("GET", "/api/video-statuses/list"),
+    ("GET", "/api/video-tags/list"),
+    ("GET", "/api/video-types/list"),
+    ("GET", "/api/discovery/hot-videos/push"),
+    ("GET", "/api/discovery/hot-videos/rank"),
+    ("GET", "/api/discovery/recommendations/1"),
+    ("GET", "/api/user-action-records/1"),
+    ("GET", "/api/products/list"),
+    ("GET", "/api/hello"),
 ]
 
 LEGACY = [
@@ -71,6 +71,9 @@ LEGACY = [
     ("GET", "/product/list"),
     ("GET", "/hello"),
     ("GET", "/oss_sts/getOssSts_image?type=avatar&suffix=jpg"),
+    ("POST", "/api/v1/auth/login?username=admin&password=123456"),
+    ("GET", "/api/v1/videos/page?pageNo=1&pageSize=10"),
+    ("GET", "/api/v1/hello"),
 ]
 
 for method, path in CANONICAL:
@@ -87,7 +90,7 @@ for method, path in LEGACY:
     assert not (status == 200 and isinstance(body, dict) and body.get("code") == 200), (method, path, status, raw[:200])
     print(f"[PASS] 旧路径已拒绝 {method} {path}")
 
-status, raw = req("GET", "/api/v1/collections/list", headers={"token": token})
+status, raw = req("GET", "/api/collections/list", headers={"token": token})
 assert as_json(raw).get("code") == 401, (status, raw[:200])
 print("[PASS] 旧 token 头已拒绝")
 

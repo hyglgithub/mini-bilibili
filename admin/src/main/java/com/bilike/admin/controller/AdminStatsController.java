@@ -18,7 +18,7 @@ import java.util.Map;
  */
 @RestController
 @Validated
-@RequestMapping("/api/v1/admin")
+@RequestMapping("/api/admin")
 @Tag(name = "管理端统计")
 @RequiredArgsConstructor
 public class AdminStatsController {

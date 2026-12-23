@@ -108,12 +108,13 @@ class ApiRouteTest {
      */
     @Test
     void canonicalRouteWorksAndLegacyRoutesReturnNotFound() throws Exception {
-        mvc.perform(get("/api/v1/videos/operation/1"))
+        mvc.perform(get("/api/videos/operation/1"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.code").value(200))
                 .andExpect(jsonPath("$.data.liked").value(false));
         mvc.perform(get("/video/operation/1")).andExpect(status().isNotFound());
         mvc.perform(get("/video/page")).andExpect(status().isNotFound());
+        mvc.perform(get("/api/v1/videos/operation/1")).andExpect(status().isNotFound());
 
         assertEquals(1, operationCalls.get());
     }
@@ -123,13 +124,15 @@ class ApiRouteTest {
      */
     @Test
     void ossStsUsesLoginUserIdInsteadOfAuthenticationName() throws Exception {
-        mvc.perform(get("/api/v1/sts/image?type=avatar&suffix=jpg"))
+        mvc.perform(get("/api/sts/image?type=avatar&suffix=jpg"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.code").value(200))
                 .andExpect(jsonPath("$.data.uploadUrl").value("http://minio.local/image"));
         mvc.perform(get("/oss_sts/getOssSts_image?type=avatar&suffix=jpg"))
                 .andExpect(status().isNotFound());
-        mvc.perform(get("/api/v1/sts/video?suffix=mp4"))
+        mvc.perform(get("/api/v1/sts/image?type=avatar&suffix=jpg"))
+                .andExpect(status().isNotFound());
+        mvc.perform(get("/api/sts/video?suffix=mp4"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.code").value(200))
                 .andExpect(jsonPath("$.data.url").value("http://minio.local/video.mp4"));
@@ -146,7 +149,7 @@ class ApiRouteTest {
     @Test
     void legacyTokenHeaderIsIgnored() throws Exception {
         SecurityContextHolder.clearContext();
-        MockHttpServletRequest request = new MockHttpServletRequest("GET", "/api/v1/collections/list");
+        MockHttpServletRequest request = new MockHttpServletRequest("GET", "/api/collections/list");
         request.addHeader("token", "some-jwt");
         MockFilterChain chain = new MockFilterChain();
 

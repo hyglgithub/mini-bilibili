@@ -1,5 +1,5 @@
 /**
- * BiLike API client — single /api/v1 contract.
+ * BiLike API client — single /api contract.
  * All requests go through Next rewrites to the Spring Boot backend.
  */
 
@@ -42,6 +42,7 @@ export interface VideoVO {
   videoPath: string;
   tags: string[];
   userId: number;
+  userNickName: string;
   likes: string;
   coins: string;
   collections: string;
@@ -92,6 +93,18 @@ export function getUsername(): string {
   return localStorage.getItem(USER_KEY) || '';
 }
 
+export function getUserId(): number {
+  const token = getToken();
+  if (!token) return 0;
+  try {
+    const part = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+    const payload = JSON.parse(atob(part + '='.repeat((4 - part.length % 4) % 4)));
+    return Number(payload.subject ?? payload.sub) || 0;
+  } catch {
+    return 0;
+  }
+}
+
 export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
   const headers = new Headers(init.headers || {});
   const token = getToken();
@@ -99,7 +112,7 @@ export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
   if (init.body && !headers.has('Content-Type')) {
     headers.set('Content-Type', 'application/json');
   }
-  const response = await fetch(`/api/v1${path}`, { ...init, headers });
+  const response = await fetch(`/api${path}`, { ...init, headers });
   const text = await response.text();
   let payload: Result<T> | T;
   try {
@@ -140,15 +153,16 @@ export const bilike = {
 
   like: (videoId: number) => api<unknown>(`/videos/like/${videoId}`, { method: 'PUT' }),
   coin: (videoId: number, count = 2) => api<unknown>(`/videos/coin/${videoId}?count=${count}`, { method: 'PUT' }),
-  collect: (videoId: number, collectionIds: number[] = [1]) =>
-    api<unknown>(`/videos/collection/${videoId}?collectionIds=${collectionIds.join(',')}`, { method: 'POST' }),
+  collect: (videoId: number, isCollect: boolean) =>
+    api<unknown>(`/videos/collection/${videoId}${isCollect ? '' : '?collectionIds='}`, { method: 'POST' }),
   operation: (videoId: number) => api<OperationVO>(`/videos/operation/${videoId}`),
-  share: (videoId: number) => api<unknown>(`/videos/share/${videoId}`),
+  share: (videoId: number) => api<string>(`/videos/share/${videoId}`),
 
   sections: () => api<{ id: number; name: string }[]>('/video-sections/list'),
   types: () => api<{ id: number; name: string }[]>('/video-types/list'),
   tags: () => api<{ id: number; name: string }[]>('/video-tags/list'),
   collections: () => api<{ id: number; name: string }[]>('/collections/list'),
+  collectedVideoIds: () => api<number[]>('/collections/videos'),
   products: () => api<unknown[]>('/products/list'),
 
   addVideo: (body: Record<string, unknown>) =>

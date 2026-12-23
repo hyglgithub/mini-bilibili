@@ -19,7 +19,7 @@ import org.springframework.web.bind.annotation.RestController;
  * 对象存储临时凭证接口控制器。
  */
 @RestController
-@RequestMapping("/api/v1/sts")
+@RequestMapping("/api/sts")
 @Tag(name = "本地对象存储上传授权接口(MinIO)")
 @Validated
 public class OssStsController {

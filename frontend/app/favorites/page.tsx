@@ -10,19 +10,21 @@ export default function FavoritesPage() {
   const [collections, setCollections] = useState<{ id: number; name: string }[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [loggedIn, setLoggedIn] = useState(false);
 
   useEffect(() => {
+    setLoggedIn(Boolean(getToken()));
     if (!getToken()) { setLoading(false); return; }
     (async () => {
       try {
-        const [page, cols] = await Promise.all([
+        const [page, cols, ids] = await Promise.all([
           bilike.pageVideos({ pageNo: 1, pageSize: 50 }),
           bilike.collections().catch(() => []),
+          bilike.collectedVideoIds().catch(() => []),
         ]);
         setCollections(cols);
-        const flags = await Promise.all((page.records || []).map((v) =>
-          bilike.operation(v.id).catch(() => ({ isLike: false, isCoin: false, isCollect: false }))));
-        setVideos((page.records || []).filter((_, i) => flags[i]?.isCollect));
+        const favoriteIds = new Set(ids);
+        setVideos((page.records || []).filter((v) => favoriteIds.has(v.id)));
       } catch (e) {
         setError(e instanceof Error ? e.message : String(e));
       } finally {
@@ -41,7 +43,7 @@ export default function FavoritesPage() {
           <ArrowLeft size={15} /> 返回首页
         </Link>
       </div>
-      {!getToken() && <div className="p-5 rounded-[var(--radius-2xl)] bg-[var(--glass-bg)] border border-[var(--glass-border)] text-sm text-[var(--text-color-secondary)]">请先登录查看收藏</div>}
+      {!loading && !loggedIn && <div className="p-5 rounded-[var(--radius-2xl)] bg-[var(--glass-bg)] border border-[var(--glass-border)] text-sm text-[var(--text-color-secondary)]">请先登录查看收藏</div>}
       {error && <div className="p-4 rounded-xl bg-red-500/10 text-sm text-red-500">加载失败：{error}</div>}
       {loading ? (
         <div className="text-center py-16 text-[var(--text-color-secondary)]">加载中…</div>

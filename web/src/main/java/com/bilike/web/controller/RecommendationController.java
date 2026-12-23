@@ -17,7 +17,7 @@ import java.util.Set;
  */
 @RestController
 @Validated
-@RequestMapping("/api/v1/discovery/recommendations")
+@RequestMapping("/api/discovery/recommendations")
 public class RecommendationController {
 
     /**

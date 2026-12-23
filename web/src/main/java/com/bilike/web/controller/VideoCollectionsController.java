@@ -18,7 +18,7 @@ import org.springframework.web.bind.annotation.*;
  */
 @Slf4j
 @RestController
-@RequestMapping("/api/v1/collections")
+@RequestMapping("/api/collections")
 @Tag(name = "视频收藏模块")
 public class VideoCollectionsController {
 
@@ -64,6 +64,17 @@ public class VideoCollectionsController {
     @GetMapping("/list")
     public Result getCollectionList(){
         return collectionsService.getCollectionList();
+    }
+
+    /**
+     * 获取当前用户已收藏的视频 ID 列表。
+     *
+     * @return 统一响应结果
+     */
+    @Operation(summary = "获取已收藏视频 ID")
+    @GetMapping("/videos")
+    public Result getCollectedVideoIds(){
+        return collectionsService.getCollectedVideoIds();
     }
 
     /**

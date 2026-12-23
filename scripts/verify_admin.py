@@ -18,17 +18,17 @@ def req(base, method, path, token=None):
         return e.code, json.loads(e.read().decode())
 
 
-_, login = req(WEB, "POST", "/api/v1/auth/login?username=admin&password=123456")
+_, login = req(WEB, "POST", "/api/auth/login?username=admin&password=123456")
 token = (login.get("data") or {}).get("token")
 assert token, f"login failed: {login}"
 
-status, body = req(ADMIN, "GET", "/api/v1/admin/overview", token)
+status, body = req(ADMIN, "GET", "/api/admin/overview", token)
 assert status == 200 and set(body) == {"code", "msg", "data"} and body["code"] == 200, (status, body)
 assert set(body["data"]) == {"users", "videos", "comments", "collections"}, body
 print("[PASS] 管理端统计接口（video:list 权限）")
 
 for label, headers_token in [("匿名访问", None), ("非法 token", "invalid.jwt.token")]:
-    status, body = req(ADMIN, "GET", "/api/v1/admin/overview", headers_token)
+    status, body = req(ADMIN, "GET", "/api/admin/overview", headers_token)
     assert body.get("code") == 401 and set(body) == {"code", "msg", "data"}, (label, status, body)
     print(f"[PASS] {label}被拒绝: code=401")
 

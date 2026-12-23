@@ -15,7 +15,7 @@ import java.util.Collections;
  */
 @RestController
 @Validated
-@RequestMapping("/api/v1/video-types")
+@RequestMapping("/api/video-types")
 @Tag(name = "视频类型接口")
 public class VideoTypeController {
 

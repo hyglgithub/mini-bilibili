@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import {
-  bilike, getToken, type VideoVO, type VideoCommentVO, type OperationVO, type VideoPageVO,
+  bilike, getToken, getUserId, type VideoVO, type VideoCommentVO, type OperationVO, type VideoPageVO,
 } from '@/lib/api/bilike';
 import {
   ThumbsUp, Coins, Bookmark, Share2, Eye, Clock, Send, Trash2,
@@ -66,8 +66,24 @@ export default function WatchPage() {
   const submitComment = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!content.trim()) return;
-    await runAction(() => bilike.addComment(id, content.trim(), 1), '评论已发布');
+    await runAction(() => bilike.addComment(id, content.trim(), getUserId()), '评论已发布');
     setContent('');
+  };
+
+  const shareVideo = async () => {
+    if (!getToken()) { setActionMsg('请先登录'); return; }
+    setBusy(true);
+    setActionMsg('');
+    try {
+      const text = await bilike.share(id);
+      const link = `${window.location.origin}/watch/${id}`;
+      await navigator.clipboard.writeText(link).catch(() => undefined);
+      setActionMsg(`已复制分享链接：${link}${text ? ` · ${text.trim()}` : ''}`);
+    } catch (e) {
+      setActionMsg(e instanceof Error ? e.message : String(e));
+    } finally {
+      setBusy(false);
+    }
   };
 
   return (
@@ -104,7 +120,7 @@ export default function WatchPage() {
                 <div className="flex flex-wrap items-center gap-4 text-xs text-[var(--text-color-secondary)]">
                   <span><Eye size={13} className="inline mr-1" />{video.viewCount ?? 0} 播放</span>
                   <span><Clock size={13} className="inline mr-1" />{formatDuration(video.duration)}</span>
-                  <span>UP 主：{video.userId}</span>
+                  <span>UP 主：{video.userNickName || 'UP主'}</span>
                   <span>分区：{video.section || '未分类'}</span>
                   <span>类型：{video.type || '自制'}</span>
                 </div>
@@ -126,11 +142,11 @@ export default function WatchPage() {
                     className={`flex items-center gap-1.5 px-4 py-2 rounded-full text-sm transition-all ${operation.isCoin ? 'bg-[var(--accent-color)] text-white' : 'bg-[var(--bg-color)] border border-[var(--glass-border)] text-[var(--text-color)]'}`}>
                     <Coins size={16} /> {video.coins || 0}
                   </button>
-                  <button disabled={busy} onClick={() => runAction(() => bilike.collect(id), operation.isCollect ? '已取消收藏' : '收藏成功')}
+                  <button disabled={busy} onClick={() => runAction(() => bilike.collect(id, !operation.isCollect), operation.isCollect ? '已取消收藏' : '收藏成功')}
                     className={`flex items-center gap-1.5 px-4 py-2 rounded-full text-sm transition-all ${operation.isCollect ? 'bg-[var(--accent-color)] text-white' : 'bg-[var(--bg-color)] border border-[var(--glass-border)] text-[var(--text-color)]'}`}>
                     <Bookmark size={16} /> {video.collections || 0}
                   </button>
-                  <button disabled={busy} onClick={() => runAction(() => bilike.share(id), '分享链接已生成')}
+                  <button disabled={busy} onClick={shareVideo}
                     className="flex items-center gap-1.5 px-4 py-2 rounded-full text-sm bg-[var(--bg-color)] border border-[var(--glass-border)] text-[var(--text-color)]">
                     <Share2 size={16} /> {video.shares || 0}
                   </button>
@@ -168,10 +184,12 @@ export default function WatchPage() {
                       <p className="text-sm text-[var(--text-color)] mt-1 break-words">{c.content}</p>
                       <div className="mt-1.5 flex items-center gap-3 text-[11px] text-[var(--text-color-secondary)]">
                         <span><ThumbsUp size={11} className="inline mr-1" />{c.likes || 0}</span>
-                        <button onClick={() => runAction(() => bilike.deleteComment(String(c.id)), '评论已删除')}
-                          className="inline-flex items-center gap-1 hover:text-red-500">
-                          <Trash2 size={11} /> 删除
-                        </button>
+                        {getUserId() === c.userId && (
+                          <button onClick={() => runAction(() => bilike.deleteComment(String(c.id)), '评论已删除')}
+                            className="inline-flex items-center gap-1 hover:text-red-500">
+                            <Trash2 size={11} /> 删除
+                          </button>
+                        )}
                       </div>
                     </div>
                   </div>

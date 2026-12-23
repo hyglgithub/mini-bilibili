@@ -48,4 +48,19 @@ public interface VideoCollectionsService extends IService<VideoCollections> {
      * @return 统一响应结果
      */
     Result updateCollection(VideoCollections videoCollections);
+
+    /**
+     * 确保用户拥有默认收藏夹，返回其 ID。
+     *
+     * @param userId 用户 ID
+     * @return 默认收藏夹 ID
+     */
+    Integer ensureDefaultCollection(Long userId);
+
+    /**
+     * 查询当前用户收藏的所有视频 ID。
+     *
+     * @return 统一响应结果
+     */
+    Result getCollectedVideoIds();
 }

@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.RestController;
  */
 @RestController
 @Validated
-@RequestMapping("/api/v1/")
+@RequestMapping("/api/")
 public class HelloController {
 
     /**

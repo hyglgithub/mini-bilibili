@@ -26,7 +26,7 @@ import java.io.IOException;
 @Tag(name = "媒资文件管理接口")
 @RestController
 @Validated
-@RequestMapping("/api/v1/media")
+@RequestMapping("/api/media")
 public class MediaFilesController {
 
 

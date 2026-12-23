@@ -2,7 +2,7 @@
 
 import { Suspense, useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
-import { useSearchParams } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { bilike, getToken, setSession, type VideoPageVO, type VideoVO } from '@/lib/api/bilike';
 import { Play, Eye, Clock, Sparkles, Flame, LayoutGrid, LogIn, ChevronLeft, ChevronRight } from 'lucide-react';
 
@@ -60,9 +60,11 @@ function VideoTile({ video, index }: { video: VideoPageVO | VideoVO; index: numb
 
 function HomePage() {
   const params = useSearchParams();
-  const initialQuery = params.get('q') || '';
+  const router = useRouter();
+  const q = params.get('q') || '';
+  const loginRequested = params.get('login') === '1';
   const [tab, setTab] = useState<Tab>('all');
-  const [query, setQuery] = useState(initialQuery);
+  const [query, setQuery] = useState(q);
   const [pageNo, setPageNo] = useState(1);
   const [videos, setVideos] = useState<(VideoPageVO | VideoVO)[]>([]);
   const [total, setTotal] = useState(0);
@@ -70,15 +72,20 @@ function HomePage() {
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
 
-  const [showLogin, setShowLogin] = useState(!getToken() || params.get('login') === '1');
+  const [authChecked, setAuthChecked] = useState(false);
+  const [loginMsg, setLoginMsg] = useState('');
+  const showLogin = loginRequested || (authChecked && !getToken());
   const [username, setUsername] = useState('admin');
   const [password, setPassword] = useState('123456');
-  const [loginMsg, setLoginMsg] = useState('');
+
+  useEffect(() => { setAuthChecked(true); }, []);
+  useEffect(() => { setQuery(q); }, [q]);
 
   const load = useCallback(async () => {
     setLoading(true);
     setError('');
     setNotice('');
+    if (loginRequested) router.replace('/', { scroll: false });
     try {
       if (tab === 'recommend') {
         const ids = await bilike.recommendations(1);
@@ -90,7 +97,7 @@ function HomePage() {
         }
         setNotice('暂无个性化行为数据，已为你展示全部视频；观看/点赞后推荐会更精准');
       }
-      const data = await bilike.pageVideos({ pageNo, pageSize: 12, title: query || undefined });
+      const data = await bilike.pageVideos({ pageNo, pageSize: 12, title: tab === 'all' ? query || undefined : undefined });
       let list: VideoPageVO[] = data.records || [];
       if (tab === 'hot') {
         list = [...list].sort((a, b) => (b.viewCount || 0) - (a.viewCount || 0));
@@ -102,9 +109,15 @@ function HomePage() {
     } finally {
       setLoading(false);
     }
-  }, [tab, pageNo, query]);
+  }, [tab, pageNo, query, loginRequested, router]);
 
   useEffect(() => { load(); }, [load]);
+
+  const switchTab = (next: Tab) => {
+    setTab(next);
+    setPageNo(1);
+    if (q) router.replace('/', { scroll: false });
+  };
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -113,7 +126,6 @@ function HomePage() {
       const data = await bilike.login(username, password);
       setSession(data.token, username);
       window.dispatchEvent(new Event('bilike-session'));
-      setShowLogin(false);
       load();
     } catch (err) {
       setLoginMsg(err instanceof Error ? err.message : String(err));
@@ -151,7 +163,7 @@ function HomePage() {
           ] as const).map(({ id, label, icon: Icon }) => (
             <button
               key={id}
-              onClick={() => { setTab(id); setPageNo(1); }}
+              onClick={() => switchTab(id)}
               className={`flex items-center gap-1.5 px-4 py-2 rounded-[var(--radius-full)] text-sm font-medium transition-all ${
                 tab === id
                   ? 'bg-[var(--accent-color)] text-white shadow-md'

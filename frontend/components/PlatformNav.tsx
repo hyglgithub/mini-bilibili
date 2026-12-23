@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useSearchParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { ThemeSwitcher } from '@/components/ThemeSwitcher';
 import { clearSession, getUsername, getToken } from '@/lib/api/bilike';
@@ -9,6 +9,7 @@ import { Film, Upload, Bookmark, LogOut, LogIn, Search } from 'lucide-react';
 
 export function PlatformNav() {
   const pathname = usePathname();
+  const searchParams = useSearchParams();
   const [user, setUser] = useState('');
   const [search, setSearch] = useState('');
 
@@ -17,7 +18,9 @@ export function PlatformNav() {
     sync();
     window.addEventListener('bilike-session', sync);
     return () => window.removeEventListener('bilike-session', sync);
-  }, []);
+  }, [pathname]);
+
+  useEffect(() => { setSearch(searchParams.get('q') || ''); }, [searchParams]);
 
   const navItems = [
     { href: '/', label: '首页', icon: Film },

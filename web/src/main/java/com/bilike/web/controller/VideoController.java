@@ -25,7 +25,7 @@ import java.util.List;
 @RestController
 @Validated
 @Tag(name="视频相关接口")
-@RequestMapping("/api/v1/videos")
+@RequestMapping("/api/videos")
 public class VideoController {
 
     /**
@@ -171,7 +171,7 @@ public class VideoController {
      */
     @PostMapping("/collection/{videoId}")
     @Operation(summary = "视频收藏与取消")
-    public Result collectionVideo(@PathVariable Long videoId, @RequestParam List<Integer> collectionIds){
+    public Result collectionVideo(@PathVariable Long videoId, @RequestParam(required = false) List<Integer> collectionIds){
         log.info("视频收藏与取消:{},{}",videoId,collectionIds);
         return videoService.collectionVideo(videoId, collectionIds);
     }

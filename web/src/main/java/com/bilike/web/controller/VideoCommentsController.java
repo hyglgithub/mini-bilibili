@@ -20,7 +20,7 @@ import java.util.List;
 @Tag(name = "视频评论接口")
 @RestController
 @Validated
-@RequestMapping("/api/v1/comments")
+@RequestMapping("/api/comments")
 public class VideoCommentsController {
 
     /**

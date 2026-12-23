@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 冒烟验证：唯一 /api/v1 契约与 {code,msg,data} 响应体
+# 冒烟验证：唯一 /api 契约与 {code,msg,data} 响应体
 # 用法：BASE=http://127.0.0.1:8081 bash scripts/smoke.sh
 set -uo pipefail
 
@@ -30,20 +30,20 @@ sys.exit(0 if set(d) == {"code","msg","data"} and d["code"] == 200 and len(recs)
 
 echo "== 冒烟测试 $BASE =="
 
-login=$(curl -sS --max-time 15 -X POST "$BASE/api/v1/auth/login?username=$USER&password=$PASS" || true)
+login=$(curl -sS --max-time 15 -X POST "$BASE/api/auth/login?username=$USER&password=$PASS" || true)
 assert_ok "登录接口" "$login"
 TOKEN=$(echo "$login" | sed -n 's/.*"token":"\([^"]*\)".*/\1/p')
 if [ -n "$TOKEN" ]; then pass "登录拿到 token"; else failmsg "登录拿 token" "$login"; fi
 AUTH="Authorization: Bearer $TOKEN"
 
-page=$(curl -sS --max-time 15 "$BASE/api/v1/videos/page?pageNo=1&pageSize=10" -H "$AUTH" || true)
-assert_records "GET /api/v1/videos/page?pageNo=1&pageSize=10" "$page" 10
+page=$(curl -sS --max-time 15 "$BASE/api/videos/page?pageNo=1&pageSize=10" -H "$AUTH" || true)
+assert_records "GET /api/videos/page?pageNo=1&pageSize=10" "$page" 10
 
-detail=$(curl -sS --max-time 15 "$BASE/api/v1/videos/1" -H "$AUTH" || true)
-assert_ok "GET /api/v1/videos/1" "$detail"
+detail=$(curl -sS --max-time 15 "$BASE/api/videos/1" -H "$AUTH" || true)
+assert_ok "GET /api/videos/1" "$detail"
 
-comments=$(curl -sS --max-time 15 "$BASE/api/v1/comments/page?videoId=1" -H "$AUTH" || true)
-assert_records "GET /api/v1/comments/page?videoId=1" "$comments" 1
+comments=$(curl -sS --max-time 15 "$BASE/api/comments/page?videoId=1" -H "$AUTH" || true)
+assert_records "GET /api/comments/page?videoId=1" "$comments" 1
 
 DOC_USER="${DOC_USER:-admin}"
 DOC_PASS="${DOC_PASS:-123456}"

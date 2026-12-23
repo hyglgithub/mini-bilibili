@@ -11,7 +11,7 @@ server:
 # 配置JWT相关的密钥
 jwt:
   key: ${bili.jwt.key} # JWT密钥
-  ttl: ${bili.jwt.ttl} # JWT过期时间
+  ttl: ${bili.jwt.ttl:604800000} # JWT过期时间
 
 # 配置Knife4j，用于增强Spring Boot API文档的生成和展示
 knife4j:
@@ -24,9 +24,9 @@ knife4j:
     # 是否启用基本认证
     enable: true
     # 用户名
-    username: ${bili.knife4j.basic.username}
+    username: ${bili.knife4j.basic.username:admin}
     #用户密码
-    password: ${bili.knife4j.basic.password}
+    password: ${bili.knife4j.basic.password:123456}
   # 设置配置，用于配置Knife4j的显示和其他设置
   setting:
     # 设置语言，用于设置Knife4j界面的语言
@@ -90,10 +90,10 @@ spring:
     name: bili # 应用名称
   data:
     redis: # Redis配置
-      host:  ${bili.redis.host} # Redis服务器主机名
-      port: ${bili.redis.port} # Redis服务器端口
-      password: ${bili.redis.password} # Redis服务器密码
-      database: ${bili.redis.database} # Redis数据库索引
+      host:  ${bili.redis.host:127.0.0.1} # Redis服务器主机名
+      port: ${bili.redis.port:6379} # Redis服务器端口
+      password: ${bili.redis.password:} # Redis服务器密码
+      database: ${bili.redis.database:0} # Redis数据库索引
       lettuce:
         pool: # Lettuce客户端连接池配置
           max-active: 32 # 最大活动连接数
@@ -101,16 +101,16 @@ spring:
           min-idle: 8 # 最小空闲连接数
 
   datasource: # 数据源配置
-    driver-class-name: ${bili.datasource.driver-class-name} # JDBC驱动类名
-    username: ${bili.datasource.username} # 数据库用户名
-    password: ${bili.datasource.password} # 数据库密码
-    url: jdbc:postgresql://${bili.datasource.host}:${bili.datasource.port}/${bili.datasource.database}?sslmode=require
+    driver-class-name: ${bili.datasource.driver-class-name:org.postgresql.Driver} # JDBC驱动类名
+    username: ${bili.datasource.username:postgres} # 数据库用户名
+    password: ${bili.datasource.password:} # 数据库密码
+    url: jdbc:postgresql://${bili.datasource.host:127.0.0.1}:${bili.datasource.port:5432}/${bili.datasource.database:postgres}?sslmode=require
 
   rabbitmq: # RabbitMQ配置
-    host: ${bili.rabbitmq.host} # RabbitMQ服务器主机名
-    port: ${bili.rabbitmq.port} # RabbitMQ服务器端口
-    username: ${bili.rabbitmq.username} # RabbitMQ服务器用户名
-    password: ${bili.rabbitmq.password} # RabbitMQ服务器密码
+    host: ${bili.rabbitmq.host:127.0.0.1} # RabbitMQ服务器主机名
+    port: ${bili.rabbitmq.port:5672} # RabbitMQ服务器端口
+    username: ${bili.rabbitmq.username:guest} # RabbitMQ服务器用户名
+    password: ${bili.rabbitmq.password:} # RabbitMQ服务器密码
     listener:
       simple:
         retry:
@@ -120,7 +120,7 @@ spring:
 
   mail: # 邮件服务配置
     default-encoding: UTF-8 # 默认编码
-    host: ${bili.mail.host} # SMTP服务器主机名
+    host: ${bili.mail.host:localhost} # SMTP服务器主机名
     username: ${bili.mail.username:} # SMTP服务器用户名
     password: ${bili.mail.password:} # SMTP服务器密码
     properties: # 邮件发送属性
@@ -164,12 +164,12 @@ springdoc:
 
 # 配置minio（本地对象存储，替代原阿里云 OSS）
 minio:
-  endpoint: ${bili.minio.endpoint}
-  accessKey: ${bili.minio.accessKey}
-  secretKey: ${bili.minio.secretKey}
+  endpoint: ${bili.minio.endpoint:http://127.0.0.1:9000}
+  accessKey: ${bili.minio.accessKey:}
+  secretKey: ${bili.minio.secretKey:}
   bucket:
-    mediafiles: ${bili.minio.bucket.mediafiles}
-    videofiles: ${bili.minio.bucket.videofiles}
+    mediafiles: ${bili.minio.bucket.mediafiles:mediafiles}
+    videofiles: ${bili.minio.bucket.videofiles:videofiles}
 
 # 本地化开关（开发环境无 SMTP / ffmpeg，默认本地模式）
 bili:

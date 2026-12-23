@@ -11,12 +11,7 @@ import java.io.Serializable;
 import java.time.LocalDateTime;
 
 /**
- * <p>
- * 视频状态表
- * </p>
- *
- * @author 欢迎光临
- * @since 2024-07-31
+ * 视频状态实体，对应 video_status 表。
  */
 @Data
 @EqualsAndHashCode(callSuper = false)

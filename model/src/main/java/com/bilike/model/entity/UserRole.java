@@ -9,12 +9,7 @@ import lombok.Setter;
 import lombok.experimental.Accessors;
 
 /**
- * <p>
- * 
- * </p>
- *
- * @author lin
- * @since 2024-08-25 02:55:14
+ * 用户与角色关联实体，对应 user_role 表。
  */
 @Getter
 @Setter

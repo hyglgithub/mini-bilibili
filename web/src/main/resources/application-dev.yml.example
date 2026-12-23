@@ -1,0 +1,45 @@
+# 复制为 application-dev.yml（web/ 与 admin/ 各一份），填入本地或云端凭据。
+# 该文件与 application-dev.yml 均被 .gitignore 排除，不进入版本库。
+
+spring:
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://<host>:5432/postgres?sslmode=require
+    username: <db-user>
+    password: <db-password>
+  data:
+    redis:
+      host: <redis-host>
+      port: 6379
+      password: <redis-password>
+      database: 0
+  rabbitmq:
+    host: <rabbitmq-host>
+    port: 5672
+    username: <rabbitmq-user>
+    password: <rabbitmq-password>
+
+jwt:
+  key: <at-least-32-byte-random-secret>
+  ttl: 604800000
+
+knife4j:
+  basic:
+    username: <doc-user>
+    password: <doc-password>
+
+minio:
+  endpoint: http://<minio-host>:9000
+  accessKey: <minio-access-key>
+  secretKey: <minio-secret-key>
+  bucket:
+    mediafiles: mediafiles
+    videofiles: videofiles
+
+bili:
+  mail:
+    local-code: true
+  ffmpeg:
+    path:
+  task:
+    enabled: false

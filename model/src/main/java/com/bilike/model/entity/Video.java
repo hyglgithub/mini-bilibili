@@ -8,6 +8,9 @@ import lombok.Data;
 import java.io.Serializable;
 import java.time.LocalDateTime;
 
+/**
+ * 视频实体，对应 videos 表。
+ */
 @Data
 @TableName("video")
 public class Video implements Serializable {

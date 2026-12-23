@@ -14,7 +14,7 @@ import java.util.Date;
 
 
 /**
- * 用户表(User)实体类
+ * 用户表(User)实体类。
  */
 @Data
 @Builder

@@ -9,6 +9,9 @@ import java.io.Serializable;
 import java.time.LocalDateTime;
 import java.util.List;
 
+/**
+ * 视频详情视图对象。
+ */
 @Data
 @TableName(value = "video")
 public class VideoVO implements Serializable {

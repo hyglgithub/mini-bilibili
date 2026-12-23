@@ -8,12 +8,7 @@ import lombok.EqualsAndHashCode;
 import lombok.experimental.Accessors;
 
 /**
- * <p>
- * 视频与标签映射表
- * </p>
- *
- * @author 欢迎光临
- * @since 2024-08-10
+ * 视频与标签映射实体，对应 video_tag_map 表。
  */
 @Data
 @EqualsAndHashCode(callSuper = false)

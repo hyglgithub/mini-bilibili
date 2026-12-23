@@ -7,11 +7,7 @@ import java.io.Serializable;
 import java.time.LocalDateTime;
 
 /**
- * <p>
- * 媒资信息
- * </p>
- *
- * @author itcast
+ * 媒资信息实体，对应 media_files 表。
  */
 @Data
 @TableName("media_file")

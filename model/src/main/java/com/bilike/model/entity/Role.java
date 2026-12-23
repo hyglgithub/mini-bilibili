@@ -10,12 +10,7 @@ import lombok.Setter;
 import lombok.experimental.Accessors;
 
 /**
- * <p>
- * 角色表
- * </p>
- *
- * @author lin
- * @since 2024-08-25 02:55:14
+ * 角色实体，对应 role 表。
  */
 @Getter
 @Setter

@@ -1,6 +1,9 @@
 package com.bilike.model.constant;
 
 
+/**
+ * Web 模块 Redis 键名与过期时间常量。
+ */
 public class WebRedisConstants {
     // 文件上传记录key
     public static final String FILE_UPLOAD_RECORD_KEY = "FileUploadRecord:";

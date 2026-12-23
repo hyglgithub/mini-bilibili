@@ -1,15 +1,21 @@
 package com.bilike.model.dto;
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 
 import java.util.List;
 
+/**
+ * 编辑视频信息请求参数。
+ */
 @Data
 public class EditVideoDTO {
 
     /**
      * 视频id
      */
+    @NotNull
     private Integer id;
 
     /**
@@ -25,6 +31,7 @@ public class EditVideoDTO {
     /**
      * 视频标题
      */
+    @NotBlank
     private String title;
 
     /**

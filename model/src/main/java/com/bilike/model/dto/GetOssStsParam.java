@@ -4,6 +4,9 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
 
+/**
+ * 获取 OSS 临时上传凭证的请求参数。
+ */
 @Data
 @Schema(description = "获取OSS图片上传临时授权参数")
 public class GetOssStsParam {

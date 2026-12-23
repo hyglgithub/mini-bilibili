@@ -23,4 +23,7 @@ python scripts/verify_routes.py
 echo "== 4/4 核心接口验证 =="
 python scripts/verify_core.py
 
+echo "== 5/5 管理端权限与统计验证 =="
+python scripts/verify_admin.py
+
 echo "全部回归门禁通过"

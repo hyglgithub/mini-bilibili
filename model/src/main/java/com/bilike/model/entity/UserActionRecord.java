@@ -9,12 +9,7 @@ import lombok.EqualsAndHashCode;
 import lombok.experimental.Accessors;
 
 /**
- * <p>
- * 
- * </p>
- *
- * @author hygl
- * @since 2024-12-06
+ * 用户行为记录实体，对应 user_action_record 表。
  */
 @Data
 @EqualsAndHashCode(callSuper = false)

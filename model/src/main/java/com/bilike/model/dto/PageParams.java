@@ -5,6 +5,9 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+/**
+ * 通用分页查询参数。
+ */
 @Data
 @AllArgsConstructor
 @NoArgsConstructor

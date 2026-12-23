@@ -41,8 +41,8 @@ build/
 logs/
 
 # 含明文连接凭据的开发配置，不提交
-web/src/main/resources/application-dev.yml
-web/src/main/resources/application-local.yml
+**/application-dev.yml
+**/application-local.yml
 docs/连接信息.md
 
 ### 任务过程文件 ###

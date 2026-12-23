@@ -15,12 +15,7 @@ import java.io.Serializable;
 import java.time.LocalDateTime;
 
 /**
- * <p>
- * 视频评论表
- * </p>
- *
- * @author 欢迎光临
- * @since 2024-08-16
+ * 视频评论实体，对应 video_comments 表。
  */
 @Data
 @EqualsAndHashCode(callSuper = false)

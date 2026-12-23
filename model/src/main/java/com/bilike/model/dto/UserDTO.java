@@ -2,6 +2,9 @@ package com.bilike.model.dto;
 
 import lombok.Data;
 
+/**
+ * 用户基础信息数据传输对象。
+ */
 @Data
 public class UserDTO {
     private Long id;

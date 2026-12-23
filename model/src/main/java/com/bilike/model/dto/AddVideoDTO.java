@@ -1,8 +1,13 @@
 package com.bilike.model.dto;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 
 import java.util.List;
 
+/**
+ * 新增视频请求参数。
+ */
 @Data
 public class AddVideoDTO {
 
@@ -10,6 +15,7 @@ public class AddVideoDTO {
     /**
      * 视频链接
      */
+    @NotBlank
     private String videoPath;
 
     /**
@@ -20,6 +26,7 @@ public class AddVideoDTO {
     /**
      * 视频标题
      */
+    @NotBlank
     private String title;
 
     /**
@@ -30,6 +37,7 @@ public class AddVideoDTO {
     /**
      * 视频所属的分区
      */
+    @NotNull
     private Integer sectionId;
 
     /**

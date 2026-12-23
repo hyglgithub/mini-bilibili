@@ -7,6 +7,9 @@ import lombok.NoArgsConstructor;
 import java.io.Serializable;
 import java.util.List;
 
+/**
+ * 通用分页查询结果封装。
+ */
 @Data
 @AllArgsConstructor
 @NoArgsConstructor

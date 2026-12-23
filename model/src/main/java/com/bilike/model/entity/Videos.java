@@ -9,12 +9,7 @@ import lombok.Setter;
 import lombok.experimental.Accessors;
 
 /**
- * <p>
- * 视频基本信息表
- * </p>
- *
- * @author lin
- * @since 2024-08-25 02:55:14
+ * 视频基本信息实体，对应 videos 表。
  */
 @Getter
 @Setter

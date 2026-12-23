@@ -11,7 +11,7 @@ import java.io.Serializable;
 import java.util.Date;
 
 /**
- * 菜单表(Menu)实体类
+ * 菜单表(Menu)实体类。
  */
 @TableName("auth_menu")
 @Data

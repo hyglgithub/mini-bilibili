@@ -5,6 +5,9 @@ import lombok.Data;
 
 import java.time.LocalDateTime;
 
+/**
+ * 修改用户资料请求参数。
+ */
 @Data
 public class EditUserInfoDTO {
 

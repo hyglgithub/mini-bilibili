@@ -8,11 +8,7 @@ import java.io.Serializable;
 import java.time.LocalDateTime;
 
 /**
- * <p>
- * 
- * </p>
- *
- * @author itcast
+ * 媒资处理历史实体，对应 media_process_history 表。
  */
 @Data
 @TableName("media_process_task_history")

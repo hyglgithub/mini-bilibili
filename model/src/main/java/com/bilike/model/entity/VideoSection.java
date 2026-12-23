@@ -12,12 +12,7 @@ import java.io.Serializable;
 import java.time.LocalDateTime;
 
 /**
- * <p>
- * 视频分区表
- * </p>
- *
- * @author hygl
- * @since 2024-07-31
+ * 视频分区实体，对应 video_section 表。
  */
 @Data
 @EqualsAndHashCode(callSuper = false)

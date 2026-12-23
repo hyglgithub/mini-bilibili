@@ -5,6 +5,9 @@ import lombok.Data;
 
 import java.util.Set;
 
+/**
+ * 视频收藏夹视图对象。
+ */
 @Data
 public class CollectionVO {
 

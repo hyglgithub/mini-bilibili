@@ -7,6 +7,9 @@ import lombok.Data;
 import java.time.LocalDateTime;
 import java.util.List;
 
+/**
+ * 视频评论视图对象。
+ */
 @Data
 public class VideoCommentVO {
 

@@ -5,6 +5,9 @@ import lombok.Data;
 import java.io.Serializable;
 import java.time.LocalDateTime;
 
+/**
+ * 视频分页列表视图对象。
+ */
 @Data
 public class VideoPageVO implements Serializable {
 

@@ -4,6 +4,9 @@ import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableField;
 import lombok.Data;
 
+/**
+ * 用户行为位图实体，按标签维度存储用户集合。
+ */
 @Data
 public class ProductUserBitmap {
 

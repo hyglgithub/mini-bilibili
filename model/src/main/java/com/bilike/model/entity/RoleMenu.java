@@ -9,12 +9,7 @@ import lombok.Setter;
 import lombok.experimental.Accessors;
 
 /**
- * <p>
- * 
- * </p>
- *
- * @author lin
- * @since 2024-08-25 02:55:14
+ * 角色与菜单关联实体，对应 role_menu 表。
  */
 @Getter
 @Setter

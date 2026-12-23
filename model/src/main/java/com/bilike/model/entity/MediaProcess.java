@@ -7,11 +7,7 @@ import java.io.Serializable;
 import java.time.LocalDateTime;
 
 /**
- * <p>
- * 
- * </p>
- *
- * @author itcast
+ * 媒资处理任务实体，对应 media_process 表。
  */
 @Data
 @TableName("media_process_task")

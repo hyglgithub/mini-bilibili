@@ -2,10 +2,29 @@
 import base64
 import json
 import os
+import re
+import time
 import urllib.error
 import urllib.request
+from pathlib import Path
 
 BASE = os.environ.get("BASE", "http://127.0.0.1:8081")
+LOG = Path(__file__).resolve().parent.parent / "web/logs/slf4j-SpringTest.log"
+CODE_RE = re.compile(r"收件人=test@example\.com, 主题=验证码, 内容=您的验证码为：(\d{6})")
+
+
+def latest_code():
+    if not LOG.exists():
+        return None
+    raw = LOG.read_bytes()
+    for encoding in ("gb18030", "utf-8"):
+        try:
+            codes = CODE_RE.findall(raw.decode(encoding))
+            if codes:
+                return codes[-1]
+        except UnicodeDecodeError:
+            continue
+    return None
 
 
 def call(method, path, token=None, body=None, basic=None):
@@ -79,10 +98,19 @@ for name, path in [
 
 check("hello", "GET", "/api/v1/hello", expect_json=False, token=token)
 check("首次观看(重复调用受业务限制)", "GET", "/api/v1/videos/first-view", expect_json=False, token=token)
+previous_code = latest_code()
 check("验证码(限频受业务限制)", "GET", "/api/v1/auth/email-code?email=test@example.com", expect_json=False, token=token)
+code = None
+for _ in range(20):
+    code = latest_code()
+    if code and (previous_code is None or code != previous_code):
+        break
+    time.sleep(0.2)
+code = code or previous_code
+assert code, "no verification code found in application log"
 check("文档页", "GET", "/doc.html", expect_json=False, basic="admin:123456")
 check("前端首页", "GET", "/", expect_json=False, token=token)
-check("POST 验证码校验", "POST", "/api/v1/auth/verify-email-code?email=test@example.com&code=666666", token=token)
+check("POST 验证码校验", "POST", f"/api/v1/auth/verify-email-code?email=test@example.com&code={code}", token=token)
 
 print(f"\n结果: {passed} 通过, {len(failed)} 失败")
 for f in failed:

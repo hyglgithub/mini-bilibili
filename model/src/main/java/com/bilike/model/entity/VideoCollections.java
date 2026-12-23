@@ -26,6 +26,9 @@ import java.time.LocalDateTime;
 @Accessors(chain = true)
 @TableName("video_collection")
 
+/**
+ * 视频收藏夹实体，对应 video_collections 表。
+ */
 @Schema(description = "视频收藏夹实体类")
 public class VideoCollections {
     private static final long serialVersionUID = 1L;

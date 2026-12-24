@@ -73,22 +73,37 @@ public class VideoCommentsServiceImpl extends ServiceImpl<VideoCommentsMapper, V
         }
 
         List<VideoCommentVO> allVos = BeanUtil.copyToList(all, VideoCommentVO.class);
+        Map<Integer, VideoCommentVO> byId = new HashMap<>();
         Map<Integer, List<VideoCommentVO>> childrenByParent = new HashMap<>();
         for (VideoCommentVO vo : allVos) {
+            vo.setUserName(nickNames.get(vo.getUserId()));
             vo.setReplyUserName(nickNames.get(vo.getReplyUserId()));
+            vo.setChildren(Collections.emptyList());
             childrenByParent.computeIfAbsent(vo.getParentId() == null ? 0 : vo.getParentId(),
                     k -> new ArrayList<>()).add(vo);
+            byId.put(vo.getId(), vo);
         }
         Comparator<VideoCommentVO> byTime = Comparator.comparing(
                 VideoCommentVO::getCreateTime, Comparator.nullsLast(Comparator.naturalOrder()));
         childrenByParent.values().forEach(list -> list.sort(byTime));
-        allVos.forEach(vo -> vo.setChildren(
-                childrenByParent.getOrDefault(vo.getId(), Collections.emptyList())));
 
-        Map<Integer, VideoCommentVO> byId = new HashMap<>();
-        allVos.forEach(vo -> byId.put(vo.getId(), vo));
+        // 评论按两层展示：一级评论下平铺全部后代回复，用 replyUserName 标明回复对象
         List<VideoCommentVO> result = roots.stream()
                 .map(root -> byId.get(root.getId()))
+                .map(root -> {
+                    List<VideoCommentVO> replies = new ArrayList<>();
+                    Deque<Integer> queue = new ArrayDeque<>();
+                    queue.add(root.getId());
+                    while (!queue.isEmpty()) {
+                        for (VideoCommentVO child : childrenByParent.getOrDefault(queue.poll(), Collections.emptyList())) {
+                            replies.add(child);
+                            queue.add(child.getId());
+                        }
+                    }
+                    replies.sort(byTime);
+                    root.setChildren(replies);
+                    return root;
+                })
                 .toList();
         return Result.ok(new PageInfo<VideoCommentVO>(result, page.getTotal()));
     }

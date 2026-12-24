@@ -55,6 +55,7 @@ export interface VideoCommentVO {
   id: number;
   videoId: number;
   userId: number;
+  userName: string | null;
   parentId: number;
   replyUserId: number;
   replyUserName: string | null;

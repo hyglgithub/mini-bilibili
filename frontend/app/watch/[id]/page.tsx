@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 
 function countComments(list: VideoCommentVO[]): number {
-  return list.reduce((sum, c) => sum + 1 + countComments(c.children || []), 0);
+  return list.reduce((sum, c) => sum + 1 + (c.children?.length || 0), 0);
 }
 
 function formatDuration(seconds?: number) {
@@ -201,7 +201,6 @@ export default function WatchPage() {
                   <CommentItem
                     key={c.id}
                     comment={c}
-                    depth={0}
                     currentUserId={getUserId()}
                     busy={busy}
                     onSubmitReply={submitReply}

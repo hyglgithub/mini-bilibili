@@ -30,6 +30,11 @@ public class VideoCommentVO {
     private Integer userId;
 
     /**
+     * 评论用户昵称
+     */
+    private String userName;
+
+    /**
      * 此评论的父评论（一级评论值为0）
      */
     private Integer parentId;

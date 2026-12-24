@@ -56,10 +56,21 @@ export interface VideoCommentVO {
   videoId: number;
   userId: number;
   parentId: number;
+  replyUserId: number;
+  replyUserName: string | null;
+  replyCommentId: number;
   content: string;
   likes: number;
   createTime: string;
   children: VideoCommentVO[];
+}
+
+export interface AddCommentBody {
+  videoId: number;
+  content: string;
+  parentId?: number;
+  replyUserId?: number;
+  replyCommentId?: number;
 }
 
 export interface OperationVO {
@@ -147,9 +158,10 @@ export const bilike = {
   comments: (videoId: number | string, pageNum = 1, pageSize = 20, order = 1) =>
     api<PageData<VideoCommentVO>>(`/comments/page?videoId=${videoId}&pageNum=${pageNum}&pageSize=${pageSize}&order=${order}`),
 
-  addComment: (videoId: number, content: string, userId: number) =>
-    api<unknown>('/comments', { method: 'POST', body: JSON.stringify({ videoId, content, userId }) }),
+  addComment: (body: AddCommentBody) =>
+    api<unknown>('/comments', { method: 'POST', body: JSON.stringify(body) }),
   deleteComment: (ids: string) => api<unknown>(`/comments/${ids}`, { method: 'DELETE' }),
+  likeComment: (commentId: number) => api<unknown>(`/comments/${commentId}`),
 
   like: (videoId: number) => api<unknown>(`/videos/like/${videoId}`, { method: 'PUT' }),
   coin: (videoId: number, count = 2) => api<unknown>(`/videos/coin/${videoId}?count=${count}`, { method: 'PUT' }),

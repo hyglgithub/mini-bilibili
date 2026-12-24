@@ -6,10 +6,15 @@ import { useParams } from 'next/navigation';
 import {
   bilike, getToken, getUserId, type VideoVO, type VideoCommentVO, type OperationVO, type VideoPageVO,
 } from '@/lib/api/bilike';
+import { CommentItem } from '@/components/CommentItem';
 import {
-  ThumbsUp, Coins, Bookmark, Share2, Eye, Clock, Send, Trash2,
+  ThumbsUp, Coins, Bookmark, Share2, Eye, Clock, Send,
   ArrowLeft, Play, MessageSquare,
 } from 'lucide-react';
+
+function countComments(list: VideoCommentVO[]): number {
+  return list.reduce((sum, c) => sum + 1 + countComments(c.children || []), 0);
+}
 
 function formatDuration(seconds?: number) {
   if (!seconds) return '--:--';
@@ -66,8 +71,26 @@ export default function WatchPage() {
   const submitComment = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!content.trim()) return;
-    await runAction(() => bilike.addComment(id, content.trim(), getUserId()), '评论已发布');
+    await runAction(() => bilike.addComment({ videoId: id, content: content.trim() }), '评论已发布');
     setContent('');
+  };
+
+  const submitReply = async (parent: VideoCommentVO, text: string) => {
+    await runAction(() => bilike.addComment({
+      videoId: id,
+      parentId: parent.id,
+      replyUserId: parent.userId,
+      replyCommentId: parent.id,
+      content: text,
+    }), '回复已发布');
+  };
+
+  const deleteComment = async (c: VideoCommentVO) => {
+    await runAction(() => bilike.deleteComment(String(c.id)), '评论已删除');
+  };
+
+  const likeComment = async (c: VideoCommentVO) => {
+    await runAction(() => bilike.likeComment(c.id), '评论已点赞');
   };
 
   const shareVideo = async () => {
@@ -157,7 +180,7 @@ export default function WatchPage() {
 
             <section className="rounded-[var(--radius-2xl)] bg-[var(--glass-bg)] border border-[var(--glass-border)] p-5 shadow-[var(--shadow-sm)]">
               <h2 className="flex items-center gap-2 text-base font-bold text-[var(--text-color)] mb-4">
-                <MessageSquare size={17} className="text-[var(--accent-color)]" /> 评论 ({comments.length})
+                <MessageSquare size={17} className="text-[var(--accent-color)]" /> 评论 ({countComments(comments)})
               </h2>
               <form onSubmit={submitComment} className="flex gap-2 mb-5">
                 <input
@@ -175,24 +198,16 @@ export default function WatchPage() {
                 {comments.length === 0 ? (
                   <p className="text-sm text-[var(--text-color-secondary)] py-4 text-center">还没有评论，来抢沙发</p>
                 ) : comments.map((c) => (
-                  <div key={c.id} className="flex items-start gap-3 pb-3 border-b border-[var(--glass-border)] last:border-0">
-                    <div className="w-8 h-8 rounded-full bg-[var(--accent-color)]/15 text-[var(--accent-color)] flex items-center justify-center text-xs font-bold shrink-0">
-                      用{c.userId}
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <div className="text-xs text-[var(--text-color-secondary)]">用户 {c.userId} · {c.createTime}</div>
-                      <p className="text-sm text-[var(--text-color)] mt-1 break-words">{c.content}</p>
-                      <div className="mt-1.5 flex items-center gap-3 text-[11px] text-[var(--text-color-secondary)]">
-                        <span><ThumbsUp size={11} className="inline mr-1" />{c.likes || 0}</span>
-                        {getUserId() === c.userId && (
-                          <button onClick={() => runAction(() => bilike.deleteComment(String(c.id)), '评论已删除')}
-                            className="inline-flex items-center gap-1 hover:text-red-500">
-                            <Trash2 size={11} /> 删除
-                          </button>
-                        )}
-                      </div>
-                    </div>
-                  </div>
+                  <CommentItem
+                    key={c.id}
+                    comment={c}
+                    depth={0}
+                    currentUserId={getUserId()}
+                    busy={busy}
+                    onSubmitReply={submitReply}
+                    onDelete={deleteComment}
+                    onLike={likeComment}
+                  />
                 ))}
               </div>
             </section>

@@ -1,7 +1,6 @@
 package com.bilike.web.controller;
 
 import cn.hutool.core.util.StrUtil;
-import com.bilike.common.utils.MediaUtil;
 import com.bilike.common.utils.Result;
 import com.bilike.model.entity.MediaFiles;
 import com.bilike.web.service.MediaFileService;
@@ -32,12 +31,6 @@ public class MediaOpenController {
     private MediaFileService mediaFileService;
 
     /**
-     * 注入的媒资工具
-     */
-    @Autowired
-    private MediaUtil mediaUtil;
-
-    /**
      * 预览文件。
      *
      * @param mediaId 媒资文件 ID
@@ -52,13 +45,10 @@ public class MediaOpenController {
         if (mediaFiles == null) {
             return Result.failed("找不到资源");
         }
-        // 取出视频播放地址
         String url = mediaFiles.getUrl();
         if (StrUtil.isEmpty(url)) {
             return Result.failed("该资源暂不支持访问");
         }
-
-        String totalUrl = mediaUtil.getTotalUrl(mediaFiles.getUrl());
-        return Result.ok(totalUrl);
+        return Result.ok("/api/media/stream/" + mediaFiles.getId());
     }
 }

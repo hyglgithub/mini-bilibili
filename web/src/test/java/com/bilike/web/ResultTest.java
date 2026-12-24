@@ -31,6 +31,16 @@ class ResultTest {
     }
 
     /**
+     * 验证字符串数据不会被误当作提示信息。
+     */
+    @Test
+    void stringDataGoesIntoDataNotMsg() {
+        Result result = Result.ok("/api/media/stream/abc");
+        assertEquals("操作成功", result.getMsg());
+        assertEquals("/api/media/stream/abc", result.getData());
+    }
+
+    /**
      * 验证失败响应携带业务错误提示。
      */
     @Test

@@ -50,7 +50,7 @@ public class MailCodeUtil {
             String text = "您的验证码为：" + code + "，请在5分钟内完成验证。";
             mailUtil.send(mailTo, subject, text);
             redisCache.setCacheObject(RedisConstants.LOGIN_CODE_KEY + mailTo, code, 300L, TimeUnit.SECONDS);
-            return Result.ok("验证码已发送");
+            return Result.ok(null, "验证码已发送");
         } finally {
             if (lock.isHeldByCurrentThread()) {
                 lock.unlock();

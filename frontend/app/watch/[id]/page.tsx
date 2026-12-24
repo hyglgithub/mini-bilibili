@@ -32,9 +32,11 @@ export default function WatchPage() {
   const [actionMsg, setActionMsg] = useState('');
   const [content, setContent] = useState('');
   const [busy, setBusy] = useState(false);
+  const [playError, setPlayError] = useState('');
 
   const load = useCallback(async () => {
     setError('');
+    setPlayError('');
     try {
       const [v, op, c, r] = await Promise.all([
         bilike.getVideo(id),
@@ -127,7 +129,20 @@ export default function WatchPage() {
                 style={video.coverImage ? { backgroundImage: `url(${video.coverImage})`, backgroundSize: 'cover' } : { background: 'linear-gradient(135deg,#1e1b4b,#0f172a)' }}
               >
                 {video.videoPath ? (
-                  <video controls className="w-full h-full" src={video.videoPath} poster={video.coverImage || undefined} />
+                  <>
+                    <video
+                      controls
+                      preload="metadata"
+                      playsInline
+                      className="w-full h-full"
+                      src={video.videoPath}
+                      poster={video.coverImage || undefined}
+                      onError={() => setPlayError('视频源加载失败，请检查地址或重新上传')}
+                    />
+                    {playError && (
+                      <div className="absolute inset-x-0 bottom-0 bg-black/70 text-white text-xs text-center py-2">{playError}</div>
+                    )}
+                  </>
                 ) : (
                   <div className="text-center text-white/80 px-6">
                     <div className="w-16 h-16 mx-auto mb-3 rounded-full bg-white/10 flex items-center justify-center">

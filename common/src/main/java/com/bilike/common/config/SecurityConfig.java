@@ -83,6 +83,8 @@ public class SecurityConfig {
                         .requestMatchers("/api/auth/**").permitAll()
                         // 静态首页、健康检查与 API 文档允许匿名访问
                         .requestMatchers("/", "/index.html", "/api/hello", "/swagger-ui/**", "/v3/api-docs/**", "/swagger-resources/**", "/webjars/**", "/doc.html").permitAll()
+                        // 视频流供 <video> 标签匿名播放（无法携带 Authorization 头）
+                        .requestMatchers("/api/media/stream/**").permitAll()
                         // 登出接口要验证
                         .requestMatchers("/api/auth/logout").authenticated()
                         // 其他所有请求都需要认证

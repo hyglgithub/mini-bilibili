@@ -234,6 +234,7 @@ class ArchitectureTest {
         assertTrue(security.contains(".requestMatchers(\"/\", \"/index.html\", \"/api/hello\""),
                 "static frontend and hello endpoint must be anonymously accessible");
         assertTrue(security.contains("\"/doc.html\""), "api docs must be anonymously accessible");
+        assertTrue(security.contains("\"/api/media/stream/**\""), "media stream must be anonymously accessible");
     }
 
     /**

@@ -119,7 +119,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         LoginUser loginUser = (LoginUser) authentication.getPrincipal();
         Long userId = loginUser.getUser().getId();
         redisCache.deleteObject("login:"+ userId);
-        return Result.ok("退出成功");
+        return Result.ok(null, "退出成功");
     }
 
     /**
@@ -258,7 +258,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         String resetPwd = passwordEncoder.encode(resetPwdDTO.getNewPwd());
         // 开始修改密码
         update().set("password", resetPwd).eq("id", user.getId()).update();
-        return Result.ok("修改密码成功");
+        return Result.ok(null, "修改密码成功");
     }
 
     /**
@@ -317,7 +317,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         update().set("password", resetPwd).eq("id", user.getId()).update();
         // 6.移除redis中的验证标志
         redisCache.deleteObject(RedisConstants.VERIFIED_CODE_KEY + user.getEmail());
-        return Result.ok("修改密码成功");
+        return Result.ok(null, "修改密码成功");
     }
 
 
@@ -342,7 +342,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         // 5.TODO 发送验证码
         log.debug("发送短信验证码成功，验证码：{}", code);
         // 返回ok
-        return Result.ok("发送短信验证码成功");
+        return Result.ok(null, "发送短信验证码成功");
     }
 
 
@@ -538,7 +538,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         // 4. 移除验证码
         redisCache.deleteObject(RedisConstants.LOGIN_CODE_KEY + email);
 
-        return Result.ok("验证码验证成功");
+        return Result.ok(null, "验证码验证成功");
     }
 
 
@@ -568,6 +568,6 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         // 4. 移除验证码
         redisCache.deleteObject(RedisConstants.LOGIN_CODE_KEY + phone);
 
-        return Result.ok("验证码验证成功");
+        return Result.ok(null, "验证码验证成功");
     }
 }

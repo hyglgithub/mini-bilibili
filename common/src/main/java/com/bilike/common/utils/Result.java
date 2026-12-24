@@ -67,16 +67,6 @@ public final class Result {
     /**
      * 构造成功响应。
      *
-     * @param msg 提示信息
-     * @return 统一成功响应
-     */
-    public static Result ok(String msg) {
-        return of(ResultCode.SUCCESS, msg, null);
-    }
-
-    /**
-     * 构造成功响应。
-     *
      * @param data 响应数据
      * @param msg 提示信息
      * @return 统一成功响应

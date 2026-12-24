@@ -32,16 +32,16 @@ ON CONFLICT (id) DO NOTHING;
 -- 5. 示例视频（Video 实体 -> video 表，≥10 条）
 INSERT INTO video (id, cover_image, title, type, section_id, description, duration, view_count, status_id, video_path, user_id, likes, coins, collections, shares, create_time, update_time)
 VALUES
-    (1, '', 'Spring Boot 快速入门', 1, 1, '从零搭建一个 Spring Boot 项目', 600, 1024, 1, '', 1, '10', '5', '3', '2', NOW(), NOW()),
-    (2, '', 'PostgreSQL 迁移实践', 1, 1, '关系型数据库到 PostgreSQL 的迁移记录', 900, 512, 1, '', 1, '8', '2', '1', '1', NOW(), NOW()),
-    (3, '', '前端三件套复习', 3, 1, 'HTML CSS JavaScript 基础回顾', 300, 256, 1, '', 1, '5', '1', '0', '0', NOW(), NOW()),
-    (4, '', 'Redis 缓存设计实战', 1, 1, '缓存穿透、击穿、雪崩解决方案', 720, 880, 1, '', 1, '12', '6', '4', '3', NOW(), NOW()),
-    (5, '', 'RabbitMQ 消息推送', 1, 1, '关注系统与推模式实现', 810, 640, 1, '', 1, '9', '4', '2', '1', NOW(), NOW()),
-    (6, '', 'MinIO 对象存储入门', 2, 1, '预签名 URL 与分片上传', 540, 430, 1, '', 1, '7', '3', '2', '1', NOW(), NOW()),
-    (7, '', 'RoaringBitmap 原理', 1, 1, '用户行为数据压缩实践', 660, 320, 1, '', 1, '6', '2', '1', '0', NOW(), NOW()),
-    (8, '', 'Spring Security 配置', 1, 1, 'JWT 认证与 profile 拆分', 780, 510, 1, '', 1, '8', '3', '2', '1', NOW(), NOW()),
-    (9, '', '视频热度排行算法', 1, 1, '时间衰减与小根堆', 600, 290, 1, '', 1, '5', '2', '1', '0', NOW(), NOW()),
-    (10, '', '个性化推荐系统', 1, 1, '标签概率与随机因子', 900, 380, 1, '', 1, '7', '3', '2', '1', NOW(), NOW())
+    (1, '/media/covers/cover-1.svg', 'Spring Boot 快速入门', 1, 1, '从零搭建一个 Spring Boot 项目', 600, 1024, 1, '/media/flower.mp4', 1, '10', '5', '3', '2', NOW(), NOW()),
+    (2, '/media/covers/cover-2.svg', 'PostgreSQL 迁移实践', 1, 1, '关系型数据库到 PostgreSQL 的迁移记录', 900, 512, 1, '/media/sintel.mp4', 1, '8', '2', '1', '1', NOW(), NOW()),
+    (3, '/media/covers/cover-3.svg', '前端三件套复习', 3, 1, 'HTML CSS JavaScript 基础回顾', 300, 256, 1, '/media/flower.mp4', 1, '5', '1', '0', '0', NOW(), NOW()),
+    (4, '/media/covers/cover-4.svg', 'Redis 缓存设计实战', 1, 1, '缓存穿透、击穿、雪崩解决方案', 720, 880, 1, '/media/sintel.mp4', 1, '12', '6', '4', '3', NOW(), NOW()),
+    (5, '/media/covers/cover-5.svg', 'RabbitMQ 消息推送', 1, 1, '关注系统与推模式实现', 810, 640, 1, '/media/flower.mp4', 1, '9', '4', '2', '1', NOW(), NOW()),
+    (6, '/media/covers/cover-6.svg', 'MinIO 对象存储入门', 2, 1, '预签名 URL 与分片上传', 540, 430, 1, '/media/sintel.mp4', 1, '7', '3', '2', '1', NOW(), NOW()),
+    (7, '/media/covers/cover-7.svg', 'RoaringBitmap 原理', 1, 1, '用户行为数据压缩实践', 660, 320, 1, '/media/flower.mp4', 1, '6', '2', '1', '0', NOW(), NOW()),
+    (8, '/media/covers/cover-8.svg', 'Spring Security 配置', 1, 1, 'JWT 认证与 profile 拆分', 780, 510, 1, '/media/sintel.mp4', 1, '8', '3', '2', '1', NOW(), NOW()),
+    (9, '/media/covers/cover-9.svg', '视频热度排行算法', 1, 1, '时间衰减与小根堆', 600, 290, 1, '/media/flower.mp4', 1, '5', '2', '1', '0', NOW(), NOW()),
+    (10, '/media/covers/cover-10.svg', '个性化推荐系统', 1, 1, '标签概率与随机因子', 900, 380, 1, '/media/sintel.mp4', 1, '7', '3', '2', '1', NOW(), NOW())
 ON CONFLICT (id) DO NOTHING;
 SELECT setval(pg_get_serial_sequence('video','id'), 10, true);
 SELECT setval(pg_get_serial_sequence('video_type','id'), 3, true);

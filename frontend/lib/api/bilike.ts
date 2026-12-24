@@ -121,7 +121,7 @@ export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
   const headers = new Headers(init.headers || {});
   const token = getToken();
   if (token) headers.set('Authorization', `Bearer ${token}`);
-  if (init.body && !headers.has('Content-Type')) {
+  if (init.body && !(init.body instanceof FormData) && !headers.has('Content-Type')) {
     headers.set('Content-Type', 'application/json');
   }
   const response = await fetch(`/api${path}`, { ...init, headers });
@@ -177,6 +177,13 @@ export const bilike = {
   collections: () => api<{ id: number; name: string }[]>('/collections/list'),
   collectedVideoIds: () => api<number[]>('/collections/videos'),
   products: () => api<unknown[]>('/products/list'),
+
+  uploadMedia: (file: File) => {
+    const fd = new FormData();
+    fd.append('filedata', file);
+    return api<{ id: string }>('/media/coursefile', { method: 'POST', body: fd });
+  },
+  playUrl: (mediaId: string) => api<string>(`/media/open/preview/${mediaId}`),
 
   addVideo: (body: Record<string, unknown>) =>
     api<unknown>('/videos/add', { method: 'POST', body: JSON.stringify(body) }),

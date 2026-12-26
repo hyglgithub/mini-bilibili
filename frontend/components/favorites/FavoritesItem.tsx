@@ -8,6 +8,7 @@ import { formatDate } from '@/lib/utils/format-utils';
 import { getSourceName } from '@/lib/utils/source-names';
 import { storeGroupedSources } from '@/lib/utils/grouped-sources-cache';
 import type { FavoriteItem } from '@/lib/types';
+import { Button } from '@/components/ui/shadcn/button';
 
 interface FavoritesItemProps {
     item: FavoriteItem;
@@ -107,7 +108,7 @@ export function FavoritesItem({ item, onRemove, isPremium = false }: FavoritesIt
                     {/* Actions */}
                     <div className="flex flex-col gap-1 self-start opacity-0 group-hover:opacity-100 transition-opacity">
                         {/* Remove button */}
-                        <button
+                        <Button variant="ghost"
                             onClick={(e) => {
                                 e.preventDefault();
                                 e.stopPropagation();
@@ -117,7 +118,7 @@ export function FavoritesItem({ item, onRemove, isPremium = false }: FavoritesIt
                             aria-label="取消收藏"
                         >
                             <Icons.Trash size={14} className="text-[var(--text-color-secondary)]" />
-                        </button>
+                        </Button>
                     </div>
                 </div>
             </a>

@@ -11,6 +11,7 @@ import { FavoriteButton } from '@/components/favorites/FavoriteButton';
 import { getSourceName } from '@/lib/utils/source-names';
 import { storeGroupedSources } from '@/lib/utils/grouped-sources-cache';
 import type { VideoHistoryItem } from '@/lib/types';
+import { Button } from '@/components/ui/shadcn/button';
 
 interface HistoryItemProps {
   item: VideoHistoryItem;
@@ -110,7 +111,7 @@ export function HistoryItem({ item, onRemove, isPremium = false }: HistoryItemPr
             />
 
             {/* Delete button */}
-            <button
+            <Button variant="ghost"
               onClick={(e) => {
                 e.preventDefault();
                 e.stopPropagation();
@@ -120,7 +121,7 @@ export function HistoryItem({ item, onRemove, isPremium = false }: HistoryItemPr
               aria-label="删除"
             >
               <Icons.Trash size={14} className="text-[var(--text-color-secondary)]" />
-            </button>
+            </Button>
           </div>
         </div>
       </a>

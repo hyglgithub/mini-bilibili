@@ -10,6 +10,7 @@ import { siteConfig } from '@/lib/config/site-config';
 import { getSession, clearSession, hasPermission, type AuthSession } from '@/lib/store/auth-store';
 import { useRuntimeFeatures } from '@/components/RuntimeFeaturesProvider';
 import { LogOut } from 'lucide-react';
+import { Button } from '@/components/ui/shadcn/button';
 
 interface NavbarProps {
     onReset: () => void;
@@ -94,14 +95,14 @@ export function Navbar({ onReset, isPremiumMode = false }: NavbarProps) {
                                             </span>
                                         )}
                                     </div>
-                                    <button
+                                    <Button variant="ghost"
                                         onClick={handleLogout}
                                         className="w-8 h-8 sm:w-8 sm:h-8 flex items-center justify-center rounded-[var(--radius-full)] bg-[var(--glass-bg)] border border-[var(--glass-border)] text-[var(--text-color-secondary)] hover:text-red-500 hover:border-red-500/30 transition-all duration-200 cursor-pointer"
                                         aria-label="退出登录"
                                         title="退出登录"
                                     >
                                         <LogOut size={14} />
-                                    </button>
+                                    </Button>
                                 </div>
                             )}
                             <a

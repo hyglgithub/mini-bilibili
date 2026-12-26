@@ -1,5 +1,6 @@
 import React, { RefObject } from 'react';
 import { Icons } from '@/components/ui/Icon';
+import { Button } from '@/components/ui/shadcn/button';
 
 interface DesktopVolumeControlProps {
     volumeBarRef: RefObject<HTMLDivElement | null>;
@@ -23,7 +24,7 @@ export function DesktopVolumeControl({
 }: DesktopVolumeControlProps) {
     return (
         <div className="flex items-center gap-2 group/volume">
-            <button
+            <Button variant="ghost"
                 onClick={onToggleMute}
                 className="btn-icon"
                 aria-label={isMuted ? 'Unmute' : 'Mute'}
@@ -35,7 +36,7 @@ export function DesktopVolumeControl({
                 ) : (
                     <Icons.Volume2 size={20} />
                 )}
-            </button>
+            </Button>
 
             {/* Volume Bar */}
             <div className={`flex items-center gap-2 overflow-hidden transition-all duration-300 ${showVolumeBar

@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 import { getLanAllowedDevOrigins } from "./lib/config/lan-access";
 
 const bilikeBackend = process.env.BILIKE_BACKEND || "http://127.0.0.1:8081";
+const bilikeAdminBackend = process.env.BILIKE_ADMIN_BACKEND || "http://127.0.0.1:8080";
 
 const lanAllowedDevOrigins = getLanAllowedDevOrigins();
 const allowedDevOrigins = [...new Set(['localhost', '127.0.0.1', ...lanAllowedDevOrigins])];
@@ -12,6 +13,8 @@ const nextConfig: NextConfig = {
   // Performance optimizations
   reactStrictMode: true,
   poweredByHeader: false,
+  // 关闭开发模式悬浮指示器，避免遮挡管理端左下角操作入口
+  devIndicators: false,
 
   // Compiler optimizations
   compiler: {
@@ -25,6 +28,7 @@ const nextConfig: NextConfig = {
   },
   async rewrites() {
     return [
+      { source: "/api/admin/:path*", destination: `${bilikeAdminBackend}/api/admin/:path*` },
       { source: "/api/:path*", destination: `${bilikeBackend}/api/:path*` },
     ];
   },

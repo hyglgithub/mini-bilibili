@@ -3,6 +3,7 @@
 import { Icons } from '@/components/ui/Icon';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
+import { Button } from '@/components/ui/shadcn/button';
 
 export interface Tag {
     id: string;
@@ -50,7 +51,7 @@ export function SortableTag({
             className="relative flex-shrink-0"
         >
             <div className={`${showTagManager && !isDragging ? 'animate-jiggle' : ''}`}>
-                <button
+                <Button variant="ghost"
                     type="button"
                     onClick={() => onTagSelect(tag.id)}
                     className={`
@@ -62,9 +63,9 @@ export function SortableTag({
           `}
                 >
                     {tag.label}
-                </button>
+                </Button>
                 {showTagManager && (
-                    <button
+                    <Button variant="ghost"
                         type="button"
                         onClick={(e) => {
                             e.stopPropagation();
@@ -73,7 +74,7 @@ export function SortableTag({
                         className="absolute -top-2 -right-2 w-6 h-6 bg-red-500 text-white flex items-center justify-center hover:bg-red-600 transition-colors rounded-[var(--radius-full)] cursor-pointer z-20 shadow-sm"
                     >
                         <Icons.X size={14} />
-                    </button>
+                    </Button>
                 )}
             </div>
         </div>

@@ -4,7 +4,7 @@ import { memo } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Card } from '@/components/ui/Card';
-import { Badge } from '@/components/ui/Badge';
+import { Badge } from '@/components/ui/shadcn/badge';
 import { Icons } from '@/components/ui/Icon';
 import { LatencyBadge } from '@/components/ui/LatencyBadge';
 import { FavoriteButton } from '@/components/favorites/FavoriteButton';
@@ -109,7 +109,7 @@ export const VideoCard = memo<VideoCardProps>(({
                         <div className="absolute top-2 left-2 right-2 z-10 flex items-center justify-between gap-1">
                             <div className="flex items-center gap-1 min-w-0">
                                 {video.sourceName && (
-                                    <Badge variant="primary" className="bg-[var(--accent-color)] flex-shrink-0 max-w-[100%] truncate">
+                                    <Badge variant="default" className="bg-[var(--accent-color)] flex-shrink-0 max-w-[100%] truncate">
                                         {video.sourceName}
                                     </Badge>
                                 )}
@@ -149,7 +149,7 @@ export const VideoCard = memo<VideoCardProps>(({
                                     </div>
                                 )}
                                 {video.type_name && (
-                                    <Badge variant="secondary" className="text-xs mb-2">
+                                    <Badge variant="outline" className="text-xs mb-2">
                                         {video.type_name}
                                     </Badge>
                                 )}

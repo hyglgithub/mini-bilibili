@@ -84,3 +84,14 @@ INSERT INTO video_collection (id, user_id, name, is_public, created_time, update
 VALUES (1, 1, '默认收藏夹', false, NOW(), NOW())
 ON CONFLICT (id) DO NOTHING;
 SELECT setval(pg_get_serial_sequence('video_collection','id'), 1, true);
+
+-- 显式主键种子导入后同步 identity 序列，避免后续新增记录主键冲突
+SELECT setval(pg_get_serial_sequence('auth_user','id'), COALESCE((SELECT MAX(id) FROM auth_user), 1), true);
+SELECT setval(pg_get_serial_sequence('auth_role','id'), COALESCE((SELECT MAX(id) FROM auth_role), 1), true);
+SELECT setval(pg_get_serial_sequence('auth_menu','id'), COALESCE((SELECT MAX(id) FROM auth_menu), 1), true);
+SELECT setval(pg_get_serial_sequence('video','id'), COALESCE((SELECT MAX(id) FROM video), 1), true);
+SELECT setval(pg_get_serial_sequence('video_section','id'), COALESCE((SELECT MAX(id) FROM video_section), 1), true);
+SELECT setval(pg_get_serial_sequence('video_type','id'), COALESCE((SELECT MAX(id) FROM video_type), 1), true);
+SELECT setval(pg_get_serial_sequence('video_status','id'), COALESCE((SELECT MAX(id) FROM video_status), 1), true);
+SELECT setval(pg_get_serial_sequence('video_tag','id'), COALESCE((SELECT MAX(id) FROM video_tag), 1), true);
+SELECT setval(pg_get_serial_sequence('video_tag_map','id'), COALESCE((SELECT MAX(id) FROM video_tag_map), 1), true);

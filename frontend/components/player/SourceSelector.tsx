@@ -8,10 +8,10 @@
 import { useState, useCallback, useEffect, useMemo } from 'react';
 import Image from 'next/image';
 import { Card } from '@/components/ui/Card';
-import { Badge } from '@/components/ui/Badge';
+import { Badge } from '@/components/ui/shadcn/badge';
 import { Icons } from '@/components/ui/Icon';
 import { LatencyBadge } from '@/components/ui/LatencyBadge';
-import { Button } from '@/components/ui/Button';
+import { Button } from '@/components/ui/shadcn/button';
 
 export interface SourceInfo {
     id: string | number;
@@ -105,10 +105,10 @@ export function SourceSelector({
                 <h3 className="text-lg sm:text-xl font-bold text-[var(--text-color)] flex items-center gap-2">
                     <Icons.Layers size={20} className="sm:w-6 sm:h-6" />
                     <span></span>
-                    <Badge variant="primary">{sources.length}</Badge>
+                    <Badge variant="default">{sources.length}</Badge>
                 </h3>
                 <Button
-                    variant="secondary"
+                    variant="outline"
                     onClick={refreshLatencies}
                     disabled={isLoading}
                     className="flex items-center gap-1.5 text-sm px-3 py-1.5"
@@ -124,7 +124,7 @@ export function SourceSelector({
                     const latency = latencies[source.source] ?? source.latency;
 
                     return (
-                        <button
+                        <Button variant="ghost"
                             key={`${source.source}-${index}`}
                             onClick={() => !isCurrent && onSourceChange(source)}
                             className={`
@@ -175,7 +175,7 @@ export function SourceSelector({
                             {/* Rank badge for top 3 */}
                             {!isCurrent && index < 3 && (
                                 <Badge
-                                    variant="secondary"
+                                    variant="outline"
                                     className={`flex-shrink-0 ${index === 0 ? 'bg-yellow-500/20 text-yellow-600 border-yellow-500' :
                                         index === 1 ? 'bg-gray-400/20 text-gray-600 border-gray-400' :
                                             'bg-orange-400/20 text-orange-600 border-orange-400'
@@ -184,7 +184,7 @@ export function SourceSelector({
                                     #{index + 1}
                                 </Badge>
                             )}
-                        </button>
+                        </Button>
                     );
                 })}
             </div>

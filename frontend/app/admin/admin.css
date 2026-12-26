@@ -1,0 +1,313 @@
+/* BiLike 管理端布局与 Soft Surface 皮肤。
+ * 语义 Token 来自 app/styles/tokens.css；组件基座来自 components/ui/shadcn。
+ * 视觉原则：以表面色阶、柔和阴影与实心色块建立层级，不使用描边线条。
+ * 注：Tailwind v4 Preflight 用 :not(#\#) 高特异性重置 padding/margin/border-width，
+ * 因此自定义间距与边框声明显式加 !important。 */
+
+.admin-shell {
+  display: flex;
+  min-height: 100vh;
+  background: var(--surface-0);
+  color: var(--foreground);
+  font-size: 14px;
+}
+
+/* ---------- 侧栏：独立表面色块 + 柔和投影 ---------- */
+.admin-sidebar {
+  width: 248px !important;
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  padding: 18px 14px 16px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: var(--surface-1);
+  box-shadow: var(--elev-1);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 2;
+}
+
+.admin-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 4px 8px 18px !important;
+  margin-bottom: 10px !important;
+  border: 0 !important;
+}
+
+.admin-brand-logo {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 12px !important;
+  background: linear-gradient(135deg, var(--primary), color-mix(in srgb, var(--primary) 62%, #7c5cff));
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--elev-brand);
+}
+
+.admin-brand-title {
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.admin-brand-sub {
+  font-size: 11px;
+  color: var(--muted-foreground);
+  margin-top: 2px !important;
+}
+
+.admin-menu-group {
+  padding: 14px 10px 6px !important;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--muted-foreground);
+}
+
+.admin-menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.admin-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100% !important;
+  padding: 9px 12px !important;
+  border: 0 !important;
+  border-radius: 11px !important;
+  background: transparent;
+  color: var(--muted-foreground);
+  font-size: 13.5px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.admin-menu-item:hover {
+  background: var(--surface-2);
+  color: var(--foreground);
+}
+
+.admin-menu-item.active {
+  background: linear-gradient(135deg, var(--primary), color-mix(in srgb, var(--primary) 72%, #7c5cff));
+  color: #fff;
+  font-weight: 600;
+  box-shadow: var(--elev-brand);
+}
+
+.admin-sidebar-footer {
+  margin-top: auto !important;
+  padding-top: 12px !important;
+  border: 0 !important;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* ---------- 主体 ---------- */
+.admin-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-topbar {
+  height: 62px;
+  flex-shrink: 0;
+  padding: 0 28px !important;
+  border: 0 !important;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.admin-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--muted-foreground);
+}
+
+.admin-breadcrumb strong {
+  color: var(--foreground);
+  font-weight: 600;
+}
+
+.admin-user-avatar {
+  width: 26px;
+  height: 26px;
+  border-radius: 50% !important;
+  background: linear-gradient(135deg, var(--primary), color-mix(in srgb, var(--primary) 62%, #7c5cff));
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.admin-content {
+  padding: 18px 28px 48px !important;
+  max-width: 1480px;
+  width: 100%;
+  flex: 1;
+}
+
+.admin-page-title {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin: 0 !important;
+}
+
+.admin-page-desc {
+  font-size: 13px;
+  color: var(--muted-foreground);
+  margin: 4px 0 0 !important;
+}
+
+/* ---------- 卡片内工具栏：与卡片同表面色，无分隔线 ---------- */
+.admin-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 16px !important;
+  border: 0 !important;
+  background: var(--surface-1);
+}
+
+.admin-toolbar-spacer {
+  flex: 1;
+}
+
+.admin-thumb {
+  width: 60px;
+  height: 36px;
+  object-fit: cover;
+  border-radius: 8px !important;
+  border: 0 !important;
+  background: var(--surface-2);
+  display: block;
+}
+
+.admin-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.admin-note {
+  padding: 10px 14px !important;
+  border: 0 !important;
+  border-radius: 12px !important;
+  font-size: 13px;
+  margin-bottom: 14px !important;
+}
+
+.admin-note.error {
+  background: var(--destructive-soft);
+  color: var(--destructive);
+}
+
+.admin-note.success {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.admin-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.admin-stat-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.admin-checkbox-list {
+  max-height: 360px;
+  overflow-y: auto;
+  border: 0 !important;
+  border-radius: 12px !important;
+  background: var(--surface-2);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 4px !important;
+}
+
+.admin-checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px !important;
+  border: 0 !important;
+  border-radius: 9px !important;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+
+.admin-checkbox-row:hover {
+  background: var(--surface-3);
+}
+
+@media (max-width: 720px) {
+  .admin-shell {
+    flex-direction: column;
+  }
+  .admin-sidebar {
+    width: 100% !important;
+    height: auto;
+    position: static;
+    border-radius: 0 !important;
+    box-shadow: var(--elev-1);
+  }
+  .admin-menu-list {
+    flex-direction: row;
+    overflow-x: auto;
+    gap: 4px;
+  }
+  .admin-menu-group {
+    display: none;
+  }
+  .admin-menu-item {
+    width: auto !important;
+    white-space: nowrap;
+  }
+  .admin-sidebar-footer {
+    flex-direction: row;
+  }
+  .admin-content {
+    padding: 18px 14px 40px !important;
+  }
+  .admin-topbar {
+    padding: 0 14px !important;
+  }
+  .admin-form-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -5,6 +5,7 @@ import { useEffect, useEffectEvent, useState } from 'react';
 import { ExternalLink, RefreshCw } from 'lucide-react';
 import { SettingsSection } from './SettingsSection';
 import type { AppReleaseEntry, AppUpdateResponse } from '@/lib/types/app-update';
+import { Button } from '@/components/ui/shadcn/button';
 
 const DEFAULT_SOURCE = {
   repository: 'KuekHaoYang/KVideo',
@@ -171,7 +172,7 @@ export function AppVersionSettings() {
       title="版本与更新"
       description="查看当前版本、最近更新内容，并手动检查 GitHub 上是否已有新版本。"
       headerAction={
-        <button
+        <Button variant="ghost"
           type="button"
           onClick={handleRefresh}
           disabled={isRefreshing}
@@ -179,7 +180,7 @@ export function AppVersionSettings() {
         >
           <RefreshCw size={14} className={isRefreshing ? 'animate-spin' : ''} />
           检查更新
-        </button>
+        </Button>
       }
     >
       <div className="space-y-4">

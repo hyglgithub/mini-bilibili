@@ -117,6 +117,18 @@ export function getUserId(): number {
   }
 }
 
+export class ApiError extends Error {
+  readonly status: number;
+  readonly code: number;
+
+  constructor(message: string, status: number, code: number) {
+    super(message);
+    this.name = 'ApiError';
+    this.status = status;
+    this.code = code;
+  }
+}
+
 export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
   const headers = new Headers(init.headers || {});
   const token = getToken();
@@ -130,11 +142,11 @@ export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
   try {
     payload = JSON.parse(text) as Result<T>;
   } catch {
-    throw new Error(`服务响应异常 (${response.status}): ${text.slice(0, 120)}`);
+    throw new ApiError(`服务响应异常 (${response.status}): ${text.slice(0, 120)}`, response.status, response.status);
   }
   if (payload && typeof payload === 'object' && 'code' in payload) {
     const result = payload as Result<T>;
-    if (result.code !== 200) throw new Error(result.msg || `请求失败 (${result.code})`);
+    if (result.code !== 200) throw new ApiError(result.msg || `请求失败 (${result.code})`, response.status, result.code);
     return result.data;
   }
   return payload as T;

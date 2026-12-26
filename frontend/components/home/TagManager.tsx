@@ -3,6 +3,7 @@ import { DragEndEvent } from '@dnd-kit/core';
 import { TagInput } from './TagInput';
 import { TagList } from './TagList';
 import { Tag } from './SortableTag';
+import { Button } from '@/components/ui/shadcn/button';
 
 interface RecommendTagConfig {
   label: string;
@@ -49,21 +50,21 @@ export function TagManager({
     <>
       {/* Management Controls */}
       <div className="mb-6 flex items-center justify-between">
-        <button
+        <Button variant="ghost"
           onClick={onToggleManager}
           className="text-sm text-[var(--text-color-secondary)] hover:text-[var(--accent-color)] transition-colors flex items-center gap-2 cursor-pointer"
         >
           <Icons.Tag size={16} />
           {showTagManager ? '完成' : '管理标签'}
-        </button>
+        </Button>
         {showTagManager && (
-          <button
+          <Button variant="ghost"
             onClick={onRestoreDefaults}
             className="text-sm text-[var(--text-color-secondary)] hover:text-[var(--accent-color)] transition-colors flex items-center gap-2 cursor-pointer"
           >
             <Icons.RefreshCw size={16} />
             恢复默认
-          </button>
+          </Button>
         )}
       </div>
 

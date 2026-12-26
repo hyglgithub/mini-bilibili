@@ -1,5 +1,6 @@
 import React from 'react';
 import { Icons } from '@/components/ui/Icon';
+import { Button } from '@/components/ui/shadcn/button';
 
 
 
@@ -33,47 +34,47 @@ export function DesktopRightControls({
             {/* Picture-in-Picture */}
             {
                 isPiPSupported && (
-                    <button
+                    <Button variant="ghost"
                         onClick={onTogglePictureInPicture}
                         className="btn-icon shrink-0"
                         aria-label="画中画"
                         title="画中画"
                     >
                         <Icons.PictureInPicture size={20} />
-                    </button>
+                    </Button>
                 )
             }
 
             {/* AirPlay */}
             {
                 isAirPlaySupported && (
-                    <button
+                    <Button variant="ghost"
                         onClick={onShowAirPlayMenu}
                         className="btn-icon shrink-0"
                         aria-label="隔空播放"
                         title="隔空播放"
                     >
                         <Icons.Airplay size={20} />
-                    </button>
+                    </Button>
                 )
             }
 
             {/* Google Cast */}
             {
                 isCastAvailable && (
-                    <button
+                    <Button variant="ghost"
                         onClick={onShowCastMenu}
                         className="btn-icon shrink-0"
                         aria-label="投屏"
                         title="投屏"
                     >
                         <Icons.Cast size={20} />
-                    </button>
+                    </Button>
                 )
             }
 
             {/* Web Fullscreen */}
-            <button
+            <Button variant="ghost"
                 onClick={onToggleWebFullscreen}
                 className="btn-icon shrink-0"
                 aria-label={isWebFullscreen ? '退出网页全屏' : '网页全屏'}
@@ -82,17 +83,17 @@ export function DesktopRightControls({
                 {isWebFullscreen
                     ? <Icons.WebFullscreenExit size={20} className="text-[var(--accent-color)]" />
                     : <Icons.WebFullscreen size={20} />}
-            </button>
+            </Button>
 
             {/* Native Fullscreen */}
-            <button
+            <Button variant="ghost"
                 onClick={onToggleNativeFullscreen}
                 className="btn-icon shrink-0"
                 aria-label={isNativeFullscreen ? '退出系统全屏' : '系统全屏'}
                 title={isNativeFullscreen ? '退出系统全屏 (F)' : '系统全屏 (F)'}
             >
                 {isNativeFullscreen ? <Icons.Minimize size={20} /> : <Icons.Maximize size={20} />}
-            </button>
+            </Button>
         </div >
     );
 }

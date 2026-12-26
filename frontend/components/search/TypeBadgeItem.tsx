@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/shadcn/button';
 /**
  * TypeBadgeItem - Individual badge component
  * Displays a single type badge with count, supports selection state
@@ -28,7 +29,7 @@ export function TypeBadgeItem({
   };
 
   return (
-    <button
+    <Button variant="ghost"
       type="button"
       ref={innerRef}
       onClick={handleClick}
@@ -68,6 +69,6 @@ export function TypeBadgeItem({
       `}>
         {count}
       </span>
-    </button>
+    </Button>
   );
 }

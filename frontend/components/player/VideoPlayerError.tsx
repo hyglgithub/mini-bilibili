@@ -1,6 +1,6 @@
 'use client';
 
-import { Button } from '@/components/ui/Button';
+import { Button } from '@/components/ui/shadcn/button';
 import { Icons } from '@/components/ui/Icon';
 
 interface VideoPlayerErrorProps {
@@ -49,21 +49,21 @@ export function VideoPlayerError({
 
                 {/* Action Buttons */}
                 <div className="flex gap-3 justify-center flex-wrap">
-                    <button
+                    <Button variant="ghost"
                         onClick={onBack}
                         className="btn-glass px-4 py-2 flex items-center gap-2"
                     >
                         <Icons.ChevronLeft size={18} />
                         <span>返回</span>
-                    </button>
+                    </Button>
                     {retryCount < maxRetries && (
-                        <button
+                        <Button variant="ghost"
                             onClick={onRetry}
                             className="btn-glass px-4 py-2 flex items-center gap-2 !bg-[var(--accent-color)]/80 hover:!bg-[var(--accent-color)]"
                         >
                             <Icons.RefreshCw size={18} />
                             <span>重试 ({retryCount}/{maxRetries})</span>
-                        </button>
+                        </Button>
                     )}
                 </div>
             </div>

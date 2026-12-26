@@ -1,6 +1,7 @@
 import React from 'react';
 import { Icons } from '@/components/ui/Icon';
 import { DesktopVolumeControl } from './DesktopVolumeControl';
+import { Button } from '@/components/ui/shadcn/button';
 
 interface DesktopLeftControlsProps {
     isPlaying: boolean;
@@ -34,13 +35,13 @@ export function DesktopLeftControls({
     return (
         <div className="player-controls-left flex min-w-0 flex-1 items-center gap-3">
             {/* Play/Pause */}
-            <button
+            <Button variant="ghost"
                 onClick={onTogglePlay}
                 className="btn-icon shrink-0"
                 aria-label={isPlaying ? 'Pause' : 'Play'}
             >
                 {isPlaying ? <Icons.Pause size={20} /> : <Icons.Play size={20} />}
-            </button>
+            </Button>
 
             {/* Volume */}
             <div className="player-volume-control shrink-0">

@@ -6,6 +6,8 @@ import { Icons } from '@/components/ui/Icon';
 import { userSourcesStore, type DanmakuApiEntry } from '@/lib/store/user-sources-store';
 import { settingsStore } from '@/lib/store/settings-store';
 import { hasPermission } from '@/lib/store/auth-store';
+import { Button } from '@/components/ui/shadcn/button';
+import { Input } from '@/components/ui/shadcn/input';
 
 export function UserDanmakuSettings() {
   const [apis, setApis] = useState<DanmakuApiEntry[]>([]);
@@ -57,27 +59,27 @@ export function UserDanmakuSettings() {
         {/* Add form */}
         <form onSubmit={handleAdd} className="space-y-3">
           <div className="flex gap-2 flex-wrap">
-            <input
+            <Input
               type="text"
               placeholder="API 名称"
               value={name}
               onChange={(e) => { setName(e.target.value); setError(''); }}
               className="flex-1 px-3 py-2 bg-[var(--glass-bg)] border border-[var(--glass-border)] rounded-[var(--radius-2xl)] text-sm text-[var(--text-color)] placeholder:text-[var(--text-color-secondary)]/50 focus:outline-none focus:border-[var(--accent-color)]"
             />
-            <input
+            <Input
               type="text"
               placeholder="API URL (https://...)"
               value={url}
               onChange={(e) => { setUrl(e.target.value); setError(''); }}
               className="flex-[2] px-3 py-2 bg-[var(--glass-bg)] border border-[var(--glass-border)] rounded-[var(--radius-2xl)] text-sm text-[var(--text-color)] placeholder:text-[var(--text-color-secondary)]/50 focus:outline-none focus:border-[var(--accent-color)]"
             />
-            <button
+            <Button variant="ghost"
               type="submit"
               className="px-4 py-2 bg-[var(--accent-color)] text-white rounded-[var(--radius-2xl)] text-sm font-medium hover:brightness-110 transition-all cursor-pointer flex items-center gap-1"
             >
               <Icons.Plus size={14} />
               添加
-            </button>
+            </Button>
           </div>
           {error && (
             <p className="text-xs text-red-500">{error}</p>
@@ -87,7 +89,7 @@ export function UserDanmakuSettings() {
         {/* API list with radio select */}
         <div className="space-y-2">
           {/* System default option */}
-          <button
+          <Button variant="ghost"
             onClick={() => userSourcesStore.setActiveDanmakuApi(null)}
             className={`w-full flex items-center gap-3 px-4 py-2.5 bg-[var(--glass-bg)] border rounded-[var(--radius-2xl)] text-left transition-all cursor-pointer ${activeId === null ? 'border-[var(--accent-color)] bg-[color-mix(in_srgb,var(--accent-color)_5%,transparent)]' : 'border-[var(--glass-border)]'
               }`}
@@ -107,12 +109,12 @@ export function UserDanmakuSettings() {
                 <p className="text-[10px] text-[var(--text-color-secondary)]">未配置系统弹幕 API</p>
               )}
             </div>
-          </button>
+          </Button>
 
           {apis.map(api => (
             <div key={api.id} className={`flex items-center gap-3 px-4 py-2.5 bg-[var(--glass-bg)] border rounded-[var(--radius-2xl)] ${activeId === api.id ? 'border-[var(--accent-color)] bg-[color-mix(in_srgb,var(--accent-color)_5%,transparent)]' : 'border-[var(--glass-border)]'
               }`}>
-              <button
+              <Button variant="ghost"
                 onClick={() => userSourcesStore.setActiveDanmakuApi(api.id)}
                 className="flex items-center gap-3 flex-1 min-w-0 text-left cursor-pointer"
               >
@@ -124,13 +126,13 @@ export function UserDanmakuSettings() {
                   <p className="text-sm font-medium text-[var(--text-color)] truncate">{api.name}</p>
                   <p className="text-[10px] text-[var(--text-color-secondary)] truncate">{api.url}</p>
                 </div>
-              </button>
-              <button
+              </Button>
+              <Button variant="ghost"
                 onClick={() => userSourcesStore.removeDanmakuApi(api.id)}
                 className="p-1 text-[var(--text-color-secondary)] hover:text-red-500 transition-colors cursor-pointer flex-shrink-0"
               >
                 <Icons.Trash size={14} />
-              </button>
+              </Button>
             </div>
           ))}
         </div>

@@ -1,6 +1,6 @@
 'use client';
 
-import { Badge } from '@/components/ui/Badge';
+import { Badge } from '@/components/ui/shadcn/badge';
 import { Icons } from '@/components/ui/Icon';
 import type { SourceBadge } from '@/lib/types';
 
@@ -23,7 +23,7 @@ export function ResultsHeader({
         </h3>
         <div className="flex items-center gap-3">
           {loading && (
-            <Badge variant="secondary" className="text-sm">
+            <Badge variant="outline" className="text-sm">
               <span className="flex items-center gap-2">
                 <Icons.Search size={14} />
                 搜索中...
@@ -31,7 +31,7 @@ export function ResultsHeader({
             </Badge>
           )}
           {!loading && (
-            <Badge variant="primary">{resultsCount} 个视频</Badge>
+            <Badge variant="default">{resultsCount} 个视频</Badge>
           )}
         </div>
       </div>

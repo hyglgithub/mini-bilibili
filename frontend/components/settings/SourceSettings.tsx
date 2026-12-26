@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { SourceManager } from '@/components/settings/SourceManager';
 import type { VideoSource } from '@/lib/types';
 import { DEFAULT_SOURCES } from '@/lib/api/default-sources';
+import { Button } from '@/components/ui/shadcn/button';
+import { Input } from '@/components/ui/shadcn/input';
 
 interface SourceSettingsProps {
     sources: VideoSource[];
@@ -62,18 +64,18 @@ export function SourceSettings({
             <div className="flex items-center justify-between mb-4">
                 <h2 className="text-xl font-semibold text-[var(--text-color)]">视频源管理</h2>
                 <div className="flex gap-2 flex-wrap">
-                    <button
+                    <Button variant="ghost"
                         onClick={onRestoreDefaults}
                         className="px-4 py-2 rounded-[var(--radius-2xl)] bg-[var(--glass-bg)] border border-[var(--glass-border)] text-[var(--text-color)] text-sm font-medium hover:bg-[color-mix(in_srgb,var(--accent-color)_10%,transparent)] transition-all duration-200 cursor-pointer"
                     >
                         恢复默认
-                    </button>
-                    <button
+                    </Button>
+                    <Button variant="ghost"
                         onClick={onAddSource}
                         className="px-4 py-2 rounded-[var(--radius-2xl)] bg-[var(--accent-color)] text-white text-sm font-semibold hover:brightness-110 hover:-translate-y-0.5 shadow-[var(--shadow-sm)] transition-all duration-200 cursor-pointer"
                     >
                         + 添加源
-                    </button>
+                    </Button>
                 </div>
             </div>
             <p className="text-sm text-[var(--text-color-secondary)] mb-6">
@@ -82,7 +84,7 @@ export function SourceSettings({
 
             {/* Search Bar */}
             <div className="relative mb-4">
-                <input
+                <Input
                     type="text"
                     placeholder="搜索源..."
                     value={searchQuery}
@@ -108,12 +110,12 @@ export function SourceSettings({
                 defaultIds={DEFAULT_SOURCES.map(s => s.id)}
             />
             {!searchQuery && sources.length > 10 && (
-                <button
+                <Button variant="ghost"
                     onClick={() => setShowAllSources(!showAllSources)}
                     className="w-full mt-4 px-4 py-3 rounded-[var(--radius-2xl)] bg-[var(--glass-bg)] border border-[var(--glass-border)] text-[var(--text-color)] text-sm font-medium hover:bg-[color-mix(in_srgb,var(--accent-color)_10%,transparent)] transition-all duration-200 cursor-pointer"
                 >
                     {showAllSources ? '收起' : `显示全部 (${sources.length})`}
-                </button>
+                </Button>
             )}
         </div>
     );

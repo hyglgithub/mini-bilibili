@@ -5,6 +5,8 @@ import { SettingsSection } from './SettingsSection';
 import { Icons } from '@/components/ui/Icon';
 import { userSourcesStore } from '@/lib/store/user-sources-store';
 import type { VideoSource } from '@/lib/types';
+import { Button } from '@/components/ui/shadcn/button';
+import { Input } from '@/components/ui/shadcn/input';
 
 export function UserSourceSettings() {
   const [sources, setSources] = useState<VideoSource[]>([]);
@@ -54,27 +56,27 @@ export function UserSourceSettings() {
         {/* Add form */}
         <form onSubmit={handleAdd} className="space-y-3">
           <div className="flex gap-2 flex-wrap">
-            <input
+            <Input
               type="text"
               placeholder="源名称"
               value={name}
               onChange={(e) => { setName(e.target.value); setError(''); }}
               className="flex-1 px-3 py-2 bg-[var(--glass-bg)] border border-[var(--glass-border)] rounded-[var(--radius-2xl)] text-sm text-[var(--text-color)] placeholder:text-[var(--text-color-secondary)]/50 focus:outline-none focus:border-[var(--accent-color)]"
             />
-            <input
+            <Input
               type="text"
               placeholder="接口地址 (https://...)"
               value={baseUrl}
               onChange={(e) => { setBaseUrl(e.target.value); setError(''); }}
               className="flex-[2] px-3 py-2 bg-[var(--glass-bg)] border border-[var(--glass-border)] rounded-[var(--radius-2xl)] text-sm text-[var(--text-color)] placeholder:text-[var(--text-color-secondary)]/50 focus:outline-none focus:border-[var(--accent-color)]"
             />
-            <button
+            <Button variant="ghost"
               type="submit"
               className="px-4 py-2 bg-[var(--accent-color)] text-white rounded-[var(--radius-2xl)] text-sm font-medium hover:brightness-110 transition-all cursor-pointer flex items-center gap-1"
             >
               <Icons.Plus size={14} />
               添加
-            </button>
+            </Button>
           </div>
           {error && (
             <p className="text-xs text-red-500">{error}</p>
@@ -90,25 +92,25 @@ export function UserSourceSettings() {
                 className="flex items-center justify-between px-4 py-2.5 bg-[var(--glass-bg)] border border-[var(--glass-border)] rounded-[var(--radius-2xl)]"
               >
                 <div className="flex items-center gap-3 min-w-0">
-                  <button
+                  <Button variant="ghost"
                     onClick={() => userSourcesStore.toggleSource(source.id)}
                     className={`w-8 h-5 rounded-full transition-colors cursor-pointer relative flex-shrink-0 ${source.enabled !== false ? 'bg-[var(--accent-color)]' : 'bg-[var(--glass-border)]'
                       }`}
                   >
                     <span className={`absolute top-0.5 w-4 h-4 bg-white rounded-full transition-transform shadow-sm ${source.enabled !== false ? 'left-3.5' : 'left-0.5'
                       }`} />
-                  </button>
+                  </Button>
                   <div className="min-w-0">
                     <p className="text-sm font-medium text-[var(--text-color)] truncate">{source.name}</p>
                     <p className="text-[10px] text-[var(--text-color-secondary)] truncate">{source.baseUrl}</p>
                   </div>
                 </div>
-                <button
+                <Button variant="ghost"
                   onClick={() => userSourcesStore.removeSource(source.id)}
                   className="p-1 text-[var(--text-color-secondary)] hover:text-red-500 transition-colors cursor-pointer flex-shrink-0"
                 >
                   <Icons.Trash size={14} />
-                </button>
+                </Button>
               </div>
             ))}
           </div>

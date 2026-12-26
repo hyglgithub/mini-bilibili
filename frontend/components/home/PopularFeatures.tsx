@@ -12,6 +12,7 @@ import { MovieGrid } from './MovieGrid';
 import { useTagManager } from './hooks/useTagManager';
 import { usePopularMovies } from './hooks/usePopularMovies';
 import { usePersonalizedRecommendations } from './hooks/usePersonalizedRecommendations';
+import { Button } from '@/components/ui/shadcn/button';
 
 interface DoubanMovie {
   id: string;
@@ -104,20 +105,20 @@ export function PopularFeatures({ onSearch }: PopularFeaturesProps) {
               }}
             />
 
-            <button
+            <Button variant="ghost"
               onClick={() => setContentType('movie')}
               className={`relative z-10 py-2.5 text-sm font-bold transition-colors duration-300 cursor-pointer flex justify-center items-center ${contentType === 'movie' ? 'text-white' : 'text-[var(--text-color-secondary)] hover:text-[var(--text-color)]'
                 }`}
             >
               电影
-            </button>
-            <button
+            </Button>
+            <Button variant="ghost"
               onClick={() => setContentType('tv')}
               className={`relative z-10 py-2.5 text-sm font-bold transition-colors duration-300 cursor-pointer flex justify-center items-center ${contentType === 'tv' ? 'text-white' : 'text-[var(--text-color-secondary)] hover:text-[var(--text-color)]'
                 }`}
             >
               电视剧
-            </button>
+            </Button>
           </div>
         </div>
       )}

@@ -1,7 +1,7 @@
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Button } from '@/components/ui/Button';
+import { Button } from '@/components/ui/shadcn/button';
 import { ThemeSwitcher } from '@/components/ThemeSwitcher';
 import { useSiteIcon } from '@/components/SiteIconProvider';
 import { Icons } from '@/components/ui/Icon';
@@ -16,7 +16,7 @@ export function PlayerNavbar({ isPremium }: { isPremium?: boolean }) {
             <div className="max-w-7xl mx-auto bg-[var(--glass-bg)] border border-[var(--glass-border)] rounded-[var(--radius-2xl)] shadow-[var(--shadow-sm)] px-4 sm:px-6 py-4">
                 <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2 sm:gap-4 min-w-0">
-                        <button
+                        <Button variant="ghost"
                             onClick={() => router.push(isPremium ? '/premium' : '/')}
                             className="flex items-center justify-center hover:opacity-80 transition-opacity flex-shrink-0 cursor-pointer"
                             title={isPremium ? "返回高级主页" : "返回首页"}
@@ -29,9 +29,9 @@ export function PlayerNavbar({ isPremium }: { isPremium?: boolean }) {
                                 unoptimized
                                 className="object-contain"
                             />
-                        </button>
+                        </Button>
                         <Button
-                            variant="secondary"
+                            variant="outline"
                             onClick={() => router.back()}
                             className="flex items-center gap-2"
                         >

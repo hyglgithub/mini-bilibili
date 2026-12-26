@@ -1,5 +1,6 @@
 import { type SortOption } from '@/lib/store/settings-store';
 import { sortOptions } from '@/lib/store/settings-helpers';
+import { Button } from '@/components/ui/shadcn/button';
 
 interface SortSettingsProps {
     sortBy: SortOption;
@@ -15,7 +16,7 @@ export function SortSettings({ sortBy, onSortChange }: SortSettingsProps) {
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {(Object.keys(sortOptions) as SortOption[]).map((option) => (
-                    <button
+                    <Button variant="ghost"
                         key={option}
                         onClick={() => onSortChange(option)}
                         className={`px-4 py-3 rounded-[var(--radius-2xl)] border text-left font-medium transition-all duration-200 cursor-pointer ${sortBy === option
@@ -24,7 +25,7 @@ export function SortSettings({ sortBy, onSortChange }: SortSettingsProps) {
                             }`}
                     >
                         {sortOptions[option]}
-                    </button>
+                    </Button>
                 ))}
             </div>
         </div>

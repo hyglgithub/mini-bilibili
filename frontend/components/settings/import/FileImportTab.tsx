@@ -1,6 +1,8 @@
 'use client';
 
 import { useRef, useState } from 'react';
+import { Button } from '@/components/ui/shadcn/button';
+import { Input } from '@/components/ui/shadcn/input';
 
 interface FileImportTabProps {
     onImport: (content: string) => Promise<boolean> | boolean;
@@ -52,7 +54,7 @@ export function FileImportTab({ onImport }: FileImportTabProps) {
                     选择之前导出的设置文件（JSON 配置文件）。支持新旧版本格式。
                 </p>
 
-                <input
+                <Input
                     ref={fileInputRef}
                     type="file"
                     accept=".json,application/json"
@@ -60,7 +62,7 @@ export function FileImportTab({ onImport }: FileImportTabProps) {
                     className="hidden"
                 />
 
-                <button
+                <Button variant="ghost"
                     onClick={() => fileInputRef.current?.click()}
                     disabled={success}
                     className="w-full px-6 py-8 rounded-[var(--radius-2xl)] bg-[color-mix(in_srgb,var(--glass-bg)_50%,transparent)] border-2 border-dashed border-[var(--glass-border)] text-[var(--text-color)] hover:bg-[color-mix(in_srgb,var(--accent-color)_5%,transparent)] hover:border-[var(--accent-color)] disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 group"
@@ -75,7 +77,7 @@ export function FileImportTab({ onImport }: FileImportTabProps) {
                         </div>
                         <span className="font-medium">点击选择文件</span>
                     </div>
-                </button>
+                </Button>
 
                 {error && (
                     <div className="mt-4 text-sm text-red-500 bg-red-50 dark:bg-red-900/20 rounded-[var(--radius-2xl)] px-4 py-3 border border-red-100 dark:border-red-900/30">

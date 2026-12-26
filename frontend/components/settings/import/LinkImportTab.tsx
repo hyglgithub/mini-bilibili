@@ -2,6 +2,9 @@
 
 import { useState } from 'react';
 import { fetchSourcesFromUrl, type ImportResult } from '@/lib/utils/source-import-utils';
+import { Button } from '@/components/ui/shadcn/button';
+import { Input } from '@/components/ui/shadcn/input';
+import { Label } from '@/components/ui/shadcn/label';
 
 interface LinkImportTabProps {
     onImport: (result: ImportResult) => Promise<boolean> | boolean;
@@ -55,11 +58,11 @@ export function LinkImportTab({ onImport }: LinkImportTabProps) {
     return (
         <div className="space-y-4 animate-in fade-in slide-in-from-bottom-2 duration-300">
             <div className="p-1 max-h-[60vh] overflow-y-auto">
-                <label className="block text-sm font-medium text-[var(--text-color)] mb-2">
+                <Label className="block text-sm font-medium text-[var(--text-color)] mb-2">
                     源配置链接
-                </label>
+                </Label>
                 <div className="flex gap-2 flex-wrap">
-                    <input
+                    <Input
                         type="url"
                         value={url}
                         onChange={(e) => setUrl(e.target.value)}
@@ -68,7 +71,7 @@ export function LinkImportTab({ onImport }: LinkImportTabProps) {
                         disabled={loading || success}
                         className="flex-1 bg-[var(--glass-bg)] border border-[var(--glass-border)] rounded-[var(--radius-2xl)] px-4 py-3 text-[var(--text-color)] placeholder:text-[var(--text-color-secondary)] focus:outline-none focus:border-[var(--accent-color)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--accent-color)_30%,transparent)] transition-all"
                     />
-                    <button
+                    <Button variant="ghost"
                         onClick={handleFetch}
                         disabled={!url.trim() || loading || success}
                         className="px-6 py-2 rounded-[var(--radius-2xl)] bg-[var(--accent-color)] text-white font-medium hover:brightness-110 disabled:opacity-50 disabled:cursor-not-allowed shadow-[var(--shadow-sm)] transition-all min-w-[100px] flex items-center justify-center"
@@ -78,7 +81,7 @@ export function LinkImportTab({ onImport }: LinkImportTabProps) {
                         ) : (
                             '获取'
                         )}
-                    </button>
+                    </Button>
                 </div>
 
                 <p className="text-xs text-[var(--text-color-secondary)] mt-2 ml-1">
@@ -112,12 +115,12 @@ export function LinkImportTab({ onImport }: LinkImportTabProps) {
                             </div>
                         </div>
 
-                        <button
+                        <Button variant="ghost"
                             onClick={handleConfirmImport}
                             className="w-full py-3 rounded-[var(--radius-2xl)] bg-[var(--accent-color)] text-white font-semibold hover:brightness-110 shadow-[var(--shadow-md)] transition-all active:scale-[0.98]"
                         >
                             确认导入 {preview.totalCount} 个源
-                        </button>
+                        </Button>
                     </div>
                 )}
 

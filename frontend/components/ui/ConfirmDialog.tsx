@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { Button } from './Button';
+import { Button } from '@/components/ui/shadcn/button';
 import { Card } from './Card';
 
 interface ConfirmDialogProps {
@@ -111,7 +111,7 @@ export function ConfirmDialog({
           <div className="flex gap-3 justify-end">
             <Button
               ref={cancelButtonRef}
-              variant="secondary"
+              variant="outline"
               onClick={onCancel}
               className="min-w-[100px]"
             >

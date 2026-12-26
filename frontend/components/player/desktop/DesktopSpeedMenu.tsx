@@ -1,5 +1,6 @@
 import React from 'react';
 import { createPortal } from 'react-dom';
+import { Button } from '@/components/ui/shadcn/button';
 
 interface DesktopSpeedMenuProps {
     showSpeedMenu: boolean;
@@ -253,7 +254,7 @@ export function DesktopSpeedMenu({
             onTouchStart={(e) => e.stopPropagation()}
         >
             {speeds.map((speed) => (
-                <button
+                <Button variant="ghost"
                     key={speed}
                     onClick={() => onSpeedChange(speed)}
                     className={`w-full ${isRotated ? 'px-2 py-0.5 text-[10px]' : 'px-3 py-1 sm:px-4 sm:py-1.5 text-xs sm:text-sm'} rounded-[var(--radius-2xl)] font-medium transition-colors ${playbackRate === speed
@@ -262,14 +263,14 @@ export function DesktopSpeedMenu({
                         }`}
                 >
                     {speed}x
-                </button>
+                </Button>
             ))}
         </div>
     );
 
     return (
         <div className="relative">
-            <button
+            <Button variant="ghost"
                 ref={buttonRef}
                 onClick={handleToggle}
                 onMouseEnter={onMouseEnter}
@@ -278,7 +279,7 @@ export function DesktopSpeedMenu({
                 aria-label="播放速度"
             >
                 {playbackRate}x
-            </button>
+            </Button>
 
             {/* Speed Menu (Portal) - Portal to container to inherit rotation but avoid overflow clipping if container has it? 
                 Actually, the container usually has overflow-hidden.

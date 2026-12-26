@@ -15,6 +15,7 @@ import { FavoritesList } from './FavoritesList';
 import { FavoritesFooter } from './FavoritesFooter';
 import { trapFocus } from '@/lib/accessibility/focus-management';
 import { useFloatingButtonPosition } from '@/lib/hooks/useFloatingButtonPosition';
+import { Button } from '@/components/ui/shadcn/button';
 
 export function FavoritesSidebar({ isPremium = false }: { isPremium?: boolean }) {
     const [isOpen, setIsOpen] = useState(false);
@@ -92,7 +93,7 @@ export function FavoritesSidebar({ isPremium = false }: { isPremium?: boolean })
     return (
         <>
             {/* Toggle Button - Left side */}
-            <button
+            <Button variant="ghost"
                 onClick={(event) => {
                     if (consumeSyntheticClick(event)) return;
                     setIsOpen(true);
@@ -104,7 +105,7 @@ export function FavoritesSidebar({ isPremium = false }: { isPremium?: boolean })
                 title="点击打开收藏夹，拖动可调整位置"
             >
                 <Icons.Heart size={24} className="text-[var(--text-color)]" />
-            </button>
+            </Button>
 
             {/* Backdrop */}
             {isOpen && (

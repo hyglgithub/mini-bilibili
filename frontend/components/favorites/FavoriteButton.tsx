@@ -8,6 +8,7 @@
 import { memo, useCallback, useState, useEffect } from 'react';
 import { useFavorites } from '@/lib/store/favorites-store';
 import { Icons } from '@/components/ui/Icon';
+import { Button } from '@/components/ui/shadcn/button';
 
 interface FavoriteButtonProps {
     videoId: string | number;
@@ -71,7 +72,7 @@ export const FavoriteButton = memo<FavoriteButtonProps>(({
     }, [videoId, source, title, poster, sourceName, type, year, remarks, sourceMap, toggleFavorite]);
 
     return (
-        <button
+        <Button variant="ghost"
             onClick={handleClick}
             className={`
         flex items-center justify-center
@@ -107,7 +108,7 @@ export const FavoriteButton = memo<FavoriteButtonProps>(({
                     className="text-[var(--text-color-secondary)] hover:text-red-400 transition-colors"
                 />
             )}
-        </button>
+        </Button>
     );
 });
 

@@ -1,6 +1,6 @@
 'use client';
 
-import { Button } from '@/components/ui/Button';
+import { Button } from '@/components/ui/shadcn/button';
 import { Icons } from '@/components/ui/Icon';
 
 interface NoResultsProps {
@@ -21,7 +21,7 @@ export function NoResults({ onReset }: NoResultsProps) {
       <p className="text-lg text-[var(--text-color-secondary)] mb-6">
         试试其他关键词或检查拼写
       </p>
-      <Button variant="primary" onClick={onReset}>
+      <Button variant="default" onClick={onReset}>
         返回首页
       </Button>
     </div>

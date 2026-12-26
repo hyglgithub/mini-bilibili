@@ -2,6 +2,8 @@
 
 import { useState, useEffect } from 'react';
 import { Lock } from 'lucide-react';
+import { Button } from '@/components/ui/shadcn/button';
+import { Input } from '@/components/ui/shadcn/input';
 
 const PREMIUM_UNLOCK_KEY = 'kvideo-premium-unlocked';
 
@@ -101,7 +103,7 @@ export function PremiumPasswordGate({ children }: { children: React.ReactNode })
 
                     <div className="w-full space-y-4">
                         <div className="space-y-2">
-                            <input
+                            <Input
                                 type="password"
                                 value={password}
                                 onChange={(e) => {
@@ -120,13 +122,13 @@ export function PremiumPasswordGate({ children }: { children: React.ReactNode })
                             )}
                         </div>
 
-                        <button
+                        <Button variant="ghost"
                             type="submit"
                             disabled={isValidating}
                             className="w-full py-3 px-4 bg-amber-500 text-black font-bold rounded-[var(--radius-2xl)] hover:translate-y-[-2px] hover:brightness-110 shadow-[var(--shadow-sm)] hover:shadow-[0_4px_8px_var(--shadow-color)] active:translate-y-0 active:scale-[0.98] transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
                         >
                             {isValidating ? '验证中...' : '解锁'}
-                        </button>
+                        </Button>
                     </div>
                 </form>
             </div>

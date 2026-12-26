@@ -1,7 +1,7 @@
 'use client';
 
 import { Card } from '@/components/ui/Card';
-import { Button } from '@/components/ui/Button';
+import { Button } from '@/components/ui/shadcn/button';
 import { Icons } from '@/components/ui/Icon';
 
 interface PlayerErrorProps {
@@ -19,7 +19,7 @@ export function PlayerError({ error, onBack, onRetry }: PlayerErrorProps) {
         <p className="text-[var(--text-color-secondary)] mb-6">{error}</p>
         <div className="flex gap-3 justify-center">
           <Button 
-            variant="primary"
+            variant="default"
             onClick={onBack}
             className="flex items-center gap-2"
           >
@@ -27,7 +27,7 @@ export function PlayerError({ error, onBack, onRetry }: PlayerErrorProps) {
             <span>返回</span>
           </Button>
           <Button 
-            variant="secondary"
+            variant="outline"
             onClick={onRetry}
             className="flex items-center gap-2"
           >

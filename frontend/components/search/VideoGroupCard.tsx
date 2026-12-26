@@ -9,7 +9,7 @@ import { memo, useMemo } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Card } from '@/components/ui/Card';
-import { Badge } from '@/components/ui/Badge';
+import { Badge } from '@/components/ui/shadcn/badge';
 import { Icons } from '@/components/ui/Icon';
 import { LatencyBadge } from '@/components/ui/LatencyBadge';
 import { FavoriteButton } from '@/components/favorites/FavoriteButton';
@@ -153,7 +153,7 @@ export const VideoGroupCard = memo<VideoGroupCardProps>(({
                         {/* Badge Container */}
                         <div className="absolute top-2 left-2 right-2 z-10 flex items-center justify-between gap-1">
                             {/* Source count badge */}
-                            <Badge variant="primary" className="bg-[var(--accent-color)] flex-shrink-0">
+                            <Badge variant="default" className="bg-[var(--accent-color)] flex-shrink-0">
                                 <Icons.Layers size={12} className="mr-1" />
                                 {videos.length} 源
                             </Badge>
@@ -196,7 +196,7 @@ export const VideoGroupCard = memo<VideoGroupCardProps>(({
                                     </div>
                                 )}
                                 {representative.type_name && (
-                                    <Badge variant="secondary" className="text-xs mb-2">
+                                    <Badge variant="outline" className="text-xs mb-2">
                                         {representative.type_name}
                                     </Badge>
                                 )}

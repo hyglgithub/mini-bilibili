@@ -14,6 +14,7 @@ import { HistoryList } from './HistoryList';
 import { HistoryFooter } from './HistoryFooter';
 import { trapFocus } from '@/lib/accessibility/focus-management';
 import { useFloatingButtonPosition } from '@/lib/hooks/useFloatingButtonPosition';
+import { Button } from '@/components/ui/shadcn/button';
 
 export function WatchHistorySidebar({ isPremium = false }: { isPremium?: boolean }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -90,7 +91,7 @@ export function WatchHistorySidebar({ isPremium = false }: { isPremium?: boolean
   return (
     <>
       {/* Toggle Button */}
-      <button
+      <Button variant="ghost"
         onClick={(event) => {
           if (consumeSyntheticClick(event)) return;
           setIsOpen(true);
@@ -102,7 +103,7 @@ export function WatchHistorySidebar({ isPremium = false }: { isPremium?: boolean
         title="点击打开观看历史，拖动可调整位置"
       >
         <Icons.History size={24} className="text-[var(--text-color)]" />
-      </button>
+      </Button>
 
       {/* Backdrop */}
       {isOpen && (

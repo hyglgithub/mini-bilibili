@@ -3,6 +3,8 @@
 import { useState } from 'react';
 import type { SourceSubscription } from '@/lib/types';
 import { createSubscription } from '@/lib/utils/source-import-utils';
+import { Button } from '@/components/ui/shadcn/button';
+import { Input } from '@/components/ui/shadcn/input';
 
 interface SubscriptionImportTabProps {
     subscriptions: SourceSubscription[];
@@ -71,7 +73,7 @@ export function SubscriptionImportTab({
                 <div className="p-4 bg-[var(--glass-bg)] border border-[var(--glass-border)] rounded-[var(--radius-2xl)] space-y-3">
                     <h4 className="font-semibold text-[var(--text-color)] text-sm">添加新订阅</h4>
                     <div className="grid gap-3">
-                        <input
+                        <Input
                             type="text"
                             value={name}
                             onChange={(e) => setName(e.target.value)}
@@ -80,7 +82,7 @@ export function SubscriptionImportTab({
                             className="w-full bg-[color-mix(in_srgb,var(--bg-color)_50%,transparent)] border border-[var(--glass-border)] rounded-[var(--radius-2xl)] px-4 py-2 text-[var(--text-color)] placeholder:text-[var(--text-color-secondary)] focus:outline-none focus:border-[var(--accent-color)]"
                         />
                         <div className="flex gap-2 flex-wrap">
-                            <input
+                            <Input
                                 type="url"
                                 value={url}
                                 onChange={(e) => setUrl(e.target.value)}
@@ -88,13 +90,13 @@ export function SubscriptionImportTab({
                                 onKeyDown={handleAddKeydown}
                                 className="flex-1 bg-[color-mix(in_srgb,var(--bg-color)_50%,transparent)] border border-[var(--glass-border)] rounded-[var(--radius-2xl)] px-4 py-2 text-[var(--text-color)] placeholder:text-[var(--text-color-secondary)] focus:outline-none focus:border-[var(--accent-color)]"
                             />
-                            <button
+                            <Button variant="ghost"
                                 onClick={handleAdd}
                                 disabled={loading || !url.trim() || !name.trim()}
                                 className="px-4 py-2 rounded-[var(--radius-2xl)] bg-[var(--accent-color)] text-white font-medium hover:brightness-110 disabled:opacity-50 transition-all shadow-sm"
                             >
                                 {loading ? '添加中...' : '添加'}
-                            </button>
+                            </Button>
                         </div>
                     </div>
                     {error && <p className="text-red-500 text-xs">{error}</p>}
@@ -122,7 +124,7 @@ export function SubscriptionImportTab({
                             </div>
 
                             <div className="flex items-center gap-2 shrink-0">
-                                <button
+                                <Button variant="ghost"
                                     onClick={() => handleRefresh(sub)}
                                     disabled={refreshingIds.has(sub.id)}
                                     className="p-2 rounded-[var(--radius-full)] hover:bg-[color-mix(in_srgb,var(--text-color)_10%,transparent)] text-[var(--text-color)] transition-all"
@@ -136,9 +138,9 @@ export function SubscriptionImportTab({
                                         <path d="M1 20v-6h6" />
                                         <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" />
                                     </svg>
-                                </button>
+                                </Button>
 
-                                <button
+                                <Button variant="ghost"
                                     onClick={() => onRemove(sub.id)}
                                     className="p-2 rounded-[var(--radius-full)] hover:bg-red-100 dark:hover:bg-red-900/30 text-[var(--text-color-secondary)] hover:text-red-500 transition-all"
                                     title="删除订阅"
@@ -147,7 +149,7 @@ export function SubscriptionImportTab({
                                         <path d="M3 6h18" />
                                         <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
                                     </svg>
-                                </button>
+                                </Button>
                             </div>
                         </div>
                     ))}

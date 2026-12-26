@@ -3,10 +3,10 @@
 import { useRef, useCallback, useState, useMemo, useEffect } from 'react';
 import Image from 'next/image';
 import { Card } from '@/components/ui/Card';
-import { Badge } from '@/components/ui/Badge';
+import { Badge } from '@/components/ui/shadcn/badge';
 import { Icons } from '@/components/ui/Icon';
 import { LatencyBadge } from '@/components/ui/LatencyBadge';
-import { Button } from '@/components/ui/Button';
+import { Button } from '@/components/ui/shadcn/button';
 import { useKeyboardNavigation } from '@/lib/hooks/useKeyboardNavigation';
 import { settingsStore } from '@/lib/store/settings-store';
 import type { VideoResolutionInfo } from './hooks/useVideoResolution';
@@ -323,9 +323,9 @@ export function EpisodeList({
               <span className="text-base sm:text-lg font-semibold text-[var(--text-color)]">
                 源列表
               </span>
-              <Badge variant="primary">{sources!.length}</Badge>
+              <Badge variant="default">{sources!.length}</Badge>
             </div>
-            <button
+            <Button variant="ghost"
               onClick={() => onSourceSectionCollapseChange?.(!sourceSectionCollapsed)}
               className="ml-auto p-1.5 rounded-[var(--radius-2xl)] bg-[var(--glass-bg)] text-[var(--text-color-secondary)] hover:bg-[var(--glass-hover)] border border-[var(--glass-border)] transition-all duration-200 cursor-pointer"
               aria-label={sourceSectionCollapsed ? '展开源列表' : '折叠源列表'}
@@ -335,12 +335,12 @@ export function EpisodeList({
                 size={16}
                 className={`transition-transform duration-200 ${sourceSectionCollapsed ? '-rotate-90' : 'rotate-0'}`}
               />
-            </button>
+            </Button>
           </div>
 
           <div className="p-3 rounded-[var(--radius-2xl)] bg-[var(--glass-bg)] border border-[var(--glass-border)]">
             <div className="flex items-start gap-3">
-              <button
+              <Button variant="ghost"
                 onClick={() => {
                   if (!sourceSectionCollapsed) {
                     setSourceExpanded((current) => !current);
@@ -364,11 +364,11 @@ export function EpisodeList({
                     className={`flex-shrink-0 text-[var(--text-color-secondary)] transition-transform duration-200 ${isSourceListOpen ? 'rotate-180' : 'rotate-0'}`}
                   />
                 )}
-              </button>
+              </Button>
 
               {!sourceSectionCollapsed && (
                 <Button
-                  variant="secondary"
+                  variant="outline"
                   onClick={(event) => {
                     event.stopPropagation();
                     refreshLatencies();
@@ -425,7 +425,7 @@ export function EpisodeList({
                               const badge = getResBadge(source, isCurrent);
 
                               return (
-                                <button
+                                <Button variant="ghost"
                                   key={`${source.source}-${index}`}
                                   ref={(element) => { sourceItemRefs.current[source.source] = element; }}
                                   onClick={() => {
@@ -484,7 +484,7 @@ export function EpisodeList({
                                   )}
                                   {!isCurrent && globalIndex < 3 && (
                                     <Badge
-                                      variant="secondary"
+                                      variant="outline"
                                       className={`flex-shrink-0 ${globalIndex === 0 ? 'bg-yellow-500/20 text-yellow-600 border-yellow-500' :
                                         globalIndex === 1 ? 'bg-gray-400/20 text-gray-600 border-gray-400' :
                                           'bg-orange-400/20 text-orange-600 border-orange-400'
@@ -493,7 +493,7 @@ export function EpisodeList({
                                       #{globalIndex + 1}
                                     </Badge>
                                   )}
-                                </button>
+                                </Button>
                               );
                             })}
                           </div>
@@ -505,7 +505,7 @@ export function EpisodeList({
                           const badge = getResBadge(source, isCurrent);
 
                           return (
-                            <button
+                            <Button variant="ghost"
                               key={`${source.source}-${index}`}
                               ref={(element) => { sourceItemRefs.current[source.source] = element; }}
                               onClick={() => {
@@ -564,7 +564,7 @@ export function EpisodeList({
                               )}
                               {!isCurrent && index < 3 && (
                                 <Badge
-                                  variant="secondary"
+                                  variant="outline"
                                   className={`flex-shrink-0 ${index === 0 ? 'bg-yellow-500/20 text-yellow-600 border-yellow-500' :
                                     index === 1 ? 'bg-gray-400/20 text-gray-600 border-gray-400' :
                                       'bg-orange-400/20 text-orange-600 border-orange-400'
@@ -573,13 +573,13 @@ export function EpisodeList({
                                   #{index + 1}
                                 </Badge>
                               )}
-                            </button>
+                            </Button>
                           );
                         })
                       )}
                     </div>
                     {hasMoreSources && (
-                      <button
+                      <Button variant="ghost"
                         onClick={() => setShowAllSources((current) => !current)}
                         className="w-full mt-1.5 py-1.5 text-xs text-[var(--text-color-secondary)] hover:text-[var(--accent-color)] flex items-center justify-center gap-1 transition-colors cursor-pointer"
                       >
@@ -588,7 +588,7 @@ export function EpisodeList({
                         ) : (
                           <>展开更多 ({sortedSources.length - MAX_VISIBLE}) <Icons.ChevronDown size={12} /></>
                         )}
-                      </button>
+                      </Button>
                     )}
                   </>
                 );
@@ -602,12 +602,12 @@ export function EpisodeList({
         <Icons.List size={20} className="sm:w-6 sm:h-6" />
         <span>选集</span>
         {episodes && (
-          <Badge variant="primary">{episodes.length}</Badge>
+          <Badge variant="default">{episodes.length}</Badge>
         )}
         <div className="ml-auto flex items-center gap-1.5">
           {/* Layout toggle */}
           {showReverseToggle && !episodeSectionCollapsed && (
-            <button
+            <Button variant="ghost"
               onClick={() => setEpisodeLayout((current) => (current === 'grid' ? 'list' : 'grid'))}
               className={`
                 p-1.5 rounded-[var(--radius-2xl)] transition-all duration-200 cursor-pointer
@@ -620,11 +620,11 @@ export function EpisodeList({
               title={episodeLayout === 'grid' ? '切换为列表' : '切换为网格'}
             >
               <Icons.Layers size={16} />
-            </button>
+            </Button>
           )}
           {/* Reverse order toggle button - only show when more than 1 episode */}
           {showReverseToggle && !episodeSectionCollapsed && (
-            <button
+            <Button variant="ghost"
               onClick={() => onToggleReverse?.(!isReversed)}
               className={`
                 p-1.5 rounded-[var(--radius-2xl)] transition-all duration-200 cursor-pointer
@@ -637,9 +637,9 @@ export function EpisodeList({
               title={isReversed ? '恢复正序' : '倒序排列'}
             >
               <Icons.ArrowUpDown size={16} />
-            </button>
+            </Button>
           )}
-          <button
+          <Button variant="ghost"
             onClick={() => onEpisodeSectionCollapseChange?.(!episodeSectionCollapsed)}
             className="p-1.5 rounded-[var(--radius-2xl)] bg-[var(--glass-bg)] text-[var(--text-color-secondary)] hover:bg-[var(--glass-hover)] border border-[var(--glass-border)] transition-all duration-200 cursor-pointer"
             aria-label={episodeSectionCollapsed ? '展开选集列表' : '折叠选集列表'}
@@ -649,7 +649,7 @@ export function EpisodeList({
               size={16}
               className={`transition-transform duration-200 ${episodeSectionCollapsed ? '-rotate-90' : 'rotate-0'}`}
             />
-          </button>
+          </Button>
         </div>
       </div>
 
@@ -668,7 +668,7 @@ export function EpisodeList({
           {episodeLayout === 'grid' && totalEpisodePages > 1 && (
             <div className="flex flex-wrap gap-1.5">
               {pageRangeLabels.map((label, page) => (
-                <button
+                <Button variant="ghost"
                   key={label}
                   onClick={() => setEpisodePage(page)}
                   className={`
@@ -681,7 +681,7 @@ export function EpisodeList({
                   aria-current={episodePage === page ? 'true' : undefined}
                 >
                   {label}
-                </button>
+                </Button>
               ))}
             </div>
           )}
@@ -703,7 +703,7 @@ export function EpisodeList({
                 const isGrid = episodeLayout === 'grid';
 
                 return (
-                  <button
+                  <Button variant="ghost"
                     key={originalIndex}
                     ref={(el) => { buttonRefs.current[displayIndex] = el; }}
                     onClick={() => onEpisodeClick(episode, originalIndex)}
@@ -739,7 +739,7 @@ export function EpisodeList({
                         <Icons.Play size={16} />
                       )}
                     </div>
-                  </button>
+                  </Button>
                 );
               })
             ) : (

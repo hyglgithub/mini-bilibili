@@ -6,7 +6,9 @@ import com.baomidou.mybatisplus.core.metadata.OrderItem;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.bilike.common.exception.BiLikeException;
-import com.bilike.common.exception.BiLikeException;
+import com.google.common.cache.CacheBuilder;
+import com.google.common.cache.CacheLoader;
+import com.google.common.cache.LoadingCache;
 import com.bilike.model.constant.RedisConstants;
 import com.bilike.common.utils.PageInfo;
 import com.bilike.common.utils.Result;
@@ -36,7 +38,9 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
+import java.util.concurrent.TimeUnit;
 
 /**
  * 视频业务服务实现。
@@ -97,6 +101,41 @@ public class VideoServiceImpl extends ServiceImpl<VideoMapper, Video> implements
     @Autowired
     private VideoCollectionsService videoCollectionsService;
 
+    /** 字典缓存：分区/状态/类型/标签，消除每次详情查询的 4 次全表 SQL */
+    private final LoadingCache<String, Map<Integer, String>> dictCache = CacheBuilder.newBuilder()
+            .maximumSize(8)
+            .expireAfterWrite(10, TimeUnit.MINUTES)
+            .build(new CacheLoader<>() {
+                @Override
+                public Map<Integer, String> load(String key) {
+                    Map<Integer, String> result = new HashMap<>();
+                    switch (key) {
+                        case "section" -> videoSectionMapper.selectList(null)
+                                .forEach(s -> result.put(s.getId(), s.getName()));
+                        case "status" -> videoStatusMapper.selectList(null)
+                                .forEach(s -> result.put(s.getId(), s.getName()));
+                        case "type" -> videoTypeMapper.selectList(null)
+                                .forEach(t -> result.put(t.getId(), t.getName()));
+                        case "tag" -> videoTagsMapper.selectList(null)
+                                .forEach(t -> result.put(t.getId(), t.getName()));
+                        default -> { }
+                    }
+                    return result;
+                }
+            });
+
+    /** 视频详情缓存：点赞/投币/分享及视频增删改时失效 */
+    private final LoadingCache<Integer, Optional<VideoVO>> detailCache = CacheBuilder.newBuilder()
+            .maximumSize(2000)
+            .expireAfterWrite(5, TimeUnit.MINUTES)
+            .build(new CacheLoader<>() {
+                @Override
+                public Optional<VideoVO> load(Integer id) {
+                    List<VideoVO> vos = toVideoVOs(Collections.singletonList(id));
+                    return vos.isEmpty() ? Optional.empty() : Optional.of(vos.get(0));
+                }
+            });
+
 
     /**
      * 根据 ID 查询视频。
@@ -106,11 +145,7 @@ public class VideoServiceImpl extends ServiceImpl<VideoMapper, Video> implements
      */
     @Override
     public VideoVO getVideoById(Integer id) {
-        List<VideoVO> vos = toVideoVOs(Collections.singletonList(id));
-        if (vos.isEmpty()) {
-            throw new BiLikeException("视频不存在");
-        }
-        return vos.get(0);
+        return detailCache.getUnchecked(id).orElseThrow(() -> new BiLikeException("视频不存在"));
     }
 
     /**
@@ -127,6 +162,7 @@ public class VideoServiceImpl extends ServiceImpl<VideoMapper, Video> implements
         }
         // 2.删除视频
         videoMapper.deleteBatchIds(ids);
+        ids.forEach(detailCache::invalidate);
     }
 
     /**
@@ -163,7 +199,8 @@ public class VideoServiceImpl extends ServiceImpl<VideoMapper, Video> implements
 
         // 1.3.查询条件
         LambdaQueryWrapper<Video> wrapper = new LambdaQueryWrapper<Video>()
-                .select(Video::getId, Video::getCoverImage, Video::getTitle, Video::getDuration, Video::getViewCount, Video::getUserId, Video::getCreateTime);
+                .select(Video::getId, Video::getCoverImage, Video::getTitle, Video::getDuration, Video::getViewCount, Video::getUserId, Video::getCreateTime)
+                .eq(Video::getStatusId, 1);
         if (query.getTitle() != null && !query.getTitle().isEmpty()) {
             wrapper.like(Video::getTitle, query.getTitle());
         }
@@ -252,6 +289,7 @@ public class VideoServiceImpl extends ServiceImpl<VideoMapper, Video> implements
             videoTags.setName(tag);
             videoTags.setCreateTime(LocalDateTime.now());
             videoTagsMapper.insert(videoTags);
+            dictCache.invalidate("tag");
             return videoTags.getId();
         }
         return (Integer) maps.get(0).get("id");
@@ -269,6 +307,7 @@ public class VideoServiceImpl extends ServiceImpl<VideoMapper, Video> implements
         Video video = new Video();
         BeanUtil.copyProperties(editVideoDTO, video);
         videoMapper.updateById(video);
+        detailCache.invalidate(video.getId());
         // 2.重新设置标签关联
         // 2.1 删除标签视频关联
         videoTagMapMapper.delete(new LambdaQueryWrapper<VideoTagMap>().eq(VideoTagMap::getVideoId, video.getId()));
@@ -305,6 +344,7 @@ public class VideoServiceImpl extends ServiceImpl<VideoMapper, Video> implements
             if(isSuccess){
                 // 添加到redis
                 stringRedisTemplate.opsForZSet().add(key, userId.toString(), System.currentTimeMillis());
+                detailCache.invalidate(videoId.intValue());
             }
         }else {
             // 2.1 已经点赞，取消点赞
@@ -312,6 +352,7 @@ public class VideoServiceImpl extends ServiceImpl<VideoMapper, Video> implements
             if(isSuccess){
                 // 添加到redis
                 stringRedisTemplate.opsForZSet().remove(key, userId.toString());
+                detailCache.invalidate(videoId.intValue());
             }
         }
         return Result.ok();
@@ -339,6 +380,7 @@ public class VideoServiceImpl extends ServiceImpl<VideoMapper, Video> implements
             if(videoBool){
                 // 添加到redis
                 stringRedisTemplate.opsForZSet().add(key, userId.toString(), System.currentTimeMillis());
+                detailCache.invalidate(videoId.intValue());
             }
         }else {
             // 2.1 已经投币，返回提示信息
@@ -436,6 +478,7 @@ public class VideoServiceImpl extends ServiceImpl<VideoMapper, Video> implements
             if(isSuccess){
                 // 添加到redis
                 stringRedisTemplate.opsForZSet().add(key, userId.toString(), System.currentTimeMillis());
+                detailCache.invalidate(videoId.intValue());
             }
         }
         // 已经分享过，不增加次数
@@ -501,22 +544,10 @@ public class VideoServiceImpl extends ServiceImpl<VideoMapper, Video> implements
         for (User user : authorIds.isEmpty() ? List.<User>of() : userMapper.selectBatchIds(authorIds)) {
             authors.put(user.getId().intValue(), user.getNickName());
         }
-        Map<Integer, String> sections = new HashMap<>();
-        for (VideoSection s : videoSectionMapper.selectList(null)) {
-            sections.put(s.getId(), s.getName());
-        }
-        Map<Integer, String> statuses = new HashMap<>();
-        for (VideoStatus s : videoStatusMapper.selectList(null)) {
-            statuses.put(s.getId(), s.getName());
-        }
-        Map<Integer, String> types = new HashMap<>();
-        for (VideoType t : videoTypeMapper.selectList(null)) {
-            types.put(t.getId(), t.getName());
-        }
-        Map<Integer, String> tagNames = new HashMap<>();
-        for (VideoTags t : videoTagsMapper.selectList(null)) {
-            tagNames.put(t.getId(), t.getName());
-        }
+        Map<Integer, String> sections = dictCache.getUnchecked("section");
+        Map<Integer, String> statuses = dictCache.getUnchecked("status");
+        Map<Integer, String> types = dictCache.getUnchecked("type");
+        Map<Integer, String> tagNames = dictCache.getUnchecked("tag");
         Map<Integer, List<String>> tagsByVideo = new HashMap<>();
         List<VideoTagMap> tagMaps = videoTagMapMapper.selectList(
                 new LambdaQueryWrapper<VideoTagMap>().in(VideoTagMap::getVideoId, ids));

@@ -106,7 +106,8 @@ spring:
     password: ${bili.datasource.password:} # 数据库密码
     url: jdbc:postgresql://${bili.datasource.host:127.0.0.1}:${bili.datasource.port:5432}/${bili.datasource.database:postgres}?sslmode=require
     hikari:
-      maximum-pool-size: 10
+      # Supabase Supavisor session pooler 上限 15 连接；web + admin 并行启动时各 5，预留余量
+      maximum-pool-size: 5
       connection-timeout: 10000
       validation-timeout: 5000
 

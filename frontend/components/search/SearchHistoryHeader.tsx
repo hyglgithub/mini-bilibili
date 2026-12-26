@@ -3,6 +3,7 @@
  */
 
 import { Icons } from '@/components/ui/Icon';
+import { Button } from '@/components/ui/shadcn/button';
 
 interface SearchHistoryHeaderProps {
     onClearAll: () => void;
@@ -17,7 +18,7 @@ export function SearchHistoryHeader({ onClearAll }: SearchHistoryHeaderProps) {
                     搜索历史
                 </span>
             </div>
-            <button
+            <Button variant="ghost"
                 type="button"
                 onClick={(e) => {
                     e.stopPropagation();
@@ -27,7 +28,7 @@ export function SearchHistoryHeader({ onClearAll }: SearchHistoryHeaderProps) {
                 aria-label="清除所有历史"
             >
                 清除全部
-            </button>
+            </Button>
         </div>
     );
 }

@@ -9,6 +9,8 @@ import { useState, useMemo } from 'react';
 import { Icons } from '@/components/ui/Icon';
 import type { M3UChannel } from '@/lib/utils/m3u-parser';
 import type { IPTVSource } from '@/lib/store/iptv-store';
+import { Button } from '@/components/ui/shadcn/button';
+import { Input } from '@/components/ui/shadcn/input';
 
 const PAGE_SIZE = 100;
 
@@ -97,7 +99,7 @@ export function IPTVChannelGrid({ channels, groups, onSelect, activeChannel, cha
         <div className="flex gap-3">
           <div className="relative flex-1">
             <Icons.Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-color-secondary)]" />
-            <input
+            <Input
               type="text"
               placeholder="搜索频道..."
               value={search}
@@ -115,7 +117,7 @@ export function IPTVChannelGrid({ channels, groups, onSelect, activeChannel, cha
 
         {hasMultipleSources && sources && (
           <div className="mt-3 flex gap-1.5 flex-wrap">
-            <button
+            <Button variant="ghost"
               onClick={() => setSelectedSourceId(null)}
               className={`px-3 py-1.5 text-xs font-medium rounded-[var(--radius-2xl)] border transition-all cursor-pointer ${
                 selectedSourceId === null
@@ -124,12 +126,12 @@ export function IPTVChannelGrid({ channels, groups, onSelect, activeChannel, cha
               }`}
             >
               全部
-            </button>
+            </Button>
             {orderedSources.map((source) => {
               const sourceData = channelsBySource![source.id];
               if (!sourceData) return null;
               return (
-                <button
+                <Button variant="ghost"
                   key={source.id}
                   onClick={() => setSelectedSourceId(source.id === selectedSourceId ? null : source.id)}
                   className={`px-3 py-1.5 text-xs font-medium rounded-[var(--radius-2xl)] border transition-all cursor-pointer ${
@@ -139,7 +141,7 @@ export function IPTVChannelGrid({ channels, groups, onSelect, activeChannel, cha
                   }`}
                 >
                   {source.name} ({sourceData.channels.length})
-                </button>
+                </Button>
               );
             })}
           </div>
@@ -147,7 +149,7 @@ export function IPTVChannelGrid({ channels, groups, onSelect, activeChannel, cha
 
         {effectiveGroups.length > 0 && (
           <div className="mt-3 flex gap-1.5 flex-wrap">
-            <button
+            <Button variant="ghost"
               onClick={() => setSelectedGroup(null)}
               className={`px-3 py-1 text-xs rounded-[var(--radius-2xl)] border transition-all cursor-pointer ${
                 selectedGroup === null
@@ -156,11 +158,11 @@ export function IPTVChannelGrid({ channels, groups, onSelect, activeChannel, cha
               }`}
             >
               全部 ({effectiveChannels.length})
-            </button>
+            </Button>
             {orderedGroups.map((group) => {
               const count = effectiveChannels.filter((channel) => channel.group === group).length;
               return (
-                <button
+                <Button variant="ghost"
                   key={group}
                   onClick={() => setSelectedGroup(group === selectedGroup ? null : group)}
                   className={`px-3 py-1 text-xs rounded-[var(--radius-2xl)] border transition-all cursor-pointer ${
@@ -170,7 +172,7 @@ export function IPTVChannelGrid({ channels, groups, onSelect, activeChannel, cha
                   }`}
                 >
                   {group} ({count})
-                </button>
+                </Button>
               );
             })}
           </div>
@@ -180,7 +182,7 @@ export function IPTVChannelGrid({ channels, groups, onSelect, activeChannel, cha
       {/* Channel Grid */}
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2">
         {visibleChannels.map((channel, index) => (
-          <button
+          <Button variant="ghost"
             key={`${channel.name}-${index}`}
             onClick={() => onSelect(channel)}
             className={`group p-3 rounded-[var(--radius-2xl)] border text-left transition-all duration-200 cursor-pointer ${
@@ -230,19 +232,19 @@ export function IPTVChannelGrid({ channels, groups, onSelect, activeChannel, cha
                 </div>
               </div>
             </div>
-          </button>
+          </Button>
         ))}
       </div>
 
       {/* Load More */}
       {hasMore && (
         <div className="text-center py-4">
-          <button
+          <Button variant="ghost"
             onClick={() => setVisibleCount(prev => prev + PAGE_SIZE)}
             className="px-6 py-2 text-xs bg-[var(--glass-bg)] border border-[var(--glass-border)] rounded-[var(--radius-2xl)] text-[var(--text-color-secondary)] hover:text-[var(--accent-color)] hover:border-[var(--accent-color)]/30 transition-all cursor-pointer"
           >
             加载更多 ({filteredChannels.length - visibleCount} 个剩余)
-          </button>
+          </Button>
         </div>
       )}
 

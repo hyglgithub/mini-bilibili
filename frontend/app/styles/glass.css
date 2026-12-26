@@ -1,10 +1,10 @@
 /* Glass Components */
 .glass-card {
-    background: var(--bg-color);
+    background: var(--surface-1);
     opacity: 1;
     border-radius: var(--radius-2xl);
-    box-shadow: var(--shadow-sm);
-    border: 1px solid var(--glass-border);
+    box-shadow: var(--elev-1);
+    border: 0;
     transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
     transform: translateZ(0);
     will-change: transform;
@@ -12,22 +12,21 @@
 
 .glass-card:hover {
     transform: translateY(-2px);
-    box-shadow: var(--shadow-md);
+    box-shadow: var(--elev-2);
 }
 
 .glass-input {
-    background: var(--glass-bg);
-    border: 1px solid var(--glass-border);
+    background: var(--surface-2);
+    border: 0;
     border-radius: var(--radius-2xl);
     color: var(--text-color);
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    transition: background 0.2s ease, box-shadow 0.2s ease;
 }
 
 .glass-input:focus {
     outline: none;
-    border-color: var(--accent-color);
-    box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.3);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-color) 30%, transparent);
+    background: var(--surface-1);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-color) 30%, transparent), var(--elev-1);
 }
 
 .glass-button {

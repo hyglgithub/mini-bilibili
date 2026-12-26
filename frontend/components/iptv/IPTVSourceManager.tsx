@@ -8,6 +8,8 @@ import { useState } from 'react';
 import { useIPTVStore, type IPTVSource } from '@/lib/store/iptv-store';
 import { Icons } from '@/components/ui/Icon';
 import { hasPermission } from '@/lib/store/auth-store';
+import { Button } from '@/components/ui/shadcn/button';
+import { Input } from '@/components/ui/shadcn/input';
 
 const inputProps = {
   spellCheck: false,
@@ -74,28 +76,28 @@ export function IPTVSourceManager() {
           直播源管理
         </h3>
         <div className="flex gap-2 flex-wrap">
-          <button
+          <Button variant="ghost"
             onClick={() => refreshSources()}
             disabled={isLoading || visibleSources.length === 0}
             className="flex items-center gap-1.5 px-3 py-1.5 text-xs bg-[var(--glass-bg)] border border-[var(--glass-border)] rounded-[var(--radius-2xl)] text-[var(--text-color-secondary)] hover:text-[var(--accent-color)] hover:border-[var(--accent-color)]/30 transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
           >
             <Icons.RefreshCw size={12} className={isLoading ? 'animate-spin' : ''} />
             刷新
-          </button>
-          <button
+          </Button>
+          <Button variant="ghost"
             onClick={() => setShowAdd(!showAdd)}
             className="flex items-center gap-1.5 px-3 py-1.5 text-xs bg-[var(--accent-color)] text-white rounded-[var(--radius-2xl)] hover:opacity-90 transition-all cursor-pointer"
           >
             <Icons.Plus size={12} />
             添加源
-          </button>
+          </Button>
         </div>
       </div>
 
       {/* Add Source Form */}
       {showAdd && (
         <div className="p-4 bg-[var(--glass-bg)] border border-[var(--glass-border)] rounded-[var(--radius-2xl)] space-y-3">
-          <input
+          <Input
             type="text"
             placeholder="源名称（如：我的IPTV）"
             value={name}
@@ -103,7 +105,7 @@ export function IPTVSourceManager() {
             {...inputProps}
             className="w-full px-3 py-2 bg-[var(--glass-bg)] border border-[var(--glass-border)] rounded-[var(--radius-2xl)] text-sm text-[var(--text-color)] placeholder:text-[var(--text-color-secondary)]/50 focus:outline-none focus:border-[var(--accent-color)]"
           />
-          <input
+          <Input
             type="text"
             placeholder="M3U / JSON 链接地址"
             value={url}
@@ -112,19 +114,19 @@ export function IPTVSourceManager() {
             className="w-full px-3 py-2 bg-[var(--glass-bg)] border border-[var(--glass-border)] rounded-[var(--radius-2xl)] text-sm text-[var(--text-color)] placeholder:text-[var(--text-color-secondary)]/50 focus:outline-none focus:border-[var(--accent-color)]"
           />
           <div className="flex justify-end gap-2">
-            <button
+            <Button variant="ghost"
               onClick={() => setShowAdd(false)}
               className="px-3 py-1.5 text-xs text-[var(--text-color-secondary)] hover:text-[var(--text-color)] transition-colors cursor-pointer"
             >
               取消
-            </button>
-            <button
+            </Button>
+            <Button variant="ghost"
               onClick={handleAdd}
               disabled={!name.trim() || !url.trim()}
               className="px-3 py-1.5 text-xs bg-[var(--accent-color)] text-white rounded-[var(--radius-2xl)] hover:opacity-90 transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
             >
               添加
-            </button>
+            </Button>
           </div>
         </div>
       )}
@@ -144,14 +146,14 @@ export function IPTVSourceManager() {
               {editingId === source.id ? (
                 /* Edit Mode */
                 <div className="space-y-2">
-                  <input
+                  <Input
                     type="text"
                     value={editName}
                     onChange={(e) => setEditName(e.target.value)}
                     {...inputProps}
                     className="w-full px-3 py-1.5 bg-[var(--glass-bg)] border border-[var(--glass-border)] rounded-[var(--radius-2xl)] text-sm text-[var(--text-color)] focus:outline-none focus:border-[var(--accent-color)]"
                   />
-                  <input
+                  <Input
                     type="text"
                     value={editUrl}
                     onChange={(e) => setEditUrl(e.target.value)}
@@ -159,19 +161,19 @@ export function IPTVSourceManager() {
                     className="w-full px-3 py-1.5 bg-[var(--glass-bg)] border border-[var(--glass-border)] rounded-[var(--radius-2xl)] text-sm text-[var(--text-color)] focus:outline-none focus:border-[var(--accent-color)]"
                   />
                   <div className="flex justify-end gap-2">
-                    <button
+                    <Button variant="ghost"
                       onClick={cancelEdit}
                       className="px-3 py-1 text-xs text-[var(--text-color-secondary)] hover:text-[var(--text-color)] transition-colors cursor-pointer"
                     >
                       取消
-                    </button>
-                    <button
+                    </Button>
+                    <Button variant="ghost"
                       onClick={saveEdit}
                       disabled={!editName.trim() || !editUrl.trim()}
                       className="px-3 py-1 text-xs bg-[var(--accent-color)] text-white rounded-[var(--radius-2xl)] hover:opacity-90 transition-all cursor-pointer disabled:opacity-40"
                     >
                       保存
-                    </button>
+                    </Button>
                   </div>
                 </div>
               ) : (
@@ -191,20 +193,20 @@ export function IPTVSourceManager() {
                   <div className="flex items-center gap-1 ml-2 flex-shrink-0">
                     {source.kind !== 'builtin' ? (
                       <>
-                        <button
+                        <Button variant="ghost"
                           onClick={() => startEdit(source)}
                           className="p-1.5 text-[var(--text-color-secondary)] hover:text-[var(--accent-color)] transition-colors cursor-pointer"
                           title="编辑"
                         >
                           <Icons.Edit size={14} />
-                        </button>
-                        <button
+                        </Button>
+                        <Button variant="ghost"
                           onClick={() => removeSource(source.id)}
                           className="p-1.5 text-[var(--text-color-secondary)] hover:text-red-500 transition-colors cursor-pointer"
                           title="删除"
                         >
                           <Icons.Trash size={14} />
-                        </button>
+                        </Button>
                       </>
                     ) : (
                       <span className="text-[10px] text-[var(--text-color-secondary)] px-2">

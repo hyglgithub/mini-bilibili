@@ -4,6 +4,8 @@ import { useState } from 'react';
 import { Icons } from '@/components/ui/Icon';
 import { settingsStore } from '@/lib/store/settings-store';
 import type { VideoSource } from '@/lib/types';
+import { Button } from '@/components/ui/shadcn/button';
+import { Textarea } from '@/components/ui/shadcn/textarea';
 
 export function JsonImportTab() {
   const [jsonText, setJsonText] = useState('');
@@ -79,7 +81,7 @@ export function JsonImportTab() {
         </code>
       </p>
 
-      <textarea
+      <Textarea
         value={jsonText}
         onChange={(e) => { setJsonText(e.target.value); setError(''); setPreview(null); setImported(false); }}
         placeholder='[{ "name": "源名称", "baseUrl": "https://..." }]'
@@ -92,13 +94,13 @@ export function JsonImportTab() {
       )}
 
       {!preview && !imported && (
-        <button
+        <Button variant="ghost"
           onClick={handleParse}
           className="w-full px-4 py-2.5 bg-[var(--accent-color)] text-white rounded-[var(--radius-2xl)] text-sm font-medium hover:brightness-110 transition-all cursor-pointer flex items-center justify-center gap-2"
         >
           <Icons.Search size={14} />
           解析预览
-        </button>
+        </Button>
       )}
 
       {preview && (
@@ -117,19 +119,19 @@ export function JsonImportTab() {
             </div>
           </div>
           <div className="flex gap-2 flex-wrap">
-            <button
+            <Button variant="ghost"
               onClick={() => { setPreview(null); }}
               className="flex-1 px-4 py-2 bg-[var(--glass-bg)] border border-[var(--glass-border)] text-[var(--text-color)] rounded-[var(--radius-2xl)] text-sm hover:bg-[var(--glass-hover)] transition-all cursor-pointer"
             >
               取消
-            </button>
-            <button
+            </Button>
+            <Button variant="ghost"
               onClick={handleImport}
               className="flex-1 px-4 py-2 bg-[var(--accent-color)] text-white rounded-[var(--radius-2xl)] text-sm font-medium hover:brightness-110 transition-all cursor-pointer flex items-center justify-center gap-1"
             >
               <Icons.Download size={14} />
               导入
-            </button>
+            </Button>
           </div>
         </div>
       )}

@@ -12,6 +12,7 @@ import { Card } from '@/components/ui/Card';
 import { Icons } from '@/components/ui/Icon';
 import { TypeBadgeList } from './TypeBadgeList';
 import type { TypeBadge } from '@/lib/types';
+import { Button } from '@/components/ui/shadcn/button';
 
 interface TypeBadgesProps {
   badges: TypeBadge[];
@@ -56,14 +57,14 @@ export const TypeBadges = memo(function TypeBadges({
 
       {selectedTypes.size > 0 && (
         <div className="mt-3 pt-3 border-t border-[var(--glass-border)]">
-          <button
+          <Button variant="ghost"
             onClick={handleClearAll}
             className="text-xs text-[var(--text-color-secondary)] hover:text-[var(--accent-color)] 
                      flex items-center gap-1 transition-colors"
           >
             <Icons.X size={12} />
             清除筛选 ({selectedTypes.size})
-          </button>
+          </Button>
         </div>
       )}
     </Card>

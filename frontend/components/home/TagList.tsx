@@ -20,6 +20,7 @@ import {
 import { SortableTag, Tag } from './SortableTag';
 import { useState, useRef, useEffect } from 'react';
 import { Icons } from '@/components/ui/Icon';
+import { Button } from '@/components/ui/shadcn/button';
 
 interface RecommendTagConfig {
     label: string;
@@ -125,7 +126,7 @@ export function TagList({
                 {/* Recommendation Tag — non-draggable, rendered before sortable tags */}
                 {recommendTag && (
                     <div className="relative flex-shrink-0">
-                        <button
+                        <Button variant="ghost"
                             type="button"
                             onClick={recommendTag.onSelect}
                             className={`
@@ -138,7 +139,7 @@ export function TagList({
                         >
                             <Icons.Sparkles size={14} />
                             {recommendTag.label}
-                        </button>
+                        </Button>
                     </div>
                 )}
                 <SortableContext
@@ -161,9 +162,9 @@ export function TagList({
             <DragOverlay>
                 {activeId && activeTag ? (
                     <div className="relative flex-shrink-0 animate-jiggle">
-                        <button className="px-6 py-2.5 text-sm font-semibold whitespace-nowrap rounded-[var(--radius-full)] bg-[var(--accent-color)] text-white shadow-xl scale-110 cursor-grabbing border border-transparent">
+                        <Button variant="ghost" className="px-6 py-2.5 text-sm font-semibold whitespace-nowrap rounded-[var(--radius-full)] bg-[var(--accent-color)] text-white shadow-xl scale-110 cursor-grabbing border border-transparent">
                             {activeTag.label}
-                        </button>
+                        </Button>
                     </div>
                 ) : null}
             </DragOverlay>

@@ -14,6 +14,7 @@ import { hasPermission, getSession } from '@/lib/store/auth-store';
 import { useRuntimeFeatures } from '@/components/RuntimeFeaturesProvider';
 import Link from 'next/link';
 import type { M3UChannel } from '@/lib/utils/m3u-parser';
+import { Button } from '@/components/ui/shadcn/button';
 
 export default function IPTVPage() {
   const { iptvEnabled, restrictionSummary } = useRuntimeFeatures();
@@ -115,13 +116,13 @@ export default function IPTVPage() {
               </div>
 
               {canManageSources && (
-                <button
+                <Button variant="ghost"
                   onClick={() => setShowManager(!showManager)}
                   className="flex items-center gap-1.5 px-4 py-2 bg-[var(--glass-bg)] border border-[var(--glass-border)] rounded-[var(--radius-2xl)] text-sm text-[var(--text-color)] hover:border-[var(--accent-color)]/30 transition-all cursor-pointer"
                 >
                   <Icons.Settings size={16} />
                   管理源
-                </button>
+                </Button>
               )}
             </div>
           </div>

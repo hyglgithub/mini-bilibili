@@ -6,6 +6,11 @@ import { usePlayerSettings } from '../hooks/usePlayerSettings';
 import { settingsStore, AdFilterMode } from '@/lib/store/settings-store';
 
 import { createPortal } from 'react-dom';
+import { Button } from '@/components/ui/shadcn/button';
+import { Input } from '@/components/ui/shadcn/input';
+import { Slider } from '@/components/ui/shadcn/slider';
+import { Switch } from '@/components/ui/shadcn/switch';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/shadcn/dropdown-menu';
 
 interface DesktopMoreMenuProps {
     showMoreMenu: boolean;
@@ -306,29 +311,29 @@ export function DesktopMoreMenu({
             {/* Copy Link Options */}
             {isProxied ? (
                 <>
-                    <button
+                    <Button variant="ghost"
                         onClick={() => onCopyLink('original')}
                         className={`w-full ${isRotated ? 'px-2 py-1.5 text-[11px]' : 'px-3 py-2 sm:px-4 sm:py-2.5 text-xs sm:text-sm'} text-left text-[var(--text-color)] hover:bg-[color-mix(in_srgb,var(--accent-color)_15%,transparent)] rounded-[var(--radius-2xl)] transition-colors flex items-center gap-2 group-hover:gap-3 cursor-pointer`}
                     >
                         <Icons.Link size={isRotated ? 14 : 16} className="sm:w-[18px] sm:h-[18px]" />
                         <span>复制原链接</span>
-                    </button>
-                    <button
+                    </Button>
+                    <Button variant="ghost"
                         onClick={() => onCopyLink('proxy')}
                         className={`w-full ${isRotated ? 'px-2 py-1.5 text-[11px]' : 'px-3 py-2 sm:px-4 sm:py-2.5 text-xs sm:text-sm'} text-left text-[var(--text-color)] hover:bg-[color-mix(in_srgb,var(--accent-color)_15%,transparent)] rounded-[var(--radius-2xl)] transition-colors flex items-center gap-2 mt-0.5 cursor-pointer`}
                     >
                         <Icons.Link size={isRotated ? 14 : 16} className="sm:w-[18px] sm:h-[18px]" />
                         <span>复制代理链接</span>
-                    </button>
+                    </Button>
                 </>
             ) : (
-                <button
+                <Button variant="ghost"
                     onClick={() => onCopyLink('original')}
                     className={`w-full ${isRotated ? 'px-2 py-1.5 text-[11px]' : 'px-3 py-2 sm:px-4 sm:py-2.5 text-xs sm:text-sm'} text-left text-[var(--text-color)] hover:bg-[color-mix(in_srgb,var(--accent-color)_15%,transparent)] rounded-[var(--radius-2xl)] transition-colors flex items-center gap-2 group-hover:gap-3 cursor-pointer`}
                 >
                     <Icons.Link size={isRotated ? 14 : 16} className="sm:w-[18px] sm:h-[18px]" />
                     <span>复制链接</span>
-                </button>
+                </Button>
             )}
 
             {/* Divider */}
@@ -341,7 +346,7 @@ export function DesktopMoreMenu({
                     <span>全屏方式</span>
                 </div>
                 <div className="relative">
-                    <button
+                    <Button variant="ghost"
                         onClick={() => {
                             if (fullscreenType === 'auto') setFullscreenType('native');
                             else if (fullscreenType === 'native') setFullscreenType('window');
@@ -353,7 +358,7 @@ export function DesktopMoreMenu({
                             {fullscreenType === 'auto' ? '自动 (Auto)' : fullscreenType === 'native' ? '系统全屏' : '网页全屏'}
                         </span>
                         <Icons.Maximize size={isRotated ? 10 : 12} className="text-[var(--text-color-secondary)]" />
-                    </button>
+                    </Button>
                 </div>
             </div>
 
@@ -362,13 +367,13 @@ export function DesktopMoreMenu({
                     <Icons.Target size={isRotated ? 14 : 16} className="sm:w-[18px] sm:h-[18px]" />
                     <span>网页全屏尺寸</span>
                 </div>
-                <button
+                <Button variant="ghost"
                     onClick={onCycleWebFullscreenSize}
                     className={`flex items-center gap-1 bg-[var(--glass-bg)] border border-[var(--glass-border)] text-[var(--text-color)] rounded-[var(--radius-2xl)] outline-none hover:border-[var(--accent-color)] hover:bg-[color-mix(in_srgb,var(--accent-color)_5%,transparent)] transition-all cursor-pointer whitespace-nowrap ${isRotated ? 'px-1.5 py-0.5 text-[9px]' : 'px-2 sm:px-2.5 py-1 sm:py-1.5 text-[10px] sm:text-xs'}`}
                 >
                     <span>{WEB_FULLSCREEN_SIZE_LABELS[webFullscreenSize]}</span>
                     <Icons.ChevronDown size={isRotated ? 10 : 12} className="text-[var(--text-color-secondary)]" />
-                </button>
+                </Button>
             </div>
 
             {/* Show Mode Indicator Switch */}
@@ -377,20 +382,7 @@ export function DesktopMoreMenu({
                     <Icons.Zap size={isRotated ? 14 : 16} className="sm:w-[18px] sm:h-[18px]" />
                     <span>模式指示器</span>
                 </div>
-                <button
-                    onClick={() => setShowModeIndicator(!showModeIndicator)}
-                    className={`relative rounded-full transition-all duration-300 cursor-pointer flex-shrink-0 border border-white/20 ${showModeIndicator
-                        ? 'bg-[var(--accent-color)] shadow-[0_0_15px_rgba(var(--accent-color-rgb),0.6)]'
-                        : 'bg-white/5 hover:bg-white/10'
-                        } ${isRotated ? 'w-6 h-3.5' : 'w-8 h-[18px] sm:w-10 sm:h-6'}`}
-                    aria-checked={showModeIndicator}
-                    role="switch"
-                >
-                    <span
-                        className={`absolute top-0.5 left-0.5 bg-white rounded-full transition-transform duration-300 shadow-[0_2px_4px_rgba(0,0,0,0.4)] ${isRotated ? 'w-2.5 h-2.5' : 'w-3.5 h-3.5 sm:w-4.5 sm:h-4.5'} ${showModeIndicator ? (isRotated ? 'translate-x-2.5' : 'translate-x-3.5 sm:translate-x-4.5') : 'translate-x-0'
-                            }`}
-                    />
-                </button>
+                <Switch checked={showModeIndicator} onCheckedChange={(v) => setShowModeIndicator(v)} className={`${isRotated ? 'w-6 h-3.5' : 'w-8 h-[18px] sm:w-10 sm:h-6'} ${showModeIndicator ? 'bg-[var(--accent-color)]' : 'bg-white/10'}`} onClick={(e) => e.stopPropagation()} />
             </div>
 
             {/* Ad Filter Mode Selector */}
@@ -400,37 +392,28 @@ export function DesktopMoreMenu({
                     <span>广告过滤</span>
                 </div>
                 {/* Custom Ad Filter Mode Selector */}
-                <div className="relative">
-                    <button
-                        onClick={() => setAdFilterOpen(!isAdFilterOpen)}
-                        className="flex items-center gap-1 sm:gap-1.5 bg-[var(--glass-bg)] border border-[var(--glass-border)] text-[var(--text-color)] text-[10px] sm:text-xs rounded-[var(--radius-2xl)] px-2 sm:px-2.5 py-1 sm:py-1.5 outline-none hover:border-[var(--accent-color)] hover:bg-[color-mix(in_srgb,var(--accent-color)_5%,transparent)] transition-all cursor-pointer whitespace-nowrap"
-                    >
-                        <span>{AD_FILTER_LABELS[adFilterMode] || '关闭'}</span>
-                        <Icons.ChevronDown size={12} className={`text-[var(--text-color-secondary)] transition-transform duration-300 ${isAdFilterOpen ? 'rotate-180' : ''}`} />
-                    </button>
-
-                    {isAdFilterOpen && (
-                        <>
-                            <div className="fixed inset-0 z-10 cursor-default" onClick={() => setAdFilterOpen(false)} />
-                            <div className="absolute right-0 top-full mt-2 w-28 sm:w-32 bg-[var(--glass-bg)] backdrop-blur-[25px] saturate-[180%] border border-[var(--glass-border)] rounded-[var(--radius-2xl)] shadow-[var(--shadow-md)] p-1 overflow-hidden z-20 flex flex-col animate-in fade-in zoom-in-95 duration-200">
-                                {Object.entries(AD_FILTER_LABELS).map(([mode, label]) => (
-                                    <button
-                                        key={mode}
-                                        onClick={() => {
-                                            setAdFilterMode(mode as AdFilterMode);
-                                            setAdFilterOpen(false);
-                                        }}
-                                        className={`text-left text-[10px] sm:text-xs px-2 sm:px-3 py-1.5 sm:py-2 rounded-[var(--radius-2xl)] hover:bg-[color-mix(in_srgb,var(--accent-color)_15%,transparent)] transition-colors w-full flex items-center justify-between group ${adFilterMode === mode ? 'text-[var(--accent-color)] font-medium bg-[color-mix(in_srgb,var(--accent-color)_5%,transparent)]' : 'text-[var(--text-color)]'
-                                            }`}
-                                    >
-                                        <span>{label}</span>
-                                        {adFilterMode === mode && <Icons.Check size={10} className="sm:w-[12px] sm:h-[12px] text-[var(--accent-color)]" />}
-                                    </button>
-                                ))}
-                            </div>
-                        </>
-                    )}
-                </div>
+                                <DropdownMenu open={isAdFilterOpen} onOpenChange={setAdFilterOpen}>
+                    <DropdownMenuTrigger asChild>
+                        <Button variant="ghost"
+                            className="flex items-center gap-1 sm:gap-1.5 bg-[var(--glass-bg)] border border-[var(--glass-border)] text-[var(--text-color)] text-[10px] sm:text-xs rounded-[var(--radius-2xl)] px-2 sm:px-2.5 py-1 sm:py-1.5 outline-none hover:border-[var(--accent-color)] hover:bg-[color-mix(in_srgb,var(--accent-color)_5%,transparent)] transition-all cursor-pointer whitespace-nowrap"
+                        >
+                            <span>{AD_FILTER_LABELS[adFilterMode] || '关闭'}</span>
+                            <Icons.ChevronDown size={12} className="text-[var(--text-color-secondary)]" />
+                        </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end" className="w-32">
+                        {Object.entries(AD_FILTER_LABELS).map(([mode, label]) => (
+                            <DropdownMenuItem
+                                key={mode}
+                                onSelect={() => setAdFilterMode(mode as AdFilterMode)}
+                                className={adFilterMode === mode ? 'text-[var(--accent-color)] font-medium' : ''}
+                            >
+                                <span>{label}</span>
+                                {adFilterMode === mode && <Icons.Check size={12} className="ml-auto" />}
+                            </DropdownMenuItem>
+                        ))}
+                    </DropdownMenuContent>
+                </DropdownMenu>
             </div>
 
             {/* Divider */}
@@ -445,23 +428,7 @@ export function DesktopMoreMenu({
                         <span className={`${isRotated ? 'text-[9px]' : 'text-[10px] sm:text-xs'} text-[var(--text-color-secondary)]`}>(未配置)</span>
                     )}
                 </div>
-                <button
-                    onClick={() => danmakuApiUrl && setDanmakuEnabled(!danmakuEnabled)}
-                    disabled={!danmakuApiUrl}
-                    className={`relative rounded-full transition-all duration-300 flex-shrink-0 border border-white/20 ${!danmakuApiUrl
-                        ? 'bg-white/5 opacity-40 cursor-not-allowed'
-                        : danmakuEnabled
-                            ? 'bg-[var(--accent-color)] shadow-[0_0_15px_rgba(var(--accent-color-rgb),0.6)] cursor-pointer'
-                            : 'bg-white/5 hover:bg-white/10 cursor-pointer'
-                        } ${isRotated ? 'w-6 h-3.5' : 'w-8 h-[18px] sm:w-10 sm:h-6'}`}
-                    aria-checked={danmakuEnabled}
-                    role="switch"
-                >
-                    <span
-                        className={`absolute top-0.5 left-0.5 bg-white rounded-full transition-transform duration-300 shadow-[0_2px_4px_rgba(0,0,0,0.4)] ${isRotated ? 'w-2.5 h-2.5' : 'w-3.5 h-3.5 sm:w-4.5 sm:h-4.5'} ${danmakuEnabled && danmakuApiUrl ? (isRotated ? 'translate-x-2.5' : 'translate-x-3.5 sm:translate-x-4.5') : 'translate-x-0'
-                            }`}
-                    />
-                </button>
+                <Switch checked={danmakuEnabled} onCheckedChange={(v) => danmakuApiUrl && setDanmakuEnabled(v)} disabled={!danmakuApiUrl} className={`${isRotated ? 'w-6 h-3.5' : 'w-8 h-[18px] sm:w-10 sm:h-6'} ${danmakuEnabled ? 'bg-[var(--accent-color)]' : 'bg-white/10'}`} onClick={(e) => e.stopPropagation()} />
             </div>
 
             {/* Danmaku Sub-Settings (shown when enabled and configured) */}
@@ -473,13 +440,12 @@ export function DesktopMoreMenu({
                             <span>透明度</span>
                             <span>{Math.round(danmakuOpacity * 100)}%</span>
                         </div>
-                        <input
-                            type="range"
-                            min="10"
-                            max="100"
-                            value={Math.round(danmakuOpacity * 100)}
-                            onChange={(e) => setDanmakuOpacity(parseInt(e.target.value) / 100)}
-                            className={`w-full accent-[var(--accent-color)] ${isRotated ? 'h-1' : 'h-1.5'}`}
+                        <Slider
+                            min={10}
+                            max={100}
+                            value={[Math.round(danmakuOpacity * 100)]}
+                            onValueChange={([v]) => setDanmakuOpacity(v / 100)}
+                            className={`w-full ${isRotated ? 'h-1' : 'h-1.5'}`}
                             onClick={(e) => e.stopPropagation()}
                         />
                     </div>
@@ -489,7 +455,7 @@ export function DesktopMoreMenu({
                         <div className={`mb-1 ${isRotated ? 'text-[9px]' : 'text-[10px] sm:text-xs'} text-[var(--text-color-secondary)]`}>字号</div>
                         <div className="flex gap-1 flex-wrap">
                             {[14, 18, 20, 24, 28].map((size) => (
-                                <button
+                                <Button variant="ghost"
                                     key={size}
                                     onClick={() => setDanmakuFontSize(size)}
                                     className={`rounded-[var(--radius-2xl)] border font-medium transition-all duration-200 cursor-pointer ${isRotated ? 'px-1.5 py-0.5 text-[9px]' : 'px-2 py-0.5 text-[10px] sm:text-xs'} ${danmakuFontSize === size
@@ -498,7 +464,7 @@ export function DesktopMoreMenu({
                                         }`}
                                 >
                                     {size}
-                                </button>
+                                </Button>
                             ))}
                         </div>
                     </div>
@@ -513,7 +479,7 @@ export function DesktopMoreMenu({
                                 { value: 0.75, label: '3/4屏' },
                                 { value: 1.0, label: '全屏' },
                             ] as const).map(({ value, label }) => (
-                                <button
+                                <Button variant="ghost"
                                     key={value}
                                     onClick={() => setDanmakuDisplayArea(value)}
                                     className={`rounded-[var(--radius-2xl)] border font-medium transition-all duration-200 cursor-pointer ${isRotated ? 'px-1.5 py-0.5 text-[9px]' : 'px-2 py-0.5 text-[10px] sm:text-xs'} ${danmakuDisplayArea === value
@@ -522,7 +488,7 @@ export function DesktopMoreMenu({
                                         }`}
                                 >
                                     {label}
-                                </button>
+                                </Button>
                             ))}
                         </div>
                     </div>
@@ -535,20 +501,7 @@ export function DesktopMoreMenu({
                     <Icons.SkipForward size={isRotated ? 14 : 16} className="sm:w-[18px] sm:h-[18px]" />
                     <span>自动下一集</span>
                 </div>
-                <button
-                    onClick={() => setAutoNextEpisode(!autoNextEpisode)}
-                    className={`relative rounded-full transition-all duration-300 cursor-pointer flex-shrink-0 border border-white/20 ${autoNextEpisode
-                        ? 'bg-[var(--accent-color)] shadow-[0_0_15px_rgba(var(--accent-color-rgb),0.6)]'
-                        : 'bg-white/5 hover:bg-white/10'
-                        } ${isRotated ? 'w-6 h-3.5' : 'w-8 h-[18px] sm:w-10 sm:h-6'}`}
-                    aria-checked={autoNextEpisode}
-                    role="switch"
-                >
-                    <span
-                        className={`absolute top-0.5 left-0.5 bg-white rounded-full transition-transform duration-300 shadow-[0_2px_4px_rgba(0,0,0,0.4)] ${isRotated ? 'w-2.5 h-2.5' : 'w-3.5 h-3.5 sm:w-4.5 sm:h-4.5'} ${autoNextEpisode ? (isRotated ? 'translate-x-2.5' : 'translate-x-3.5 sm:translate-x-4.5') : 'translate-x-0'
-                            }`}
-                    />
-                </button>
+                <Switch checked={autoNextEpisode} onCheckedChange={(v) => setAutoNextEpisode(v)} className={`${isRotated ? 'w-6 h-3.5' : 'w-8 h-[18px] sm:w-10 sm:h-6'} ${autoNextEpisode ? 'bg-[var(--accent-color)]' : 'bg-white/10'}`} onClick={(e) => e.stopPropagation()} />
             </div>
 
             {/* Skip Intro Switch */}
@@ -558,26 +511,13 @@ export function DesktopMoreMenu({
                         <Icons.FastForward size={isRotated ? 14 : 16} className="sm:w-[18px] sm:h-[18px]" />
                         <span>跳过片头</span>
                     </div>
-                    <button
-                        onClick={() => setAutoSkipIntro(!autoSkipIntro)}
-                        className={`relative rounded-full transition-all duration-300 cursor-pointer flex-shrink-0 border border-white/20 ${autoSkipIntro
-                            ? 'bg-[var(--accent-color)] shadow-[0_0_15px_rgba(var(--accent-color-rgb),0.6)]'
-                            : 'bg-white/5 hover:bg-white/10'
-                            } ${isRotated ? 'w-6 h-3.5' : 'w-8 h-[18px] sm:w-10 sm:h-6'}`}
-                        aria-checked={autoSkipIntro}
-                        role="switch"
-                    >
-                        <span
-                            className={`absolute top-0.5 left-0.5 bg-white rounded-full transition-transform duration-300 shadow-[0_2px_4px_rgba(0,0,0,0.4)] ${isRotated ? 'w-2.5 h-2.5' : 'w-3.5 h-3.5 sm:w-4.5 sm:h-4.5'} ${autoSkipIntro ? (isRotated ? 'translate-x-2.5' : 'translate-x-3.5 sm:translate-x-4.5') : 'translate-x-0'
-                                }`}
-                        />
-                    </button>
+                    <Switch checked={autoSkipIntro} onCheckedChange={(v) => setAutoSkipIntro(v)} className={`${isRotated ? 'w-6 h-3.5' : 'w-8 h-[18px] sm:w-10 sm:h-6'} ${autoSkipIntro ? 'bg-[var(--accent-color)]' : 'bg-white/10'}`} onClick={(e) => e.stopPropagation()} />
                 </div>
                 {/* Expandable Input */}
                 {autoSkipIntro && (
                     <div className={`mt-2 flex items-center gap-1.5 ${isRotated ? 'ml-4' : 'ml-6 sm:ml-7'}`}>
                         <span className={`text-[var(--text-color-secondary)] ${isRotated ? 'text-[9px]' : 'text-[10px] sm:text-xs'}`}>时长:</span>
-                        <input
+                        <Input
                             type="number"
                             min="0"
                             max="600"
@@ -598,26 +538,13 @@ export function DesktopMoreMenu({
                         <Icons.Rewind size={isRotated ? 14 : 16} className="sm:w-[18px] sm:h-[18px]" />
                         <span>跳过片尾</span>
                     </div>
-                    <button
-                        onClick={() => setAutoSkipOutro(!autoSkipOutro)}
-                        className={`relative rounded-full transition-all duration-300 cursor-pointer flex-shrink-0 border border-white/20 ${autoSkipOutro
-                            ? 'bg-[var(--accent-color)] shadow-[0_0_15px_rgba(var(--accent-color-rgb),0.6)]'
-                            : 'bg-white/5 hover:bg-white/10'
-                            } ${isRotated ? 'w-6 h-3.5' : 'w-8 h-[18px] sm:w-10 sm:h-6'}`}
-                        aria-checked={autoSkipOutro}
-                        role="switch"
-                    >
-                        <span
-                            className={`absolute top-0.5 left-0.5 bg-white rounded-full transition-transform duration-300 shadow-[0_2px_4px_rgba(0,0,0,0.4)] ${isRotated ? 'w-2.5 h-2.5' : 'w-3.5 h-3.5 sm:w-4.5 sm:h-4.5'} ${autoSkipOutro ? (isRotated ? 'translate-x-2.5' : 'translate-x-3.5 sm:translate-x-4.5') : 'translate-x-0'
-                                }`}
-                        />
-                    </button>
+                    <Switch checked={autoSkipOutro} onCheckedChange={(v) => setAutoSkipOutro(v)} className={`${isRotated ? 'w-6 h-3.5' : 'w-8 h-[18px] sm:w-10 sm:h-6'} ${autoSkipOutro ? 'bg-[var(--accent-color)]' : 'bg-white/10'}`} onClick={(e) => e.stopPropagation()} />
                 </div>
                 {/* Expandable Input */}
                 {autoSkipOutro && (
                     <div className={`mt-2 flex items-center gap-1.5 ${isRotated ? 'ml-4' : 'ml-6 sm:ml-7'}`}>
                         <span className={`text-[var(--text-color-secondary)] ${isRotated ? 'text-[9px]' : 'text-[10px] sm:text-xs'}`}>剩余:</span>
-                        <input
+                        <Input
                             type="number"
                             min="0"
                             max="600"
@@ -635,7 +562,7 @@ export function DesktopMoreMenu({
 
     return (
         <div className="relative">
-            <button
+            <Button variant="ghost"
                 ref={buttonRef}
                 onClick={handleToggle}
                 onMouseEnter={onMouseEnter}
@@ -645,7 +572,7 @@ export function DesktopMoreMenu({
                 title="更多选项"
             >
                 <Icons.MoreHorizontal className="text-white/80 group-hover:text-white w-[20px] h-[20px] sm:w-[24px] sm:h-[24px]" />
-            </button>
+            </Button>
 
             {/* More Menu Dropdown (Portal) */}
             {/* More Menu Dropdown (Portal) */}

@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/shadcn/button';
 /**
  * SourceBadgeItem - Individual source badge component
  * Displays a single video source badge with count, supports selection state
@@ -30,7 +31,7 @@ export function SourceBadgeItem({
   };
 
   return (
-    <button
+    <Button variant="ghost"
       type="button"
       ref={innerRef}
       onClick={handleClick}
@@ -70,6 +71,6 @@ export function SourceBadgeItem({
       `}>
         {count}
       </span>
-    </button>
+    </Button>
   );
 }

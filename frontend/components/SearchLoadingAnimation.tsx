@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState, useRef, useCallback } from 'react';
+import { Button } from '@/components/ui/shadcn/button';
 
 interface SearchLoadingAnimationProps {
   currentSource?: string;
@@ -128,12 +129,12 @@ export function SearchLoadingAnimation({
           <span className="flex items-center gap-2">
             <span className="font-medium">{Math.round(progress)}%</span>
             {!isComplete && onCancel && (
-              <button
+              <Button variant="ghost"
                 onClick={onCancel}
                 className="px-2 py-0.5 rounded-[var(--radius-full)] bg-[var(--glass-bg)] hover:bg-red-500/20 text-[10px] transition-colors cursor-pointer"
               >
                 取消
-              </button>
+              </Button>
             )}
           </span>
         </div>

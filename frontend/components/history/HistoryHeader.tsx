@@ -1,4 +1,5 @@
 import { Icons } from '@/components/ui/Icon';
+import { Button } from '@/components/ui/shadcn/button';
 
 interface HistoryHeaderProps {
     onClose: () => void;
@@ -16,13 +17,13 @@ export function HistoryHeader({ onClose }: HistoryHeaderProps) {
                     观看历史
                 </h2>
             </div>
-            <button
+            <Button variant="ghost"
                 onClick={onClose}
                 className="p-2 hover:bg-[var(--glass-bg)] rounded-full transition-colors cursor-pointer"
                 aria-label="关闭"
             >
                 <Icons.X size={24} className="text-[var(--text-color-secondary)]" />
-            </button>
+            </Button>
         </header>
     );
 }

@@ -4,7 +4,7 @@
  */
 
 import { Icons } from '@/components/ui/Icon';
-import { Button } from '@/components/ui/Button';
+import { Button } from '@/components/ui/shadcn/button';
 
 interface FavoritesFooterProps {
     hasFavorites: boolean;
@@ -17,7 +17,7 @@ export function FavoritesFooter({ hasFavorites, onClearAll }: FavoritesFooterPro
     return (
         <footer className="mt-4 pt-4 border-t border-[var(--glass-border)]">
             <Button
-                variant="secondary"
+                variant="outline"
                 onClick={onClearAll}
                 className="w-full flex items-center justify-center gap-2"
             >

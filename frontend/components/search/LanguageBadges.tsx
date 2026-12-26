@@ -10,6 +10,7 @@ import { Card } from '@/components/ui/Card';
 import { Icons } from '@/components/ui/Icon';
 import { TypeBadgeItem } from './TypeBadgeItem';
 import type { LanguageBadge } from '@/lib/types';
+import { Button } from '@/components/ui/shadcn/button';
 
 interface LanguageBadgesProps {
   badges: LanguageBadge[];
@@ -77,14 +78,14 @@ export const LanguageBadges = memo(function LanguageBadges({
 
       {selectedLangs.size > 0 && (
         <div className="mt-3 pt-3 border-t border-[var(--glass-border)]">
-          <button
+          <Button variant="ghost"
             onClick={handleClearAll}
             className="text-xs text-[var(--text-color-secondary)] hover:text-[var(--accent-color)]
                      flex items-center gap-1 transition-colors"
           >
             <Icons.X size={12} />
             清除筛选 ({selectedLangs.size})
-          </button>
+          </Button>
         </div>
       )}
     </Card>

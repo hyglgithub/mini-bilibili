@@ -8,6 +8,8 @@
 import { useState } from 'react';
 import { type SearchDisplayMode, type LocaleOption } from '@/lib/store/settings-store';
 import { Switch } from '@/components/ui/Switch';
+import { Button } from '@/components/ui/shadcn/button';
+import { Input } from '@/components/ui/shadcn/input';
 
 interface DisplaySettingsProps {
     realtimeLatency: boolean;
@@ -95,7 +97,7 @@ export function DisplaySettings({
                     选择搜索结果的展示模式
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <button
+                    <Button variant="ghost"
                         onClick={() => onSearchDisplayModeChange('normal')}
                         className={`px-4 py-3 rounded-[var(--radius-2xl)] border text-left font-medium transition-all duration-200 cursor-pointer ${searchDisplayMode === 'normal'
                             ? 'bg-[var(--accent-color)] border-[var(--accent-color)] text-white shadow-[0_4px_12px_rgba(var(--accent-color-rgb),0.3)]'
@@ -104,8 +106,8 @@ export function DisplaySettings({
                     >
                         <div className="font-semibold">默认显示</div>
                         <div className="text-sm opacity-80 mt-1">每个源的结果单独显示</div>
-                    </button>
-                    <button
+                    </Button>
+                    <Button variant="ghost"
                         onClick={() => onSearchDisplayModeChange('grouped')}
                         className={`px-4 py-3 rounded-[var(--radius-2xl)] border text-left font-medium transition-all duration-200 cursor-pointer ${searchDisplayMode === 'grouped'
                             ? 'bg-[var(--accent-color)] border-[var(--accent-color)] text-white shadow-[0_4px_12px_rgba(var(--accent-color-rgb),0.3)]'
@@ -114,7 +116,7 @@ export function DisplaySettings({
                     >
                         <div className="font-semibold">合并同名源</div>
                         <div className="text-sm opacity-80 mt-1">相同名称的视频合并为一个卡片</div>
-                    </button>
+                    </Button>
                 </div>
             </div>
 
@@ -125,7 +127,7 @@ export function DisplaySettings({
                     切换界面显示的中文字体（简体/繁体）
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <button
+                    <Button variant="ghost"
                         onClick={() => onLocaleChange('zh-CN')}
                         className={`px-4 py-3 rounded-[var(--radius-2xl)] border text-left font-medium transition-all duration-200 cursor-pointer ${locale === 'zh-CN'
                             ? 'bg-[var(--accent-color)] border-[var(--accent-color)] text-white shadow-[0_4px_12px_rgba(var(--accent-color-rgb),0.3)]'
@@ -134,8 +136,8 @@ export function DisplaySettings({
                     >
                         <div className="font-semibold">简体中文</div>
                         <div className="text-sm opacity-80 mt-1">使用简体中文显示界面</div>
-                    </button>
-                    <button
+                    </Button>
+                    <Button variant="ghost"
                         onClick={() => onLocaleChange('zh-TW')}
                         className={`px-4 py-3 rounded-[var(--radius-2xl)] border text-left font-medium transition-all duration-200 cursor-pointer ${locale === 'zh-TW'
                             ? 'bg-[var(--accent-color)] border-[var(--accent-color)] text-white shadow-[0_4px_12px_rgba(var(--accent-color-rgb),0.3)]'
@@ -144,7 +146,7 @@ export function DisplaySettings({
                     >
                         <div className="font-semibold">繁體中文</div>
                         <div className="text-sm opacity-80 mt-1">使用繁體中文顯示界面</div>
-                    </button>
+                    </Button>
                 </div>
             </div>
             {/* Blocked Categories */}
@@ -154,7 +156,7 @@ export function DisplaySettings({
                     添加要从搜索结果中隐藏的类目关键词（如"伦理"），匹配的视频将不会显示
                 </p>
                 <div className="flex gap-2 mb-3">
-                    <input
+                    <Input
                         type="text"
                         value={newCategory}
                         onChange={(e) => setNewCategory(e.target.value)}
@@ -162,13 +164,13 @@ export function DisplaySettings({
                         placeholder="输入类目关键词..."
                         className="flex-1 px-3 py-2 rounded-[var(--radius-2xl)] bg-[var(--glass-bg)] border border-[var(--glass-border)] text-sm text-[var(--text-color)] placeholder:text-[var(--text-color-secondary)] focus:outline-none focus:border-[var(--accent-color)]"
                     />
-                    <button
+                    <Button variant="ghost"
                         onClick={addCategory}
                         disabled={!newCategory.trim()}
                         className="px-4 py-2 rounded-[var(--radius-2xl)] bg-[var(--accent-color)] text-white text-sm font-medium disabled:opacity-40 hover:opacity-90 transition-opacity cursor-pointer"
                     >
                         添加
-                    </button>
+                    </Button>
                 </div>
                 {blockedCategories.length > 0 && (
                     <div className="flex flex-wrap gap-2">
@@ -178,14 +180,14 @@ export function DisplaySettings({
                                 className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[var(--radius-full)] bg-red-500/10 text-red-500 text-sm border border-red-500/20"
                             >
                                 {cat}
-                                <button
+                                <Button variant="ghost"
                                     onClick={() => removeCategory(cat)}
                                     className="hover:text-red-700 cursor-pointer"
                                 >
                                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                                         <path strokeLinecap="round" strokeLinejoin="round" d="M18 6L6 18M6 6l12 12" />
                                     </svg>
-                                </button>
+                                </Button>
                             </span>
                         ))}
                     </div>

@@ -1,6 +1,6 @@
 import { useState, FormEvent, useEffect, useRef } from 'react';
-import { Input } from '@/components/ui/Input';
-import { Button } from '@/components/ui/Button';
+import { Input } from '@/components/ui/shadcn/input';
+import { Button } from '@/components/ui/shadcn/button';
 import { Icons } from '@/components/ui/Icon';
 import { SearchHistoryDropdown } from '@/components/search/SearchHistoryDropdown';
 import { useSearchHistory } from '@/lib/hooks/useSearchHistory';
@@ -87,19 +87,19 @@ export function SearchBox({ onSearch, onClear, initialQuery = '', placeholder = 
 
             <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1 z-10">
                 {query && (
-                    <button
+                    <Button variant="ghost"
                         type="button"
                         onClick={handleClear}
                         className="p-2 text-[var(--text-color)] opacity-70 hover:opacity-100 transition-opacity touch-manipulation cursor-pointer"
                         aria-label="清除搜索"
                     >
                         <Icons.X size={20} />
-                    </button>
+                    </Button>
                 )}
                 <Button
                     type="submit"
                     disabled={!query.trim()}
-                    variant="primary"
+                    variant="default"
                     className="px-3 sm:px-4 md:px-6"
                 >
                     <span className="flex items-center gap-2">

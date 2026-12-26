@@ -1,5 +1,7 @@
 'use client';
 
+import { Button } from '@/components/ui/shadcn/button';
+
 interface ImportModalTabsProps {
     activeTab: 'file' | 'link' | 'subscription' | 'json';
     onTabChange: (tab: 'file' | 'link' | 'subscription' | 'json') => void;
@@ -17,7 +19,7 @@ export function ImportModalTabs({ activeTab, onTabChange }: ImportModalTabsProps
         <div className="relative mb-6">
             <div className="flex border-b border-[var(--glass-border)] relative overflow-x-auto whitespace-nowrap no-scrollbar w-full">
                 {tabs.map((tab) => (
-                    <button
+                    <Button variant="ghost"
                         key={tab.id}
                         onClick={() => onTabChange(tab.id)}
                         className={`
@@ -32,7 +34,7 @@ export function ImportModalTabs({ activeTab, onTabChange }: ImportModalTabsProps
                         {activeTab === tab.id && (
                             <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-[var(--accent-color)] rounded-t-full shadow-[0_0_8px_var(--accent-color)]" />
                         )}
-                    </button>
+                    </Button>
                 ))}
             </div>
         </div>

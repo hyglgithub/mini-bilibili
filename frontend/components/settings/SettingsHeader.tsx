@@ -1,11 +1,12 @@
 import { useRouter } from 'next/navigation';
+import { Button } from '@/components/ui/shadcn/button';
 
 export function SettingsHeader() {
     const router = useRouter();
 
     return (
         <div>
-            <button
+            <Button variant="ghost"
                 onClick={() => router.back()}
                 className="inline-flex items-center gap-2 text-[var(--accent-color)] hover:underline mb-4 cursor-pointer"
             >
@@ -13,7 +14,7 @@ export function SettingsHeader() {
                     <path d="M19 12H5M12 19l-7-7 7-7" />
                 </svg>
                 返回上一页
-            </button>
+            </Button>
             <div className="flex items-center gap-4">
                 <div className="w-12 h-12 flex items-center justify-center rounded-[var(--radius-2xl)] bg-[var(--glass-bg)] border border-[var(--glass-border)]">
                     <svg className="w-6 h-6 text-[var(--text-color)]" viewBox="0 -960 960 960" fill="currentColor">

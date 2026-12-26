@@ -14,6 +14,9 @@ import type { M3UChannel } from '@/lib/utils/m3u-parser';
 import type { IPTVSource } from '@/lib/store/iptv-store';
 import { settingsStore, DEFAULT_SEEK_STEP_SECONDS } from '@/lib/store/settings-store';
 import { shouldHidePlayerCursor } from '@/lib/player/cursor-visibility';
+import { Button } from '@/components/ui/shadcn/button';
+import { Input } from '@/components/ui/shadcn/input';
+import { Slider } from '@/components/ui/shadcn/slider';
 
 const HLS_LIVE_CONFIG: Partial<Hls['config']> = {
   enableWorker: true,
@@ -626,7 +629,7 @@ export function IPTVPlayer({ channel, onClose, channels, onChannelChange, channe
   const renderChannelButton = (ch: M3UChannel, i: number) => {
     const isActive = ch.name === channel.name && ch.url === channel.url;
     return (
-      <button
+      <Button variant="ghost"
         key={`${ch.sourceId || ''}-${ch.name}-${i}`}
         ref={isActive ? activeChannelRef : undefined}
         onClick={(e) => {
@@ -652,7 +655,7 @@ export function IPTVPlayer({ channel, onClose, channels, onChannelChange, channe
             </span>
           )}
         </div>
-      </button>
+      </Button>
     );
   };
 
@@ -681,7 +684,7 @@ export function IPTVPlayer({ channel, onClose, channels, onChannelChange, channe
           return (
             <div key={source.id} className="mb-1">
               {/* Source Header */}
-              <button
+              <Button variant="ghost"
                 onClick={(e) => { e.stopPropagation(); toggleSource(source.id); }}
                 className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium transition-colors cursor-pointer ${
                   isActiveSource
@@ -698,7 +701,7 @@ export function IPTVPlayer({ channel, onClose, channels, onChannelChange, channe
                   size={14}
                   className={`flex-shrink-0 text-white/40 transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}`}
                 />
-              </button>
+              </Button>
 
               {/* Source Content */}
               {isExpanded && (
@@ -713,7 +716,7 @@ export function IPTVPlayer({ channel, onClose, channels, onChannelChange, channe
 
                       return (
                         <div key={groupKey} className="mb-0.5">
-                          <button
+                          <Button variant="ghost"
                             onClick={(e) => { e.stopPropagation(); toggleGroup(groupKey); }}
                             className={`w-full flex items-center justify-between px-2 py-1.5 rounded text-xs transition-colors cursor-pointer ${
                               isActiveGroup
@@ -730,7 +733,7 @@ export function IPTVPlayer({ channel, onClose, channels, onChannelChange, channe
                               size={12}
                               className={`flex-shrink-0 text-white/30 transition-transform duration-200 ${groupExpanded ? 'rotate-180' : ''}`}
                             />
-                          </button>
+                          </Button>
                           {groupExpanded && (
                             <div className="ml-2">
                               {groupChannels.map((ch, i) => renderChannelButton(ch, i))}
@@ -771,7 +774,7 @@ export function IPTVPlayer({ channel, onClose, channels, onChannelChange, channe
       <div className="p-1">
         {visible.map((ch, i) => renderChannelButton(ch, i))}
         {channelList.length > sidebarVisibleCount && (
-          <button
+          <Button variant="ghost"
             onClick={(e) => {
               e.stopPropagation();
               setSidebarVisibleCount(prev => prev + 50);
@@ -779,7 +782,7 @@ export function IPTVPlayer({ channel, onClose, channels, onChannelChange, channe
             className="w-full py-2 text-xs text-white/50 hover:text-white/80 transition-colors cursor-pointer"
           >
             显示更多 ({channelList.length - sidebarVisibleCount} 个频道)
-          </button>
+          </Button>
         )}
       </div>
     );
@@ -822,19 +825,19 @@ export function IPTVPlayer({ channel, onClose, channels, onChannelChange, channe
             <div className="text-center" data-controls>
               <p className="text-red-400 text-sm mb-3">{error}</p>
               <div className="flex gap-2 flex-wrap justify-center">
-                <button
+                <Button variant="ghost"
                   onClick={(e) => { e.stopPropagation(); loadChannel(currentUrl); }}
                   className="px-4 py-2 bg-white/10 hover:bg-white/20 rounded-lg text-white text-sm transition-colors cursor-pointer"
                 >
                   重试
-                </button>
+                </Button>
                 {routes.length > 1 && currentRouteIndex < routes.length - 1 && (
-                  <button
+                  <Button variant="ghost"
                     onClick={(e) => { e.stopPropagation(); setCurrentRouteIndex(prev => prev + 1); }}
                     className="px-4 py-2 bg-blue-600/80 hover:bg-blue-600 rounded-lg text-white text-sm transition-colors cursor-pointer"
                   >
                     切换线路
-                  </button>
+                  </Button>
                 )}
               </div>
             </div>
@@ -859,12 +862,12 @@ export function IPTVPlayer({ channel, onClose, channels, onChannelChange, channe
                 <span className="text-white/50 text-xs">线路 {currentRouteIndex + 1}/{routes.length}</span>
               )}
             </div>
-            <button
+            <Button variant="ghost"
               onClick={(e) => { e.stopPropagation(); onClose(); }}
               className="w-9 h-9 flex items-center justify-center rounded-full bg-black/40 hover:bg-black/60 text-white transition-colors cursor-pointer"
             >
               <Icons.X size={18} />
-            </button>
+            </Button>
           </div>
         </div>
 
@@ -893,12 +896,12 @@ export function IPTVPlayer({ channel, onClose, channels, onChannelChange, channe
 
           <div className="flex items-center gap-3 px-4 py-3">
             {/* Play/Pause */}
-            <button
+            <Button variant="ghost"
               onClick={(e) => { e.stopPropagation(); togglePlay(); }}
               className="w-9 h-9 flex items-center justify-center rounded-full hover:bg-white/10 text-white transition-colors cursor-pointer"
             >
               {isPlaying ? <Icons.Pause size={20} /> : <Icons.Play size={20} />}
-            </button>
+            </Button>
 
             {/* Time Display */}
             {!isLive && duration > 0 && (
@@ -913,7 +916,7 @@ export function IPTVPlayer({ channel, onClose, channels, onChannelChange, channe
             {routes.length > 1 && (
               <div className="flex gap-1 items-center" data-controls>
                 {visibleRoutes.map((_, i) => (
-                  <button
+                  <Button variant="ghost"
                     key={i}
                     onClick={(e) => { e.stopPropagation(); setCurrentRouteIndex(i); }}
                     className={`px-2 py-0.5 text-[10px] rounded transition-colors cursor-pointer ${
@@ -923,15 +926,15 @@ export function IPTVPlayer({ channel, onClose, channels, onChannelChange, channe
                     }`}
                   >
                     线路{i + 1}
-                  </button>
+                  </Button>
                 ))}
                 {hasMoreRoutes && (
-                  <button
+                  <Button variant="ghost"
                     onClick={(e) => { e.stopPropagation(); setShowAllRoutes(!showAllRoutes); }}
                     className="px-2 py-0.5 text-[10px] rounded bg-white/5 text-white/40 hover:bg-white/10 hover:text-white/60 transition-colors cursor-pointer"
                   >
                     {showAllRoutes ? '收起' : `+${routes.length - MAX_VISIBLE_ROUTES}`}
-                  </button>
+                  </Button>
                 )}
               </div>
             )}
@@ -942,43 +945,42 @@ export function IPTVPlayer({ channel, onClose, channels, onChannelChange, channe
               onMouseEnter={() => setShowVolumeSlider(true)}
               onMouseLeave={() => setShowVolumeSlider(false)}
             >
-              <button
+              <Button variant="ghost"
                 onClick={(e) => { e.stopPropagation(); toggleMute(); }}
                 className="w-9 h-9 flex items-center justify-center rounded-full hover:bg-white/10 text-white transition-colors cursor-pointer"
               >
                 <VolumeIcon size={18} />
-              </button>
+              </Button>
               {showVolumeSlider && (
                 <div className="ml-1 w-20 flex items-center" data-controls>
-                  <input
-                    type="range"
-                    min="0"
-                    max="1"
-                    step="0.05"
-                    value={isMuted ? 0 : volume}
-                    onChange={(e) => { e.stopPropagation(); handleVolumeChange(parseFloat(e.target.value)); }}
+                  <Slider
+                    min={0}
+                    max={1}
+                    step={0.05}
+                    value={[isMuted ? 0 : volume]}
+                    onValueChange={([v]) => handleVolumeChange(v)}
                     onClick={(e) => e.stopPropagation()}
-                    className="w-full h-1 accent-white cursor-pointer"
+                    className="w-full"
                   />
                 </div>
               )}
             </div>
 
             {/* Channel List */}
-            <button
+            <Button variant="ghost"
               onClick={(e) => { e.stopPropagation(); setShowSidebar(!showSidebar); }}
               className="w-9 h-9 flex items-center justify-center rounded-full hover:bg-white/10 text-white transition-colors cursor-pointer"
             >
               <Icons.List size={18} />
-            </button>
+            </Button>
 
             {/* Fullscreen */}
-            <button
+            <Button variant="ghost"
               onClick={(e) => { e.stopPropagation(); toggleFullscreen(); }}
               className="w-9 h-9 flex items-center justify-center rounded-full hover:bg-white/10 text-white transition-colors cursor-pointer"
             >
               {isFullscreen ? <Icons.Minimize size={18} /> : <Icons.Maximize size={18} />}
-            </button>
+            </Button>
           </div>
         </div>
       </div>
@@ -989,17 +991,17 @@ export function IPTVPlayer({ channel, onClose, channels, onChannelChange, channe
           <div className="sticky top-0 bg-[#111] z-10">
             <div className="p-3 border-b border-white/10 flex items-center justify-between">
               <h3 className="text-white text-sm font-medium">频道列表</h3>
-              <button
+              <Button variant="ghost"
                 onClick={(e) => { e.stopPropagation(); setShowSidebar(false); }}
                 className="text-white/50 hover:text-white cursor-pointer"
               >
                 <Icons.X size={16} />
-              </button>
+              </Button>
             </div>
             <div className="px-3 py-2 border-b border-white/10">
               <div className="relative">
                 <Icons.Search size={12} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-white/30" />
-                <input
+                <Input
                   type="text"
                   placeholder="搜索频道..."
                   value={sidebarSearch}
@@ -1019,7 +1021,7 @@ export function IPTVPlayer({ channel, onClose, channels, onChannelChange, channe
                 <div className="flex items-center gap-1.5 flex-wrap">
                   <span className="text-[10px] uppercase tracking-[0.18em] text-white/30">当前</span>
                   {activeSource && (
-                    <button
+                    <Button variant="ghost"
                       onClick={(e) => {
                         e.stopPropagation();
                         toggleActiveSource();
@@ -1031,10 +1033,10 @@ export function IPTVPlayer({ channel, onClose, channels, onChannelChange, channe
                       }`}
                     >
                       源: {activeSource.name}
-                    </button>
+                    </Button>
                   )}
                   {channel.group && activeGroupKey && (
-                    <button
+                    <Button variant="ghost"
                       onClick={(e) => {
                         e.stopPropagation();
                         toggleActiveGroup();
@@ -1046,7 +1048,7 @@ export function IPTVPlayer({ channel, onClose, channels, onChannelChange, channe
                       }`}
                     >
                       标签: {channel.group}
-                    </button>
+                    </Button>
                   )}
                 </div>
               </div>

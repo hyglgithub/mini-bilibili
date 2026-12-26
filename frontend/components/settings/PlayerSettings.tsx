@@ -8,6 +8,10 @@
 import { Icons } from '@/components/ui/Icon';
 import { useRuntimeFeatures } from '@/components/RuntimeFeaturesProvider';
 import { Switch } from '@/components/ui/Switch';
+import { Button } from '@/components/ui/shadcn/button';
+import { Input } from '@/components/ui/shadcn/input';
+import { Label } from '@/components/ui/shadcn/label';
+import { Slider } from '@/components/ui/shadcn/slider';
 import {
     type ProxyMode,
     DEFAULT_SEEK_STEP_SECONDS,
@@ -81,7 +85,7 @@ export function PlayerSettings({
                         选择在桌面端点击播放器全屏按钮时的行为
                     </p>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <button
+                        <Button variant="ghost"
                             onClick={() => onFullscreenTypeChange('native')}
                             className={`px-4 py-3 rounded-[var(--radius-2xl)] border text-left font-medium transition-all duration-200 cursor-pointer ${fullscreenType === 'native'
                                 ? 'bg-[var(--accent-color)] border-[var(--accent-color)] text-white shadow-[0_4px_12px_rgba(var(--accent-color-rgb),0.3)]'
@@ -90,8 +94,8 @@ export function PlayerSettings({
                         >
                             <div className="font-semibold">系统全屏</div>
                             <div className="text-sm opacity-80 mt-1">进入浏览器原生全屏状态</div>
-                        </button>
-                        <button
+                        </Button>
+                        <Button variant="ghost"
                             onClick={() => onFullscreenTypeChange('window')}
                             className={`px-4 py-3 rounded-[var(--radius-2xl)] border text-left font-medium transition-all duration-200 cursor-pointer ${fullscreenType === 'window'
                                 ? 'bg-[var(--accent-color)] border-[var(--accent-color)] text-white shadow-[0_4px_12px_rgba(var(--accent-color-rgb),0.3)]'
@@ -100,7 +104,7 @@ export function PlayerSettings({
                         >
                             <div className="font-semibold">网页全屏</div>
                             <div className="text-sm opacity-80 mt-1">播放器填满当前浏览器窗口</div>
-                        </button>
+                        </Button>
                     </div>
                 </div>
 
@@ -117,7 +121,7 @@ export function PlayerSettings({
 
                     <div className="flex gap-2 flex-wrap mb-4">
                         {SEEK_STEP_PRESETS.map((seconds) => (
-                            <button
+                            <Button variant="ghost"
                                 key={seconds}
                                 onClick={() => onSeekStepSecondsChange(seconds)}
                                 className={`px-3 py-1.5 rounded-[var(--radius-2xl)] border text-sm font-medium transition-all duration-200 cursor-pointer ${seekStepSeconds === seconds
@@ -126,16 +130,16 @@ export function PlayerSettings({
                                     }`}
                             >
                                 {seconds} 秒
-                            </button>
+                            </Button>
                         ))}
                     </div>
 
                     <div className="max-w-xs">
-                        <label className="block text-sm font-medium text-[var(--text-color)] mb-2">
+                        <Label className="block text-sm font-medium text-[var(--text-color)] mb-2">
                             自定义秒数
-                        </label>
+                        </Label>
                         <div className="flex items-center gap-2">
-                            <input
+                            <Input
                                 type="number"
                                 min={MIN_SEEK_STEP_SECONDS}
                                 max={MAX_SEEK_STEP_SECONDS}
@@ -172,7 +176,7 @@ export function PlayerSettings({
                     {mediaProxyEnabled ? (
                         <div className="space-y-3">
                             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                                <button
+                                <Button variant="ghost"
                                     onClick={() => onProxyModeChange('retry')}
                                     className={`px-4 py-3 rounded-[var(--radius-2xl)] border text-left font-medium transition-all duration-200 cursor-pointer ${effectiveProxyMode === 'retry'
                                         ? 'bg-[var(--accent-color)] border-[var(--accent-color)] text-white shadow-[0_4px_12px_rgba(var(--accent-color-rgb),0.3)]'
@@ -181,8 +185,8 @@ export function PlayerSettings({
                                 >
                                     <div className="font-semibold">智能重试 (推荐)</div>
                                     <div className="text-sm opacity-80 mt-1">直连优先，失败时尝试代理</div>
-                                </button>
-                                <button
+                                </Button>
+                                <Button variant="ghost"
                                     onClick={() => onProxyModeChange('none')}
                                     className={`px-4 py-3 rounded-[var(--radius-2xl)] border text-left font-medium transition-all duration-200 cursor-pointer ${effectiveProxyMode === 'none'
                                         ? 'bg-[var(--accent-color)] border-[var(--accent-color)] text-white shadow-[0_4px_12px_rgba(var(--accent-color-rgb),0.3)]'
@@ -191,8 +195,8 @@ export function PlayerSettings({
                                 >
                                     <div className="font-semibold">仅直连</div>
                                     <div className="text-sm opacity-80 mt-1">不使用代理，失败则报错</div>
-                                </button>
-                                <button
+                                </Button>
+                                <Button variant="ghost"
                                     onClick={() => onProxyModeChange('always')}
                                     className={`px-4 py-3 rounded-[var(--radius-2xl)] border text-left font-medium transition-all duration-200 cursor-pointer ${effectiveProxyMode === 'always'
                                         ? 'bg-[var(--accent-color)] border-[var(--accent-color)] text-white shadow-[0_4px_12px_rgba(var(--accent-color-rgb),0.3)]'
@@ -201,7 +205,7 @@ export function PlayerSettings({
                                 >
                                     <div className="font-semibold">总是代理</div>
                                     <div className="text-sm opacity-80 mt-1">所有请求都通过代理转发</div>
-                                </button>
+                                </Button>
                             </div>
                             <div className="rounded-[var(--radius-2xl)] border border-[var(--glass-border)] bg-[color-mix(in_srgb,var(--glass-bg)_70%,transparent)] px-4 py-3">
                                 <div className="text-sm font-semibold text-[var(--text-color)]">内置代理端点</div>
@@ -267,10 +271,10 @@ export function PlayerSettings({
                     <div className="space-y-4">
                         {showDanmakuApi && (
                         <div>
-                            <label className="block text-sm font-medium text-[var(--text-color)] mb-2">
+                            <Label className="block text-sm font-medium text-[var(--text-color)] mb-2">
                                 API 地址
-                            </label>
-                            <input
+                            </Label>
+                            <Input
                                 type="text"
                                 placeholder="https://your-danmu-api.example.com"
                                 value={danmakuApiUrl}
@@ -285,27 +289,26 @@ export function PlayerSettings({
 
                         {/* Opacity */}
                         <div>
-                            <label className="block text-sm font-medium text-[var(--text-color)] mb-2">
+                            <Label className="block text-sm font-medium text-[var(--text-color)] mb-2">
                                 弹幕透明度：{Math.round(danmakuOpacity * 100)}%
-                            </label>
-                            <input
-                                type="range"
-                                min="10"
-                                max="100"
-                                value={Math.round(danmakuOpacity * 100)}
-                                onChange={(e) => onDanmakuOpacityChange(parseInt(e.target.value) / 100)}
-                                className="w-full accent-[var(--accent-color)] h-2"
+                            </Label>
+                            <Slider
+                                min={10}
+                                max={100}
+                                value={[Math.round(danmakuOpacity * 100)]}
+                                onValueChange={([v]) => onDanmakuOpacityChange(v / 100)}
+                                className="w-full"
                             />
                         </div>
 
                         {/* Font Size */}
                         <div>
-                            <label className="block text-sm font-medium text-[var(--text-color)] mb-2">
+                            <Label className="block text-sm font-medium text-[var(--text-color)] mb-2">
                                 弹幕字号
-                            </label>
+                            </Label>
                             <div className="flex gap-2 flex-wrap">
                                 {DANMAKU_FONT_SIZES.map((size) => (
-                                    <button
+                                    <Button variant="ghost"
                                         key={size}
                                         onClick={() => onDanmakuFontSizeChange(size)}
                                         className={`px-3 py-1.5 rounded-[var(--radius-2xl)] border text-sm font-medium transition-all duration-200 cursor-pointer ${danmakuFontSize === size
@@ -314,19 +317,19 @@ export function PlayerSettings({
                                             }`}
                                     >
                                         {size}px
-                                    </button>
+                                    </Button>
                                 ))}
                             </div>
                         </div>
 
                         {/* Display Area */}
                         <div>
-                            <label className="block text-sm font-medium text-[var(--text-color)] mb-2">
+                            <Label className="block text-sm font-medium text-[var(--text-color)] mb-2">
                                 弹幕显示区域
-                            </label>
+                            </Label>
                             <div className="flex gap-2 flex-wrap">
                                 {DANMAKU_DISPLAY_AREAS.map(({ value, label }) => (
-                                    <button
+                                    <Button variant="ghost"
                                         key={value}
                                         onClick={() => onDanmakuDisplayAreaChange(value)}
                                         className={`px-3 py-1.5 rounded-[var(--radius-2xl)] border text-sm font-medium transition-all duration-200 cursor-pointer ${danmakuDisplayArea === value
@@ -335,7 +338,7 @@ export function PlayerSettings({
                                             }`}
                                     >
                                         {label}
-                                    </button>
+                                    </Button>
                                 ))}
                             </div>
                         </div>

@@ -1,7 +1,7 @@
 'use client';
 
 import { Card } from '@/components/ui/Card';
-import { Badge } from '@/components/ui/Badge';
+import { Badge } from '@/components/ui/shadcn/badge';
 import { Icons } from '@/components/ui/Icon';
 import { getSourceName } from '@/lib/utils/source-names';
 import { htmlToText } from '@/lib/utils/html';
@@ -58,28 +58,28 @@ export function VideoMetadata({ videoData, source, title }: VideoMetadataProps) 
           </h1>
           <div className="flex flex-wrap gap-2 mb-4">
             {source && (
-              <Badge variant="primary" className="backdrop-blur-md">
+              <Badge variant="default" className="backdrop-blur-md">
                 <Icons.Check size={14} className="mr-1" />
                 {getSourceName(source)}
               </Badge>
             )}
             {videoData?.type_name && (
-              <Badge variant="secondary">{videoData.type_name}</Badge>
+              <Badge variant="outline">{videoData.type_name}</Badge>
             )}
             {videoData?.vod_year && (
-              <Badge variant="secondary">
+              <Badge variant="outline">
                 <Icons.Calendar size={14} className="mr-1" />
                 {videoData.vod_year}
               </Badge>
             )}
             {videoData?.vod_area && (
-              <Badge variant="secondary">
+              <Badge variant="outline">
                 <Icons.Globe size={14} className="mr-1" />
                 {videoData.vod_area}
               </Badge>
             )}
             {videoData?.vod_lang && (
-              <Badge variant="secondary">
+              <Badge variant="outline">
                 <Icons.Languages size={14} className="mr-1" />
                 {videoData.vod_lang}
               </Badge>

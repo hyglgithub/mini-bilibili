@@ -1,0 +1,66 @@
+/* BiLike 全局语义 Token：前台与管理端共用同一套来源。
+ * 基础色板见 variables.css；此处定义表面色阶、品牌语义与 elevation。
+ * 视觉风格：Soft Surface —— 以表面色差与柔和阴影建立层级，不使用描边线条。 */
+
+:root {
+  --radius: 0.75rem;
+  --radius-media: 1.25rem;
+}
+
+body {
+  /* 表面色阶（Light） */
+  --surface-0: #f2f4f7;
+  --surface-1: #ffffff;
+  --surface-2: #e9edf3;
+  --surface-3: #dfe6f0;
+  --surface-hover: #f4f7fc;
+  --elev-1: 0 1px 2px rgba(18, 28, 45, 0.04), 0 6px 18px rgba(18, 28, 45, 0.05);
+  --elev-2: 0 4px 12px rgba(18, 28, 45, 0.07), 0 18px 42px rgba(18, 28, 45, 0.10);
+  --elev-brand: 0 4px 14px color-mix(in srgb, var(--accent-color) 28%, transparent);
+
+  --on-accent: #ffffff;
+  --accent-soft: color-mix(in srgb, var(--accent-color) 12%, var(--surface-1));
+  --destructive: #e5484d;
+  --destructive-soft: color-mix(in srgb, #e5484d 12%, var(--surface-1));
+  --success: #239a63;
+  --success-soft: color-mix(in srgb, #239a63 12%, var(--surface-1));
+
+  /* shadcn/ui 语义映射（在 body 作用域求值，保证明暗切换实时生效） */
+  --background: var(--surface-0);
+  --foreground: var(--text-color);
+  --card: var(--surface-1);
+  --card-foreground: var(--text-color);
+  --popover: var(--surface-1);
+  --popover-foreground: var(--text-color);
+  --primary: var(--accent-color);
+  --primary-foreground: var(--on-accent);
+  --secondary: var(--surface-2);
+  --secondary-foreground: var(--text-color);
+  --muted: var(--surface-2);
+  --muted-foreground: var(--text-color-secondary);
+  --accent: var(--accent-soft);
+  --accent-foreground: var(--accent-color);
+  --border: transparent;
+  --input: transparent;
+  --ring: var(--accent-color);
+}
+
+body.dark,
+.dark body {
+  --surface-0: #121212;
+  --surface-1: #1c1c20;
+  --surface-2: #26262c;
+  --surface-3: #313138;
+  --surface-hover: #2c2c33;
+  --elev-1: 0 1px 2px rgba(0, 0, 0, 0.28), 0 6px 18px rgba(0, 0, 0, 0.24);
+  --elev-2: 0 6px 16px rgba(0, 0, 0, 0.36), 0 20px 48px rgba(0, 0, 0, 0.42);
+
+  --accent-color: #3b9bff;
+  --on-accent: #ffffff;
+  --accent-soft: color-mix(in srgb, #3b9bff 20%, var(--surface-1));
+  --destructive: #f0656a;
+  --destructive-soft: color-mix(in srgb, #f0656a 18%, var(--surface-1));
+  --success: #3cc58a;
+  --success-soft: color-mix(in srgb, #3cc58a 16%, var(--surface-1));
+  --elev-brand: 0 4px 14px color-mix(in srgb, #3b9bff 32%, transparent);
+}

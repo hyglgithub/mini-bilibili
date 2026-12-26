@@ -23,35 +23,23 @@
     --shadow-color-dark: rgba(0, 0, 0, 0.3);
 
     /* Universal Variables */
-    --radius-2xl: 1.5rem;
     --radius-full: 9999px;
-    --shadow-sm: 0 1px 2px var(--shadow-color);
-    --shadow-md: 0 4px 6px var(--shadow-color);
+    --radius-2xl: 1.25rem;
     --transition-fluid: 0.3s ease;
-
-    /* Active Theme Variables */
-    --bg-color: var(--bg-color-light);
-    --bg-image: var(--bg-image-light);
-    --text-color: var(--text-color-light);
-    --text-color-secondary: var(--text-color-secondary-light);
-    --accent-color: var(--accent-color-light);
-    --glass-bg: var(--glass-bg-light);
-    --glass-border: var(--glass-border-light);
-    --shadow-color: var(--shadow-color-light);
-
-    --background: #f2f4f7;
-    --foreground: #1d1d1f;
 }
 
 body {
-    --bg-color: var(--bg-color-light);
-    --bg-image: var(--bg-image-light);
+    /* 统一从 tokens.css 的表面色阶派生，前台与管理端共享同一套层级语言 */
+    --bg-color: var(--surface-0);
+    --bg-image: none;
     --text-color: var(--text-color-light);
     --text-color-secondary: var(--text-color-secondary-light);
     --accent-color: var(--accent-color-light);
-    --glass-bg: var(--glass-bg-light);
-    --glass-border: var(--glass-border-light);
-    --shadow-color: var(--shadow-color-light);
+    --glass-bg: color-mix(in srgb, var(--surface-1) 92%, transparent);
+    --glass-border: transparent;
+    --shadow-color: rgba(18, 28, 45, 0.06);
+    --shadow-sm: var(--elev-1);
+    --shadow-md: var(--elev-2);
 
     background-color: var(--bg-color);
     background-image: var(--bg-image);
@@ -64,15 +52,12 @@ body {
 
 body.dark,
 .dark body {
-    --bg-color: var(--bg-color-dark);
-    --bg-image: var(--bg-image-dark);
+    --bg-color: var(--surface-0);
+    --bg-image: none;
     --text-color: var(--text-color-dark);
     --text-color-secondary: var(--text-color-secondary-dark);
-    --accent-color: var(--accent-color-dark);
-    --glass-bg: var(--glass-bg-dark);
-    --glass-border: var(--glass-border-dark);
-    --shadow-color: var(--shadow-color-dark);
-
-    --background: #121212;
-    --foreground: #f5f5f7;
+    --accent-color: #3b9bff;
+    --glass-bg: color-mix(in srgb, var(--surface-1) 92%, transparent);
+    --glass-border: transparent;
+    --shadow-color: rgba(0, 0, 0, 0.3);
 }

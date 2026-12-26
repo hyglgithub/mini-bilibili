@@ -10,6 +10,7 @@ import { useState, useRef, useCallback, useEffect, useMemo } from 'react';
 import { Icons } from '@/components/ui/Icon';
 import { SourceBadgeItem } from './SourceBadgeItem';
 import { useKeyboardNavigation } from '@/lib/hooks/useKeyboardNavigation';
+import { Button } from '@/components/ui/shadcn/button';
 
 const EXPAND_KEY = 'kvideo_source_badges_expanded';
 
@@ -160,7 +161,7 @@ export function SourceBadgeList({ sources, selectedSources, onToggleSource }: So
         </div>
 
         {hasOverflow && (
-          <button
+          <Button variant="ghost"
             type="button"
             onClick={toggleExpanded}
             className="mt-2 text-xs text-[var(--text-color-secondary)] hover:text-[var(--accent-color)]
@@ -171,7 +172,7 @@ export function SourceBadgeList({ sources, selectedSources, onToggleSource }: So
               size={14}
               className={`transition-transform duration-300 ${isExpanded ? 'rotate-180' : ''}`}
             />
-          </button>
+          </Button>
         )}
       </div>
 

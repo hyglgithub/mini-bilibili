@@ -1,17 +1,19 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname, useSearchParams } from 'next/navigation';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { ThemeSwitcher } from '@/components/ThemeSwitcher';
 import { clearSession, getUsername, getToken } from '@/lib/api/bilike';
-import { Film, Upload, Bookmark, LogOut, LogIn, Search } from 'lucide-react';
+import { Film, Upload, Bookmark, LogOut, LogIn, Search, ShieldCheck } from 'lucide-react';
 
 export function PlatformNav() {
   const pathname = usePathname();
+  const router = useRouter();
   const searchParams = useSearchParams();
   const [user, setUser] = useState('');
   const [search, setSearch] = useState('');
+  const [isAdmin, setIsAdmin] = useState(false);
 
   useEffect(() => {
     const sync = () => setUser(getToken() ? getUsername() || '已登录' : '');
@@ -22,19 +24,31 @@ export function PlatformNav() {
 
   useEffect(() => { setSearch(searchParams.get('q') || ''); }, [searchParams]);
 
+  useEffect(() => {
+    if (!user) { setIsAdmin(false); return; }
+    let cancelled = false;
+    fetch('/api/admin/overview', { headers: { Authorization: `Bearer ${getToken()}` } })
+      .then((r) => { if (!cancelled) setIsAdmin(r.ok); })
+      .catch(() => { if (!cancelled) setIsAdmin(false); });
+    return () => { cancelled = true; };
+  }, [user, pathname]);
+
+  if (pathname === '/login') return null;
+
   const navItems = [
-    { href: '/', label: '首页', icon: Film },
-    { href: '/upload', label: '投稿', icon: Upload },
-    { href: '/favorites', label: '收藏', icon: Bookmark },
-  ];
+    { href: '/', label: '首页', icon: Film, adminOnly: false },
+    { href: '/upload', label: '投稿', icon: Upload, adminOnly: false },
+    { href: '/favorites', label: '收藏', icon: Bookmark, adminOnly: false },
+    { href: '/admin', label: '管理端', icon: ShieldCheck, adminOnly: true },
+  ].filter((item) => !item.adminOnly || isAdmin);
 
   return (
     <nav className="sticky top-0 z-[2000] pt-3 pb-2">
       <div className="max-w-7xl mx-auto px-4">
-        <div className="bg-[var(--glass-bg)] border border-[var(--glass-border)] shadow-[var(--shadow-sm)] px-3 sm:px-5 py-2.5 rounded-[var(--radius-2xl)] backdrop-blur-xl">
+        <div className="bg-[var(--surface-1)] shadow-[var(--elev-1)] px-3 sm:px-5 py-2.5 rounded-2xl">
           <div className="flex items-center justify-between gap-3">
             <Link href="/" className="flex items-center gap-2.5 shrink-0">
-              <div className="w-9 h-9 rounded-[var(--radius-full)] bg-[var(--accent-color)] flex items-center justify-center text-white shadow-md">
+              <div className="w-9 h-9 rounded-xl bg-[linear-gradient(135deg,var(--primary),color-mix(in_srgb,var(--primary)_72%,#7c5cff))] flex items-center justify-center text-white shadow-[var(--elev-brand)]">
                 <Film size={18} />
               </div>
               <div className="flex flex-col leading-tight">
@@ -44,7 +58,7 @@ export function PlatformNav() {
             </Link>
 
             <form
-              className="flex-1 max-w-md flex items-center gap-2 bg-[var(--bg-color)] border border-[var(--glass-border)] rounded-[var(--radius-full)] px-3 py-1.5"
+              className="flex-1 max-w-md flex items-center gap-2 bg-[var(--surface-2)] rounded-[var(--radius-full)] px-3 py-1.5"
               onSubmit={(e) => {
                 e.preventDefault();
                 window.location.href = search.trim() ? `/?q=${encodeURIComponent(search.trim())}` : '/';
@@ -66,8 +80,8 @@ export function PlatformNav() {
                   href={href}
                   className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-[var(--radius-full)] text-xs sm:text-sm transition-all ${
                     pathname === href
-                      ? 'bg-[var(--accent-color)] text-white'
-                      : 'text-[var(--text-color)] hover:bg-[color-mix(in_srgb,var(--accent-color)_12%,transparent)]'
+                      ? 'bg-[linear-gradient(135deg,var(--primary),color-mix(in_srgb,var(--primary)_72%,#7c5cff))] text-white shadow-[var(--elev-brand)]'
+                      : 'text-[var(--text-color)] hover:bg-[var(--surface-2)]'
                   }`}
                 >
                   <Icon size={15} />
@@ -77,8 +91,8 @@ export function PlatformNav() {
               <ThemeSwitcher />
               {user ? (
                 <button
-                  onClick={() => { clearSession(); window.dispatchEvent(new Event('bilike-session')); window.location.href = '/'; }}
-                  className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-[var(--radius-full)] border border-[var(--glass-border)] text-xs text-[var(--text-color)] hover:bg-[color-mix(in_srgb,var(--accent-color)_12%,transparent)]"
+                  onClick={() => { clearSession(); window.dispatchEvent(new Event('bilike-session')); router.replace('/login'); router.refresh(); }}
+                  className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-[var(--radius-full)] bg-[var(--surface-2)] text-xs text-[var(--text-color)] hover:bg-[var(--surface-3)]"
                   title={`退出 ${user}`}
                 >
                   <LogOut size={15} />
@@ -86,8 +100,12 @@ export function PlatformNav() {
                 </button>
               ) : (
                 <Link
-                  href="/?login=1"
-                  className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-[var(--radius-full)] border border-[var(--glass-border)] text-xs text-[var(--text-color)] hover:bg-[color-mix(in_srgb,var(--accent-color)_12%,transparent)]"
+                  href={pathname === '/login' ? '/login' : `/login?next=${encodeURIComponent(pathname)}`}
+                  className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-[var(--radius-full)] text-xs transition-all ${
+                    pathname === '/login'
+                      ? 'bg-[linear-gradient(135deg,var(--primary),color-mix(in_srgb,var(--primary)_72%,#7c5cff))] text-white shadow-[var(--elev-brand)]'
+                      : 'bg-[var(--surface-2)] text-[var(--text-color)] hover:bg-[var(--surface-3)]'
+                  }`}
                 >
                   <LogIn size={15} />
                   <span className="hidden sm:inline">登录</span>

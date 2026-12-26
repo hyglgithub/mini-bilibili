@@ -2,6 +2,7 @@
 
 import { useRouter } from 'next/navigation';
 import { Icons } from '@/components/ui/Icon';
+import { Button } from '@/components/ui/shadcn/button';
 
 interface FavoritesPageHeaderProps {
   count: number;
@@ -20,7 +21,7 @@ export function FavoritesPageHeader({
 
   return (
     <div>
-      <button
+      <Button variant="ghost"
         onClick={() => router.back()}
         className="inline-flex items-center gap-2 text-[var(--accent-color)] hover:underline mb-4 cursor-pointer"
       >
@@ -28,7 +29,7 @@ export function FavoritesPageHeader({
           <path d="M19 12H5M12 19l-7-7 7-7" />
         </svg>
         返回上一页
-      </button>
+      </Button>
       <div className="flex items-center justify-between gap-4 flex-wrap">
         <div className="flex items-center gap-4">
           <div className="w-12 h-12 flex items-center justify-center rounded-[var(--radius-2xl)] bg-[var(--glass-bg)] border border-[var(--glass-border)]">
@@ -45,7 +46,7 @@ export function FavoritesPageHeader({
         <div className="flex items-center gap-2">
           {/* Sort buttons */}
           <div className="flex items-center gap-1 bg-[var(--glass-bg)] border border-[var(--glass-border)] rounded-[var(--radius-full)] p-1">
-            <button
+            <Button variant="ghost"
               onClick={() => onSortChange('date')}
               className={`px-3 py-1.5 rounded-[var(--radius-full)] text-sm transition-all ${
                 sortBy === 'date'
@@ -54,8 +55,8 @@ export function FavoritesPageHeader({
               }`}
             >
               最新添加
-            </button>
-            <button
+            </Button>
+            <Button variant="ghost"
               onClick={() => onSortChange('title')}
               className={`px-3 py-1.5 rounded-[var(--radius-full)] text-sm transition-all ${
                 sortBy === 'title'
@@ -64,18 +65,18 @@ export function FavoritesPageHeader({
               }`}
             >
               标题排序
-            </button>
+            </Button>
           </div>
 
           {/* Clear all button */}
           {count > 0 && (
-            <button
+            <Button variant="ghost"
               onClick={onClearAll}
               className="px-4 py-2 rounded-[var(--radius-full)] bg-[var(--glass-bg)] border border-[var(--glass-border)] text-[var(--text-color)] hover:bg-[color-mix(in_srgb,var(--accent-color)_10%,transparent)] transition-all text-sm flex items-center gap-2"
             >
               <Icons.Trash size={16} />
               清空收藏
-            </button>
+            </Button>
           )}
         </div>
       </div>

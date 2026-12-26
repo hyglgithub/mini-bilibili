@@ -4,6 +4,7 @@
 
 import { Icons } from '@/components/ui/Icon';
 import type { SearchHistoryItem } from '@/lib/store/search-history-store';
+import { Button } from '@/components/ui/shadcn/button';
 
 interface SearchHistoryListItemProps {
     item: SearchHistoryItem;
@@ -46,7 +47,7 @@ export function SearchHistoryListItem({
                     </span>
                 )}
             </div>
-            <button
+            <Button variant="ghost"
                 type="button"
                 onClick={(e) => {
                     e.preventDefault();
@@ -58,7 +59,7 @@ export function SearchHistoryListItem({
                 tabIndex={0}
             >
                 <Icons.X size={14} />
-            </button>
+            </Button>
         </div>
     );
 }

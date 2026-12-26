@@ -6,6 +6,8 @@ import { clearSession, getSession, type Permission, type Role } from '@/lib/stor
 import { SettingsSection } from './SettingsSection';
 import { Icons } from '@/components/ui/Icon';
 import { ALL_PERMISSIONS, ROLE_PERMISSIONS } from '@/lib/auth/permissions';
+import { Button } from '@/components/ui/shadcn/button';
+import { Input } from '@/components/ui/shadcn/input';
 
 type LoginMode = 'none' | 'legacy_password' | 'managed';
 
@@ -365,13 +367,13 @@ export function AccountSettings() {
               </div>
             </div>
 
-            <button
+            <Button variant="ghost"
               onClick={logoutAndReload}
               className="flex items-center gap-2 px-3 py-1.5 text-sm bg-[var(--glass-bg)] border border-[var(--glass-border)] rounded-[var(--radius-full)] text-[var(--text-color-secondary)] hover:text-red-500 hover:border-red-500/30 transition-all duration-200 cursor-pointer"
             >
               <LogOut size={14} />
               退出登录
-            </button>
+            </Button>
           </div>
         )}
 
@@ -410,20 +412,20 @@ export function AccountSettings() {
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
-                  <button
+                  <Button variant="ghost"
                     onClick={restoreDrafts}
                     disabled={!isDirty || isSaving}
                     className="px-3 py-1.5 text-xs bg-[var(--glass-bg)] border border-[var(--glass-border)] rounded-[var(--radius-full)] text-[var(--text-color-secondary)] disabled:opacity-50 cursor-pointer"
                   >
                     取消修改
-                  </button>
-                  <button
+                  </Button>
+                  <Button variant="ghost"
                     onClick={saveManagedAccounts}
                     disabled={!isDirty || isSaving}
                     className="px-3 py-1.5 text-xs bg-[var(--accent-color)] text-white rounded-[var(--radius-full)] disabled:opacity-50 cursor-pointer"
                   >
                     {isSaving ? '保存中...' : '保存修改'}
-                  </button>
+                  </Button>
                 </div>
               </div>
 
@@ -468,20 +470,20 @@ export function AccountSettings() {
                               </span>
                             )}
                           </div>
-                          <button
+                          <Button variant="ghost"
                             onClick={() => removeDraftAccount(index)}
                             disabled={isCurrentAccount}
                             className="p-1 text-[var(--text-color-secondary)] hover:text-red-500 disabled:opacity-50 transition-colors cursor-pointer"
                             title={isCurrentAccount ? '不能删除当前登录账户' : '删除账户'}
                           >
                             <Icons.Trash size={14} />
-                          </button>
+                          </Button>
                         </div>
 
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                           <label className="space-y-1">
                             <span className="text-xs text-[var(--text-color-secondary)]">用户名</span>
-                            <input
+                            <Input
                               type="text"
                               value={account.username}
                               disabled={!account.isNew}
@@ -491,7 +493,7 @@ export function AccountSettings() {
                           </label>
                           <label className="space-y-1">
                             <span className="text-xs text-[var(--text-color-secondary)]">显示名称</span>
-                            <input
+                            <Input
                               type="text"
                               value={account.name}
                               onChange={(event) => updateDraftAccount(index, { name: event.target.value })}
@@ -517,7 +519,7 @@ export function AccountSettings() {
                           <span className="text-xs text-[var(--text-color-secondary)]">
                             {account.isNew ? '登录密码' : '重置密码（留空表示不修改）'}
                           </span>
-                          <input
+                          <Input
                             type="password"
                             value={account.password}
                             onChange={(event) => updateDraftAccount(index, { password: event.target.value })}
@@ -536,7 +538,7 @@ export function AccountSettings() {
                                     key={permission}
                                     className="flex items-center gap-1.5 px-2 py-1 rounded-[var(--radius-full)] bg-[var(--glass-bg)] border border-[var(--glass-border)] text-xs text-[var(--text-color-secondary)] cursor-pointer"
                                   >
-                                    <input
+                                    <Input
                                       type="checkbox"
                                       checked={checked}
                                       onChange={() => toggleDraftPermission(index, permission)}
@@ -553,13 +555,13 @@ export function AccountSettings() {
                     );
                   })}
 
-                  <button
+                  <Button variant="ghost"
                     onClick={addDraftAccount}
                     className="flex items-center gap-1.5 px-3 py-2 text-sm bg-[var(--glass-bg)] border border-dashed border-[var(--glass-border)] rounded-[var(--radius-2xl)] text-[var(--text-color-secondary)] hover:text-[var(--accent-color)] hover:border-[var(--accent-color)]/30 transition-all w-full justify-center cursor-pointer"
                   >
                     <Icons.Plus size={14} />
                     添加账户
-                  </button>
+                  </Button>
                 </div>
               )}
             </div>
@@ -581,12 +583,12 @@ export function AccountSettings() {
                     兼容旧部署模式。新增或修改后，把生成的 <code className="px-1 py-0.5 bg-[var(--glass-bg)] rounded text-[10px]">ACCOUNTS</code> 值同步到部署环境。
                   </p>
                 </div>
-                <button
+                <Button variant="ghost"
                   onClick={() => setShowLegacyConfig((current) => !current)}
                   className="text-xs text-[var(--accent-color)] hover:underline cursor-pointer"
                 >
                   {showLegacyConfig ? '收起' : '展开'}
-                </button>
+                </Button>
               </div>
 
               {accounts.length > 0 && (
@@ -622,14 +624,14 @@ export function AccountSettings() {
                       <div key={index} className="flex gap-2 items-start">
                         <div className="flex-1 space-y-2">
                           <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
-                            <input
+                            <Input
                               type="text"
                               placeholder="密码"
                               value={entry.password}
                               onChange={(event) => updateLegacyEntry(index, { password: event.target.value })}
                               className="px-3 py-2 bg-[var(--glass-bg)] border border-[var(--glass-border)] rounded-[var(--radius-2xl)] text-sm text-[var(--text-color)] focus:outline-none focus:border-[var(--accent-color)]"
                             />
-                            <input
+                            <Input
                               type="text"
                               placeholder="名称"
                               value={entry.name}
@@ -653,7 +655,7 @@ export function AccountSettings() {
                                   key={permission}
                                   className="flex items-center gap-1.5 px-2 py-1 rounded-[var(--radius-full)] bg-[var(--glass-bg)] border border-[var(--glass-border)] text-xs text-[var(--text-color-secondary)] cursor-pointer"
                                 >
-                                  <input
+                                  <Input
                                     type="checkbox"
                                     checked={entry.customPermissions.includes(permission)}
                                     onChange={() => toggleLegacyPermission(index, permission)}
@@ -665,23 +667,23 @@ export function AccountSettings() {
                             </div>
                           )}
                         </div>
-                        <button
+                        <Button variant="ghost"
                           onClick={() => removeLegacyEntry(index)}
                           className="p-1.5 text-[var(--text-color-secondary)] hover:text-red-500 transition-colors cursor-pointer mt-1"
                         >
                           <Icons.Trash size={14} />
-                        </button>
+                        </Button>
                       </div>
                     );
                   })}
 
-                  <button
+                  <Button variant="ghost"
                     onClick={addLegacyEntry}
                     className="flex items-center gap-1.5 px-3 py-1.5 text-xs bg-[var(--glass-bg)] border border-[var(--glass-border)] border-dashed rounded-[var(--radius-2xl)] text-[var(--text-color-secondary)] hover:text-[var(--accent-color)] hover:border-[var(--accent-color)]/30 transition-all w-full justify-center cursor-pointer"
                   >
                     <Icons.Plus size={12} />
                     添加账户
-                  </button>
+                  </Button>
 
                   {generatedLegacyAccounts && (
                     <div className="space-y-2">
@@ -692,13 +694,13 @@ export function AccountSettings() {
                         <code className="flex-1 px-3 py-2 bg-black/20 border border-[var(--glass-border)] rounded-[var(--radius-2xl)] text-xs text-[var(--text-color)] break-all select-all">
                           {generatedLegacyAccounts}
                         </code>
-                        <button
+                        <Button variant="ghost"
                           onClick={() => navigator.clipboard.writeText(generatedLegacyAccounts)}
                           className="px-3 py-2 bg-[var(--accent-color)] text-white rounded-[var(--radius-2xl)] text-xs hover:opacity-90 transition-all cursor-pointer flex items-center gap-1 flex-shrink-0"
                         >
                           <Icons.Copy size={12} />
                           复制
-                        </button>
+                        </Button>
                       </div>
                     </div>
                   )}

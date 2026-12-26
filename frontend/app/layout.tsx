@@ -1,8 +1,8 @@
-import React, { Suspense } from 'react';
+import React from 'react';
 import type { Metadata } from 'next';
 import './globals.css';
 import { ThemeProvider } from '@/components/ThemeProvider';
-import { PlatformNav } from '@/components/PlatformNav';
+import { AppShell } from '@/components/AppShell';
 
 export const metadata: Metadata = {
   title: 'BiLike · 通用视频平台',
@@ -14,8 +14,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="zh-CN" suppressHydrationWarning>
       <body className="antialiased" suppressHydrationWarning>
         <ThemeProvider>
-          <Suspense fallback={null}><PlatformNav /></Suspense>
-          <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">{children}</main>
+          <AppShell>{children}</AppShell>
         </ThemeProvider>
       </body>
     </html>

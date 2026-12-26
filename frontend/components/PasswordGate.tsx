@@ -7,6 +7,8 @@ import { resolvePasswordGateState } from '@/lib/auth/password-gate-state';
 import { useSubscriptionSync } from '@/lib/hooks/useSubscriptionSync';
 import { hasStoredAppSetting, settingsStore } from '@/lib/store/settings-store';
 import { useIPTVStore } from '@/lib/store/iptv-store';
+import { Button } from '@/components/ui/shadcn/button';
+import { Input } from '@/components/ui/shadcn/input';
 
 type LoginMode = 'none' | 'legacy_password' | 'managed';
 
@@ -263,7 +265,7 @@ export function PasswordGate({
               <div className="space-y-2">
                 <div className="relative">
                   <User size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--text-color-secondary)]" />
-                  <input
+                  <Input
                     type="text"
                     value={username}
                     onChange={(event) => {
@@ -280,7 +282,7 @@ export function PasswordGate({
             )}
 
             <div className="space-y-2">
-              <input
+              <Input
                 type="password"
                 value={password}
                 onChange={(event) => {
@@ -299,13 +301,13 @@ export function PasswordGate({
               )}
             </div>
 
-            <button
+            <Button variant="ghost"
               type="submit"
               disabled={isValidating}
               className="w-full py-3 px-4 bg-[var(--accent-color)] text-white font-bold rounded-[var(--radius-2xl)] hover:translate-y-[-2px] hover:brightness-110 shadow-[var(--shadow-sm)] hover:shadow-[0_4px_8px_var(--shadow-color)] active:translate-y-0 active:scale-[0.98] transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {isValidating ? '验证中...' : '登录'}
-            </button>
+            </Button>
           </div>
         </form>
       </div>

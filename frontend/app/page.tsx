@@ -3,8 +3,8 @@
 import { Suspense, useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { bilike, getToken, setSession, type VideoPageVO, type VideoVO } from '@/lib/api/bilike';
-import { Play, Eye, Clock, Sparkles, Flame, LayoutGrid, LogIn, ChevronLeft, ChevronRight } from 'lucide-react';
+import { bilike, type VideoPageVO, type VideoVO } from '@/lib/api/bilike';
+import { Play, Eye, Clock, Sparkles, Flame, LayoutGrid, ChevronLeft, ChevronRight } from 'lucide-react';
 
 type Tab = 'all' | 'recommend' | 'hot';
 
@@ -62,7 +62,6 @@ function HomePage() {
   const params = useSearchParams();
   const router = useRouter();
   const q = params.get('q') || '';
-  const loginRequested = params.get('login') === '1';
   const [tab, setTab] = useState<Tab>('all');
   const [query, setQuery] = useState(q);
   const [pageNo, setPageNo] = useState(1);
@@ -72,20 +71,12 @@ function HomePage() {
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
 
-  const [authChecked, setAuthChecked] = useState(false);
-  const [loginMsg, setLoginMsg] = useState('');
-  const showLogin = loginRequested || (authChecked && !getToken());
-  const [username, setUsername] = useState('admin');
-  const [password, setPassword] = useState('123456');
-
-  useEffect(() => { setAuthChecked(true); }, []);
   useEffect(() => { setQuery(q); }, [q]);
 
   const load = useCallback(async () => {
     setLoading(true);
     setError('');
     setNotice('');
-    if (loginRequested) router.replace('/', { scroll: false });
     try {
       if (tab === 'recommend') {
         const ids = await bilike.recommendations(1);
@@ -109,7 +100,7 @@ function HomePage() {
     } finally {
       setLoading(false);
     }
-  }, [tab, pageNo, query, loginRequested, router]);
+  }, [tab, pageNo, query]);
 
   useEffect(() => { load(); }, [load]);
 
@@ -119,41 +110,8 @@ function HomePage() {
     if (q) router.replace('/', { scroll: false });
   };
 
-  const handleLogin = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setLoginMsg('');
-    try {
-      const data = await bilike.login(username, password);
-      setSession(data.token, username);
-      window.dispatchEvent(new Event('bilike-session'));
-      load();
-    } catch (err) {
-      setLoginMsg(err instanceof Error ? err.message : String(err));
-    }
-  };
-
   return (
     <div className="pt-6 space-y-6">
-      {showLogin && (
-        <section className="bg-[var(--glass-bg)] border border-[var(--glass-border)] rounded-[var(--radius-2xl)] p-5 shadow-[var(--shadow-sm)] backdrop-blur-xl">
-          <div className="flex items-center gap-2 mb-4">
-            <LogIn size={18} className="text-[var(--accent-color)]" />
-            <h2 className="text-base font-bold text-[var(--text-color)]">登录 BiLike</h2>
-            <span className="text-xs text-[var(--text-color-secondary)]">测试账号 admin / 123456</span>
-          </div>
-          <form onSubmit={handleLogin} className="flex flex-wrap items-center gap-3">
-            <input value={username} onChange={(e) => setUsername(e.target.value)} placeholder="用户名"
-              className="px-3 py-2 rounded-xl bg-[var(--bg-color)] border border-[var(--glass-border)] text-sm text-[var(--text-color)] outline-none" />
-            <input value={password} onChange={(e) => setPassword(e.target.value)} type="password" placeholder="密码"
-              className="px-3 py-2 rounded-xl bg-[var(--bg-color)] border border-[var(--glass-border)] text-sm text-[var(--text-color)] outline-none" />
-            <button type="submit" className="px-5 py-2 rounded-xl bg-[var(--accent-color)] text-white text-sm font-medium hover:opacity-90 transition-opacity">
-              登录
-            </button>
-            {loginMsg && <span className="text-xs text-red-500">{loginMsg}</span>}
-          </form>
-        </section>
-      )}
-
       <section className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           {([

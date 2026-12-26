@@ -10,6 +10,7 @@ import { useState, useRef, useCallback, useEffect } from 'react';
 import { Icons } from '@/components/ui/Icon';
 import { TypeBadgeItem } from './TypeBadgeItem';
 import { useKeyboardNavigation } from '@/lib/hooks/useKeyboardNavigation';
+import { Button } from '@/components/ui/shadcn/button';
 
 const TYPE_EXPAND_KEY = 'kvideo_type_badges_expanded';
 
@@ -115,7 +116,7 @@ export function TypeBadgeList({ badges, selectedTypes, onToggleType }: TypeBadge
           </div>
         </div>
         {hasOverflow && (
-          <button
+          <Button variant="ghost"
             type="button"
             onClick={toggleExpanded}
             className="mt-2 text-xs text-[var(--text-color-secondary)] hover:text-[var(--accent-color)]
@@ -126,7 +127,7 @@ export function TypeBadgeList({ badges, selectedTypes, onToggleType }: TypeBadge
               size={14}
               className={`transition-transform duration-300 ${isExpanded ? 'rotate-180' : ''}`}
             />
-          </button>
+          </Button>
         )}
       </div>
 
